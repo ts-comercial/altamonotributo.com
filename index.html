@@ -218,6 +218,12 @@
     /* ─── FORM CARD ─── */
     .form-card { scroll-margin-top: calc(var(--nav-h) + 20px); background: var(--white); padding: 34px 34px 28px; box-shadow: 0 30px 80px rgba(20,33,44,.12); position: relative; z-index: 2; }
     .form-card::before { content: ""; position: absolute; left: -10px; right: 22px; top: -10px; height: 10px; background: var(--lime); }
+    /* Formulario en pausa: solo quedan el precio y el aviso con WhatsApp. */
+    .form-card.en-pausa > :not(.precio-card):not(.form-pausa) { display: none !important; }
+    .form-card:not(.en-pausa) .form-pausa { display: none; }
+    .form-pausa { margin-bottom: 22px; }
+    .form-pausa h3 { font-size: 22px; line-height: 1.2; margin: 0 0 8px; }
+    .form-pausa p { color: var(--muted, #5B6871); font-size: 16px; line-height: 1.55; }
 
     .precio-card { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: center; background: var(--aqua-wash); border: 1px solid #B9E8DF; padding: 14px 16px; margin-bottom: 24px; }
     .precio-top { display: contents; }
@@ -548,7 +554,14 @@
 
   <!-- Formulario -->
 
-  <div class="form-card" id="formulario">
+  <!-- FORMULARIO EN PAUSA (2/12/2026, pedido del usuario: "da de baja el formulario hasta que lo configuremos mañana").
+       Para volver a prenderlo: sacar la clase "en-pausa" de esta tarjeta (y, si se quiere, el bloque .form-pausa). -->
+  <div class="form-card en-pausa" id="formulario">
+      <div class="form-pausa">
+        <h3>Estamos actualizando el formulario</h3>
+        <p>Por hoy el alta online está en pausa. Escribinos por WhatsApp y hacemos tu alta en el monotributo igual, en menos de 24 hs hábiles.</p>
+        <a href="https://wa.me/5491124039191?text=Hola%2C%20quiero%20darme%20de%20alta%20en%20el%20Monotributo" target="_blank" rel="noopener" class="btn-submit" style="text-decoration:none;display:flex;margin-top:16px;">Darme de alta por WhatsApp</a>
+      </div>
 
       <!-- TARJETA DE PRECIO (transparencia comercial — requisito compliance
            Google Ads: el honorario debe verse antes del formulario, sin scroll) -->
