@@ -236,7 +236,7 @@ GUIAS = [
             ('¿Qué pasa si no me recategorizo?', 'ARCA puede recategorizarte de oficio, cobrarte la diferencia con intereses y aplicar sanciones.'),
         ],
         'cta_titulo': '¿Querés que te recategoricemos?',
-        'cta_texto': 'El equipo de Tributo Simple revisa tus ingresos, te dice qué categoría te toca y hace el trámite por vos.',
+        'cta_texto': 'Revisamos tus ingresos, te decimos qué categoría te toca y hacemos el trámite por vos.',
         'wa': 'Hola, quiero ayuda con la recategorización del monotributo',
         'fuentes': [ARCA_CATEGORIAS, ('ARCA — Ayuda del monotributo', 'https://www.arca.gob.ar/monotributo/ayuda/tutoriales.asp')],
     },

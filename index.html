@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#00B894">
+  <meta name="theme-color" content="#F7F5EF">
 
   <!-- SEO primario -->
   <title>Alta de Monotributo Online en 24hs | AltaMonotributo</title>
@@ -104,7 +104,7 @@
     gtag('config', 'AW-18313714699');
   </script>
 
-  <!-- Meta Pixel — dataset "Alta Monotributo Web" (2178599816032793), separado de la app Tributo Simple -->
+  <!-- Meta Pixel — dataset "Alta Monotributo Web" (2178599816032793) -->
   <script>
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
@@ -134,1166 +134,421 @@
     }
   </script>
 
-  <!-- Fuentes -->
+  <!-- Fuentes: Schibsted Grotesk (títulos) + Figtree (texto) -->
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
-  </script>
-
-  <!-- Fuentes: Inter Variable -->
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Schibsted+Grotesk:ital,wght@0,700;0,800;1,800&display=swap" rel="stylesheet"/>
+  <link rel="preload" as="image" href="img/emprendedora.jpg" media="(min-width: 961px)"/>
 
   <style>
+    /* ═══ AltaMonotributo — sistema de diseño (ver DESIGN.md) ═══ */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --negro:      #10233F;
-      --negro2:     #1A3457;
-      --azul:       #00B894;   /* acento de marca (íconos, badges, selecciones) */
-      --azul-dark:  #0055BA;   /* hover de botones */
-      --azul-btn:   #00B894;   /* botones primarios */
-      --azul-light: #E7F7F3;
-      --texto:      #10233F;
-      --sub:        #3F5269;
-      --gris:       #8496A9;
-      --borde:      #DCE5EE;
-      --fondo:      #F1F6FB;
-      --blanco:     #fff;
-      --verde:      #00B894;
-      --rojo:       #DC2626;
-      --nav-h:      60px;
+      --paper: #F7F5EF;      /* fondo cálido */
+      --white: #FFFFFF;
+      --ink: #14212C;        /* texto y botones */
+      --ink-2: #263947;      /* hover de botones */
+      --muted: #5B6871;      /* texto secundario (AA sobre papel) */
+      --soft: #8A958F;       /* metadatos */
+      --line: #DCDFD8;       /* bordes */
+      --aqua: #10C6B7;       /* acento (superficies, barras) */
+      --aqua-ink: #067A71;   /* acento como texto/links (AA) */
+      --aqua-wash: #E8F7F4;  /* fondo de selección */
+      --deep: #073F3D;       /* sección oscura */
+      --lime: #C9F12B;       /* ✦ y detalles sobre oscuro */
+      --red: #B3372B;
+      --nav-h: 76px;
+      --display: "Schibsted Grotesk", "Figtree", system-ui, sans-serif;
+      --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
     }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); -webkit-text-size-adjust: 100%; }
+    body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    img { display: block; max-width: 100%; }
+    main { overflow-x: clip; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    :focus-visible { outline: 3px solid var(--aqua); outline-offset: 2px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-    html { scroll-behavior: smooth; }
+    h1, h2, h3.display { font-family: var(--display); font-weight: 800; letter-spacing: -0.035em; line-height: .98; }
+    h1 em, h2 em { font-style: italic; color: var(--aqua-ink); }
+    .tag { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; color: var(--ink); }
+    .tag b { width: 8px; height: 8px; border-radius: 50%; background: var(--aqua); box-shadow: 0 0 0 6px rgba(16,198,183,.14); }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 max(4vw, 24px); }
+    section { padding: 112px 0; }
 
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      color: var(--texto);
-      background: var(--blanco);
-      -webkit-font-smoothing: antialiased;
-      font-size: 15px;
-      line-height: 1.6;
-    }
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-d1 { transition-delay: .06s; } .reveal-d2 { transition-delay: .12s; } .reveal-d3 { transition-delay: .18s; } .reveal-d4 { transition-delay: .24s; }
 
-    /* ─── SCROLL REVEAL ─── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .reveal-d1 { transition-delay: 0.08s; }
-    .reveal-d2 { transition-delay: 0.18s; }
-    .reveal-d3 { transition-delay: 0.28s; }
-    .reveal-d4 { transition-delay: 0.38s; }
+    /* Botones */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; background: var(--ink); color: #fff; padding: 16px 22px; font-weight: 700; font-size: 15px; border: 0; border-radius: 4px; cursor: pointer; transition: background .2s, transform .2s; }
+    .btn:hover { background: var(--ink-2); transform: translateY(-2px); }
+    .btn svg { width: 14px; height: 14px; }
+    .text-cta { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; border-bottom: 1.5px solid var(--ink); padding-bottom: 6px; }
+    .text-cta:hover { color: var(--aqua-ink); border-color: var(--aqua-ink); }
 
     /* ─── NAV ─── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 400;
-      height: var(--nav-h);
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 40px;
-      background: rgba(18,21,29,0.88);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-    }
-    .logo {
-      display: flex; align-items: center; gap: 8px;
-      font-size: 14px; font-weight: 700; color: #fff;
-      letter-spacing: -0.3px; text-decoration: none;
-    }
-    .logo img { display: block; height: 20px; width: auto; }
-    .logo span { background: linear-gradient(120deg,#00B894 0%,#2E9BF0 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
-    .nav-links { display: flex; align-items: center; gap: 24px; }
-    .nav-links a {
-      font-size: 13px; font-weight: 500;
-      color: rgba(255,255,255,0.48);
-      text-decoration: none; transition: color .15s;
-    }
-    .nav-links a:hover { color: rgba(255,255,255,0.9); }
-    .btn-nav {
-      background: linear-gradient(135deg, #00B894 0%, #0055BA 100%); color: #fff !important;
-      font-size: 13px; font-weight: 600;
-      padding: 7px 16px; border-radius: 8px;
-      transition: background .15s, transform .1s;
-    }
-    .btn-nav:hover { background: linear-gradient(135deg, #009B80 0%, #00499F 100%) !important; transform: translateY(-1px); }
+    nav.top { position: sticky; top: 0; z-index: 200; height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 max(4vw, 24px); background: rgba(247,245,239,.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(20,33,44,.08); }
+    .logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; letter-spacing: -.04em; color: var(--ink); }
+    .logo img { width: 40px; height: 20px; }
+    .logo span { color: var(--aqua-ink); font-weight: 800; }
+    .nav-links { display: flex; align-items: center; gap: 30px; font-size: 14px; font-weight: 600; }
+    .nav-links a:not(.btn):hover { color: var(--aqua-ink); }
+    .nav-links .btn { padding: 12px 18px; font-size: 14px; }
 
-    /* ─── HERO BACKGROUND ─── */
-    .hero-bg {
-      background: var(--negro);
-      position: relative;
-      overflow: hidden;
-    }
-    /* Subtle grid texture */
-    .hero-bg::before {
-      content: '';
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
-      background-size: 72px 72px;
-      pointer-events: none;
-    }
-    /* Glow verde animado, recorre todo el hero */
-    .hero-bg::after {
-      content: '';
-      position: absolute;
-      top: -20%; left: -20%;
-      width: 90%; height: 130%;
-      background: radial-gradient(ellipse at center, rgba(0,184,148,0.22) 0%, transparent 65%);
-      pointer-events: none;
-      animation: glowDrift 22s ease-in-out infinite;
-    }
-    @keyframes glowDrift {
-      0%   { transform: translate(0%, 0%) scale(1); }
-      25%  { transform: translate(55%, 15%) scale(1.15); }
-      50%  { transform: translate(30%, 55%) scale(0.9); }
-      75%  { transform: translate(-10%, 25%) scale(1.1); }
-      100% { transform: translate(0%, 0%) scale(1); }
-    }
-
-    /* ─── HERO GRID ─── */
-    .hero {
-      padding: calc(var(--nav-h) + 64px) 40px 88px;
-      max-width: 1160px; margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 420px;
-      gap: 72px;
-      align-items: center;
-      min-height: 100vh;
-      position: relative; z-index: 1;
-    }
-
-    /* ─── HERO LEFT ─── */
-    .hero-eyebrow {
-      display: inline-flex; align-items: center; gap: 9px;
-      margin-bottom: 30px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.09);
-      padding: 5px 13px 5px 9px;
-      border-radius: 100px;
-    }
-    .eyebrow-dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: var(--verde); flex-shrink: 0;
-      box-shadow: 0 0 0 0 rgba(0,184,148,0.5);
-      animation: pulse-dot 2.5s ease-in-out infinite;
-    }
-    @keyframes pulse-dot {
-      0%   { box-shadow: 0 0 0 0 rgba(0,184,148,0.5); }
-      70%  { box-shadow: 0 0 0 7px rgba(0,184,148,0); }
-      100% { box-shadow: 0 0 0 0 rgba(0,184,148,0); }
-    }
-    .eyebrow-text {
-      font-size: 12px; font-weight: 500;
-      color: rgba(255,255,255,0.62); letter-spacing: 0.1px;
-    }
-
-    .hero h1 {
-      font-size: clamp(38px, 4.5vw, 58px);
-      font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -2.5px;
-      color: #fff;
-      margin-bottom: 24px;
-    }
-    .hero h1 em {
-      font-style: normal;
-      background: linear-gradient(120deg, #00B894 0%, #2E9BF0 100%);
-      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-      display: inline-block; line-height: 1.2; padding: 0.02em 0.12em 0.18em 0;
-    }
-
-    .hero-desc {
-      font-size: 15.5px;
-      color: rgba(255,255,255,0.62);
-      line-height: 1.8;
-      max-width: 400px;
-      margin-bottom: 36px;
-    }
-
-    .hero-puntos {
-      display: flex; flex-direction: column; gap: 12px;
-      margin-bottom: 46px;
-    }
-    .punto {
-      display: flex; align-items: center; gap: 12px;
-      font-size: 13.5px; color: rgba(255,255,255,0.85);
-      font-weight: 500;
-    }
-    .punto-check {
-      width: 18px; height: 18px; flex-shrink: 0; border-radius: 50%;
-      background: rgba(0,184,148,0.15);
-      border: 1px solid rgba(0,184,148,0.35);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .punto-check svg { width: 10px; height: 10px; }
-
-    .hero-aviso {
-      font-size: 12px; color: rgba(255,255,255,0.88);
-      line-height: 1.7; margin-top: 24px;
-    }
-    .hero-aviso strong { color: #fff; }
-
-    .hero-nums {
-      display: flex; flex-wrap: wrap; gap: 26px 30px;
-      padding-top: 36px;
-      border-top: 1px solid rgba(255,255,255,0.06);
-    }
-    .num-val {
-      font-size: 24px; font-weight: 800;
-      color: #fff; letter-spacing: -1px; line-height: 1;
-    }
-    .num-label {
-      font-size: 11.5px; color: rgba(255,255,255,0.55);
-      margin-top: 4px; font-weight: 400;
-    }
-
-    /* ─── TARJETA DE PRECIO (compacta) ─── */
-    .precio-card {
-      background: var(--azul-light);
-      border: 1px solid #A9E8DD;
-      border-radius: 10px;
-      padding: 10px 13px;
-      margin-bottom: 16px;
-    }
-    .precio-top {
-      display: flex; align-items: baseline; gap: 8px;
-    }
-    .precio-monto {
-      font-size: 18px; font-weight: 800; color: var(--negro);
-      letter-spacing: -0.5px; line-height: 1;
-    }
-    .precio-label {
-      font-size: 12px; font-weight: 600; color: var(--azul-dark);
-    }
-    .precio-nota {
-      font-size: 11px; color: var(--sub); line-height: 1.4;
-      margin-top: 5px;
-    }
-
-    /* Micro-texto legal bajo el botón */
-    .form-legal {
-      font-size: 11px; color: var(--sub);
-      line-height: 1.6; margin-top: 12px;
-      padding-top: 12px; border-top: 1px solid var(--borde);
-    }
-    .form-legal a { color: var(--verde); text-decoration: underline; }
+    /* ─── HERO ─── */
+    .hero { display: grid; grid-template-columns: 1fr minmax(380px, 470px); gap: clamp(40px, 6vw, 96px); align-items: start; padding: 64px max(4vw, 24px) 96px; max-width: 1340px; margin: 0 auto; position: relative; }
+    .hero-left { padding-top: 18px; display: flex; flex-direction: column; align-items: flex-start; }
+    .hero-left > .tag { order: 1; } .hero h1 { order: 2; } .hero-desc { order: 3; } .hero-puntos { order: 4; } .hero-aviso { order: 5; } .hero-proof { order: 6; }
+    .hero h1 { font-size: clamp(48px, 6.4vw, 92px); margin: 24px 0 26px; }
+    .hero-desc { font-size: 19px; line-height: 1.6; color: var(--muted); max-width: 590px; }
+    .hero-puntos { list-style: none; display: grid; gap: 12px; margin: 30px 0; font-size: 16px; font-weight: 600; }
+    .hero-puntos li { display: flex; gap: 12px; align-items: flex-start; }
+    .hero-puntos svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px; }
+    .hero-aviso { max-width: 590px; border-left: 4px solid var(--aqua); background: rgba(255,255,255,.6); padding: 12px 16px; font-size: 13px; line-height: 1.55; color: var(--muted); }
+    .hero-aviso strong { color: var(--ink); }
+    .hero-proof { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 34px; }
+    .hero-proof div { display: grid; gap: 2px; }
+    .hero-proof strong { font-family: var(--display); font-size: 24px; font-weight: 800; letter-spacing: -.03em; }
+    .hero-proof span { font-size: 13px; color: var(--muted); }
+    .hero-proof i { width: 1px; height: 34px; background: var(--line); }
 
     /* ─── FORM CARD ─── */
-    .form-card {
-      scroll-margin-top: 84px;
-      background: var(--blanco);
-      border-radius: 20px;
-      padding: 30px;
-      box-shadow:
-        0 0 0 1px rgba(255,255,255,0.06),
-        0 20px 60px rgba(0,0,0,0.55),
-        0 0 90px rgba(0,184,148,0.2);
-      position: relative; z-index: 2;
-    }
+    .form-card { scroll-margin-top: calc(var(--nav-h) + 20px); background: var(--white); padding: 34px 34px 28px; box-shadow: 0 30px 80px rgba(20,33,44,.12); position: relative; z-index: 2; }
+    .form-card::before { content: ""; position: absolute; left: -10px; right: 22px; top: -10px; height: 10px; background: var(--lime); }
 
-    /* Step indicator */
-    .form-stepper {
-      display: flex; align-items: center;
-      margin-bottom: 24px; gap: 0;
-    }
-    .step-item {
-      display: flex; align-items: center; gap: 8px; flex: 1;
-    }
-    .step-bubble {
-      width: 26px; height: 26px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 11px; font-weight: 700;
-      border: 1.5px solid var(--borde);
-      color: var(--gris); background: var(--blanco);
-      transition: all .25s ease;
-      flex-shrink: 0;
-    }
-    .step-bubble.active  { background: var(--azul);  border-color: var(--azul);  color: #fff; }
-    .step-bubble.done    { background: var(--verde);  border-color: var(--verde); color: #fff; }
-    .step-label {
-      font-size: 11.5px; font-weight: 600;
-      color: var(--gris); transition: color .25s;
-    }
-    .step-item.active .step-label { color: var(--texto); }
-    .step-line {
-      flex: 1; height: 1.5px; max-width: 44px;
-      background: var(--borde); margin: 0 8px;
-      transition: background .3s;
-    }
-    .step-line.done { background: var(--verde); }
+    .precio-card { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: center; background: var(--aqua-wash); border: 1px solid #B9E8DF; padding: 14px 16px; margin-bottom: 24px; }
+    .precio-top { display: contents; }
+    .precio-monto { font-family: var(--display); font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: 1; grid-row: span 2; }
+    .precio-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--aqua-ink); }
+    .precio-nota { font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+    .form-stepper { display: flex; align-items: center; margin-bottom: 22px; }
+    .step-item { display: flex; align-items: center; gap: 8px; }
+    .step-bubble { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; border: 1.5px solid var(--line); color: var(--soft); background: #fff; transition: all .25s; flex-shrink: 0; }
+    .step-bubble.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .step-bubble.done { background: var(--aqua); border-color: var(--aqua); color: var(--ink); }
+    .step-label { font-size: 13px; font-weight: 600; color: var(--soft); transition: color .25s; }
+    .step-item.active .step-label { color: var(--ink); }
+    .step-line { flex: 1; height: 1.5px; max-width: 56px; background: var(--line); margin: 0 12px; transition: background .3s; }
+    .step-line.done { background: var(--aqua); }
 
     .form-top { margin-bottom: 20px; }
-    .form-top h2 {
-      font-size: 16px; font-weight: 700;
-      letter-spacing: -0.3px; color: var(--texto); margin-bottom: 2px;
-    }
-    .form-top p { font-size: 12px; color: var(--gris); }
+    .form-top h2 { font-family: var(--display); font-size: 28px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin-bottom: 6px; }
+    .form-top p { font-size: 14px; color: var(--muted); }
 
-    /* ─── FIELDS ─── */
-    .fgroup { margin-bottom: 12px; }
-    .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-
-    label {
-      display: block; font-size: 10.5px; font-weight: 700;
-      color: var(--gris); margin-bottom: 5px;
-      text-transform: uppercase; letter-spacing: 0.7px;
-    }
-    input, select {
-      width: 100%;
-      border: 1.5px solid var(--borde); border-radius: 9px;
-      padding: 10px 13px;
-      font-size: 13.5px; font-family: 'Inter', sans-serif;
-      color: var(--texto); background: var(--blanco);
-      outline: none; appearance: none; -webkit-appearance: none;
-      transition: border-color .15s, box-shadow .15s, background .15s;
-    }
-    input:focus, select:focus {
-      border-color: var(--azul);
-      box-shadow: 0 0 0 3px rgba(0,184,148,0.1);
-      background: #fafbff;
-    }
-    input.has-error, select.has-error {
-      border-color: var(--rojo);
-      box-shadow: 0 0 0 3px rgba(220,38,38,0.08);
-    }
-    input::placeholder { color: #D1D5DB; }
-    select {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%23D1D5DB' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-      background-repeat: no-repeat; background-position: right 10px center;
-      background-size: 16px; padding-right: 32px; cursor: pointer;
-    }
-
-    .fnota   { font-size: 11px; color: var(--gris); margin-top: 4px; }
-    .ferror  {
-      font-size: 11px; color: var(--rojo);
-      margin-top: 4px; display: none;
-      animation: errFade .18s ease;
-    }
+    .fgroup { margin-bottom: 14px; }
+    .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    input, select { width: 100%; border: 1px solid #CDD3CD; border-radius: 4px; padding: 13px 14px; font-size: 16px; color: var(--ink); background: #fff; outline: none; appearance: none; -webkit-appearance: none; transition: border-color .15s, box-shadow .15s; }
+    input:focus, select:focus { border-color: var(--aqua-ink); box-shadow: 0 0 0 3px rgba(16,198,183,.18); }
+    input.has-error, select.has-error { border-color: var(--red); box-shadow: 0 0 0 3px rgba(179,55,43,.1); }
+    input::placeholder { color: #A3ACA7; }
+    select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%235B6871' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 16px; padding-right: 36px; cursor: pointer; }
+    .fnota { font-size: 13px; color: var(--muted); margin-top: 5px; }
+    .ferror { font-size: 13px; color: var(--red); margin-top: 5px; display: none; }
     .ferror.show { display: block; }
-
-    @keyframes errFade {
-      from { opacity: 0; transform: translateY(-3px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20%, 60%  { transform: translateX(-6px); }
-      40%, 80%  { transform: translateX(6px); }
-    }
+    @keyframes shake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
     .do-shake { animation: shake .32s ease; }
 
-    /* ─── SUBMIT BUTTON ─── */
-    .btn-submit {
-      width: 100%; border: none; cursor: pointer;
-      background: linear-gradient(135deg, #00B894 0%, #0055BA 100%); color: #fff;
-      border-radius: 10px; padding: 13px 16px;
-      font-size: 14px; font-weight: 600; font-family: 'Inter', sans-serif;
-      margin-top: 8px;
-      transition: background .15s, transform .1s;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-    }
-    .btn-submit:hover:not(:disabled) { background: linear-gradient(135deg, #009B80 0%, #00499F 100%); transform: translateY(-1px); }
-    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-    .btn-spinner {
-      width: 15px; height: 15px;
-      border: 2px solid rgba(255,255,255,0.3);
-      border-top-color: #fff; border-radius: 50%;
-      animation: spin .65s linear infinite;
-      display: none; flex-shrink: 0;
-    }
+    .btn-submit { width: 100%; border: 0; border-radius: 4px; cursor: pointer; background: var(--ink); color: #fff; padding: 16px 18px; font-size: 16px; font-weight: 700; margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 10px; transition: background .15s, transform .15s; }
+    .btn-submit:hover:not(:disabled) { background: var(--ink-2); transform: translateY(-1px); }
+    .btn-submit:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+    .btn-submit svg { width: 14px; height: 14px; }
+    .btn-spinner { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.3); border-top-color: #fff; border-radius: 50%; animation: spin .65s linear infinite; display: none; flex-shrink: 0; }
     .btn-submit.loading .btn-spinner { display: block; }
-    .btn-submit.loading .btn-label   { opacity: 0.75; }
+    .btn-submit.loading .btn-label { opacity: .75; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .form-pie {
-      display: flex; align-items: center; justify-content: center;
-      gap: 5px; margin-top: 10px;
-      font-size: 11px; color: var(--gris);
-    }
-    .form-pie svg { width: 11px; height: 11px; flex-shrink: 0; }
+    .form-legal { font-size: 12px; color: var(--muted); line-height: 1.6; margin-top: 16px; padding-top: 14px; border-top: 1px solid #ECEEE9; }
+    .form-legal a { color: var(--aqua-ink); text-decoration: underline; font-weight: 600; }
+    .form-pie { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 12px; font-size: 12px; color: var(--soft); }
+    .form-pie svg { width: 12px; height: 12px; flex-shrink: 0; }
 
-    .btn-volver {
-      background: none; border: none; cursor: pointer;
-      font-size: 12px; color: var(--gris);
-      font-family: 'Inter', sans-serif;
-      width: 100%; text-align: center;
-      margin-top: 8px; padding: 4px;
-      transition: color .15s;
-      display: flex; align-items: center; justify-content: center; gap: 4px;
-    }
-    .btn-volver:hover { color: var(--sub); }
+    .btn-volver { background: none; border: 0; cursor: pointer; font-size: 14px; color: var(--muted); width: 100%; margin-top: 10px; padding: 6px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-volver:hover { color: var(--ink); }
+    .btn-volver-mini { background: none; border: 1px solid #CDD3CD; border-radius: 4px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--muted); padding: 0 18px; flex-shrink: 0; transition: border-color .15s, color .15s; }
+    .btn-volver-mini:hover { border-color: var(--ink); color: var(--ink); }
 
-    /* ─── FILTRO RÁPIDO (wizard paso 2) ─── */
-    .filtro-progress {
-      height: 4px; width: 100%;
-      background: var(--borde); border-radius: 3px;
-      overflow: hidden; margin-bottom: 22px;
-    }
-    .filtro-progress-fill {
-      height: 100%; width: 16.66%;
-      background: var(--azul); border-radius: 3px;
-      transition: width .35s ease;
-    }
-    .filtro-q {
-      font-size: 15px; font-weight: 700; color: var(--texto);
-      margin-bottom: 16px;
-    }
-    .filtro-opts {
-      display: flex; flex-direction: column; gap: 8px;
-      margin-bottom: 6px;
-    }
-    .opt-card {
-      width: 100%; text-align: left; cursor: pointer;
-      font-family: 'Inter', sans-serif; font-size: 13.5px; font-weight: 600;
-      color: var(--texto);
-      background: var(--blanco);
-      border: 1.5px solid var(--borde); border-radius: 10px;
-      padding: 13px 16px;
-      transition: border-color .15s, background .15s, transform .1s;
-    }
-    .opt-card:hover { border-color: var(--gris); }
-    .opt-card.selected {
-      border-color: var(--azul);
-      background: var(--azul-light);
-      color: var(--azul-dark, var(--azul));
-    }
-    .filtro-nav {
-      display: flex; gap: 10px; margin-top: 16px;
-    }
+    .filtro-progress { height: 3px; width: 100%; background: #E8ECE8; overflow: hidden; margin-bottom: 24px; }
+    .filtro-progress-fill { height: 100%; width: 16.66%; background: var(--aqua); transition: width .35s ease; }
+    .filtro-q { font-family: var(--display); font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; margin-bottom: 18px; }
+    .filtro-opts { display: grid; gap: 8px; margin-bottom: 6px; }
+    .opt-card { width: 100%; text-align: left; cursor: pointer; font-size: 15px; font-weight: 600; color: var(--ink); background: #fff; border: 1px solid #CDD3CD; border-radius: 4px; padding: 14px 16px; transition: border-color .15s, background .15s; }
+    .opt-card:hover { border-color: var(--aqua-ink); }
+    .opt-card.selected { border-color: var(--aqua-ink); background: var(--aqua-wash); box-shadow: inset 3px 0 0 var(--aqua); }
+    .filtro-nav { display: flex; gap: 10px; margin-top: 18px; }
     .filtro-nav .btn-submit { margin-top: 0; }
-    .btn-volver-mini {
-      background: none; border: 1.5px solid var(--borde); cursor: pointer;
-      font-size: 13px; font-weight: 600; color: var(--sub);
-      font-family: 'Inter', sans-serif;
-      border-radius: 10px; padding: 0 18px;
-      transition: border-color .15s, color .15s;
-      flex-shrink: 0;
-    }
-    .btn-volver-mini:hover { border-color: var(--gris); color: var(--texto); }
 
-    /* ─── OK STATE ─── */
-    .ok-state { text-align: center; padding: 20px 0; }
-    .ok-icon {
-      width: 52px; height: 52px; border-radius: 50%;
-      background: #E7F7F3;
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 16px;
-    }
-    .ok-state h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
-    .ok-state p  { font-size: 13px; color: var(--sub); line-height: 1.7; }
-    .ok-bar {
-      width: 100%; height: 3px; background: var(--borde);
-      border-radius: 3px; overflow: hidden; margin-top: 18px;
-    }
-    .ok-fill {
-      height: 3px; background: var(--azul); border-radius: 3px;
-      animation: loadbar 1.2s ease-in-out forwards;
-    }
+    .ok-state { text-align: center; padding: 18px 0; }
+    .ok-icon { width: 54px; height: 54px; border-radius: 50%; background: var(--aqua-wash); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+    .ok-state h3 { font-family: var(--display); font-size: 24px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; margin-bottom: 8px; }
+    .ok-state p { font-size: 15px; color: var(--muted); line-height: 1.6; }
+    .ok-state .precio-card { text-align: left; }
+    .ok-bar { width: 100%; height: 3px; background: #E8ECE8; overflow: hidden; margin-top: 18px; }
+    .ok-fill { height: 3px; background: var(--aqua); animation: loadbar 1.2s ease-in-out forwards; }
     @keyframes loadbar { from { width: 0; } to { width: 100%; } }
 
-    /* ─── SECTION WRAPPER ─── */
-    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 40px; }
-    section { padding: 92px 0; }
+    /* ─── TIRA ✦ ─── */
+    .tira { background: var(--ink); color: #fff; overflow: hidden; padding: 17px 0; transform: rotate(-.7deg); width: 102%; margin-left: -1%; }
+    .tira-track { display: flex; width: max-content; white-space: nowrap; animation: marquee 32s linear infinite; }
+    .tira span { font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .tira b { color: var(--lime); margin: 0 26px; font-weight: 400; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
 
-    .sec-label {
-      display: inline-block;
-      font-size: 10.5px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 1.4px;
-      color: var(--azul);
-      background: var(--azul-light);
-      padding: 3px 11px; border-radius: 100px;
-      margin-bottom: 14px;
-    }
-    .sec-h {
-      font-size: clamp(26px, 3vw, 36px);
-      font-weight: 800; letter-spacing: -1.2px;
-      line-height: 1.1; margin-bottom: 12px;
-    }
-    .sec-sub {
-      font-size: 15px; color: var(--sub);
-      line-height: 1.75; max-width: 480px;
-    }
-
-    /* ─── STATS BAND ─── */
-    .stats-band {
-      background: var(--negro);
-      padding: 52px 40px;
-      border-bottom: 1px solid rgba(255,255,255,0.07);
-      position: relative;
-      overflow: hidden;
-    }
-    .stats-band::before {
-      content: '';
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-      background-size: 64px 64px;
-      pointer-events: none;
-    }
-    .stats-band::after {
-      content: '';
-      position: absolute;
-      top: -40%; left: 20%;
-      width: 50%; height: 160%;
-      background: radial-gradient(ellipse at center, rgba(0,184,148,0.16) 0%, transparent 70%);
-      pointer-events: none;
-      animation: glowDrift 18s ease-in-out infinite reverse;
-    }
-    .stats-wrap {
-      max-width: 1160px; margin: 0 auto;
-      display: flex; justify-content: space-around; flex-wrap: wrap; gap: 36px;
-      text-align: center; position: relative; z-index: 1;
-    }
-    .stat-val {
-      font-size: clamp(34px, 5vw, 54px);
-      font-weight: 800; letter-spacing: -1.8px; line-height: 1;
-      background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0.65) 100%);
-      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .stat-label {
-      font-size: 12.5px; color: rgba(255,255,255,0.6);
-      margin-top: 8px; font-weight: 500;
-    }
-    @media (max-width: 600px) {
-      .stats-band { padding: 36px 24px; }
-      .stats-wrap { gap: 24px; }
-    }
-
-    /* ─── CÓMO FUNCIONA (bento oscuro) ─── */
-    .sec-dark {
-      background: var(--negro);
-      border-top: 1px solid rgba(255,255,255,0.07);
-      border-bottom: 1px solid rgba(255,255,255,0.07);
-      position: relative; overflow: hidden;
-    }
-    .sec-dark::after {
-      content: '';
-      position: absolute; z-index: 0;
-      top: -30%; right: -10%;
-      width: 45%; height: 140%;
-      background: radial-gradient(ellipse at center, rgba(0,184,148,0.14) 0%, transparent 70%);
-      pointer-events: none;
-      animation: glowDrift 20s ease-in-out infinite;
-    }
-    .sec-dark .wrap { position: relative; z-index: 1; }
-    .sec-label.on-dark { background: rgba(0,184,148,0.15); color: #4FD8C0; }
-    .sec-h.on-dark { color: #fff; }
-    .sec-sub.on-dark { color: rgba(255,255,255,0.65); }
-    .pasos {
-      margin-top: 56px;
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      gap: 1px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 16px;
-      overflow: hidden;
-    }
-    .paso {
-      background: var(--negro2);
-      padding: 30px 26px;
-      position: relative;
-      overflow: hidden;
-    }
-    .paso::before {
-      content: '';
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
-      background-size: 28px 28px;
-      pointer-events: none;
-    }
-    .paso-circle {
-      position: relative; z-index: 1;
-      width: 34px; height: 34px; border-radius: 50%;
-      background: rgba(0,184,148,0.15);
-      border: 1px solid rgba(0,184,148,0.4);
-      color: #4FD8C0;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 12.5px; font-weight: 700;
-      margin-bottom: 20px;
-    }
-    .paso h3 { position: relative; z-index: 1; font-size: 14px; font-weight: 700; margin-bottom: 7px; color: #fff; }
-    .paso p  { position: relative; z-index: 1; font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.65; }
+    /* ─── CÓMO FUNCIONA (foto + pasos) ─── */
+    .human { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(40px, 7vw, 110px); align-items: center; }
+    .human-image { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #E8E6DF; }
+    .human-image img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+    .image-note { position: absolute; left: 22px; bottom: 22px; background: var(--lime); padding: 16px 20px; display: grid; gap: 2px; }
+    .image-note small { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; }
+    .image-note strong { font-family: var(--display); font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+    .sec-h { font-size: clamp(44px, 5.4vw, 78px); margin: 20px 0 36px; }
+    .sec-sub { font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 640px; }
+    .steps { list-style: none; counter-reset: paso; }
+    .steps li { display: grid; grid-template-columns: 52px 1fr; gap: 16px; border-top: 1px solid var(--line); padding: 22px 0; }
+    .steps li:last-child { border-bottom: 1px solid var(--line); }
+    .steps li > b { font-size: 13px; font-weight: 700; color: var(--aqua-ink); padding-top: 3px; }
+    .steps h3 { font-size: 19px; font-weight: 700; margin-bottom: 4px; letter-spacing: -.01em; }
+    .steps p { color: var(--muted); line-height: 1.55; }
+    .human-copy .text-cta { margin-top: 30px; }
 
     /* ─── QUÉ INCLUYE ─── */
-    .incluye-grid {
-      margin-top: 48px;
-      display: grid; grid-template-columns: 1fr 340px;
-      gap: 28px; align-items: start;
-    }
-    .incluye-list {
-      border: 1px solid var(--borde);
-      border-radius: 16px; overflow: hidden;
-    }
+    .includes { background: var(--white); }
+    .section-head { display: grid; grid-template-columns: 1fr auto; gap: 24px 60px; align-items: end; margin-bottom: 56px; }
+    .section-head .sec-h { margin-bottom: 0; }
+    .section-head .sec-sub { max-width: 380px; padding-bottom: 8px; }
+    .benefit-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+    .benefit-grid article { padding: 30px 26px 34px; border-right: 1px solid var(--line); }
+    .benefit-grid article:first-child { padding-left: 0; }
+    .benefit-grid article:last-child { border-right: 0; }
+    .benefit-grid article > span { font-size: 13px; font-weight: 700; color: var(--soft); }
+    .benefit-icon { width: 34px; height: 34px; color: var(--aqua-ink); margin: 40px 0 26px; }
+    .benefit-grid h3 { font-family: var(--display); font-size: 24px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; margin-bottom: 10px; }
+    .benefit-grid p { color: var(--muted); line-height: 1.6; }
+    .includes-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-top: 48px; padding: 22px 26px; background: var(--paper); }
+    .includes-foot p { font-size: 16px; color: var(--muted); }
+    .includes-foot strong { color: var(--ink); font-family: var(--display); font-size: 22px; letter-spacing: -.02em; margin-right: 8px; }
 
-    /* Mock ilustrativo de la constancia (CSS puro, sin imagen) */
-    .constancia-wrap { position: sticky; top: calc(var(--nav-h) + 24px); }
-    .constancia-doc {
-      background: var(--blanco);
-      border: 1px solid var(--borde);
-      border-radius: 12px;
-      padding: 24px 22px 20px;
-      box-shadow: 0 12px 32px rgba(17,24,39,0.08);
-      position: relative;
-      transform: rotate(1.2deg);
-    }
-    .cd-head { margin-bottom: 18px; }
-    .cd-title { font-size: 13px; font-weight: 800; letter-spacing: -0.2px; }
-    .cd-sub { font-size: 10.5px; color: var(--gris); margin-top: 2px; }
-    .cd-line {
-      height: 8px; border-radius: 4px;
-      background: var(--fondo);
-      border: 1px solid var(--borde);
-      margin-bottom: 9px;
-    }
-    .cd-divider { height: 1px; background: var(--borde); margin: 14px 0; }
-    .cd-qr { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
-    .cd-qr-box {
-      width: 44px; height: 44px; border-radius: 6px; flex-shrink: 0;
-      background:
-        repeating-linear-gradient(0deg, var(--texto) 0 3px, transparent 3px 6px),
-        repeating-linear-gradient(90deg, var(--texto) 0 3px, var(--fondo) 3px 6px);
-      opacity: 0.75;
-    }
-    .cd-stamp {
-      position: absolute; top: 16px; right: 16px;
-      display: inline-flex; align-items: center; gap: 5px;
-      background: var(--azul-light); color: var(--azul-dark);
-      border: 1px solid #A9E8DD;
-      font-size: 11px; font-weight: 700;
-      padding: 5px 10px; border-radius: 100px;
-      transform: rotate(-4deg);
-    }
-    .constancia-caption {
-      text-align: center; font-size: 12px; color: var(--sub);
-      margin-top: 16px;
-    }
-    .incluye-row {
-      display: flex; align-items: flex-start; gap: 20px;
-      padding: 22px 28px; border-bottom: 1px solid var(--borde);
-      background: var(--blanco); transition: background .15s;
-    }
-    .incluye-row:last-child { border-bottom: none; }
-    .incluye-row:hover { background: var(--fondo); }
+    /* ─── QUÉ ES (oscuro) ─── */
+    .dark { background: var(--deep); color: #fff; }
+    .dark .tag { color: #fff; }
+    .dark-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(40px, 7vw, 110px); align-items: center; }
+    .dark h2 em { color: var(--lime); }
+    .dark .sec-sub { color: #B9CFCC; max-width: 600px; }
+    .mt-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; margin-top: 40px; }
+    .mt-list div { border-top: 1px solid rgba(255,255,255,.16); padding: 20px 0; }
+    .mt-list h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .mt-list p { color: #B9CFCC; font-size: 15px; line-height: 1.55; }
+    .dark-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
+    .dark-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .dark-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 22px; background: linear-gradient(0deg, rgba(7,63,61,.92), rgba(7,63,61,0)); font-size: 14px; color: #E3EFEC; }
+    .document { background: #fff; color: var(--ink); padding: 32px; box-shadow: 0 30px 70px rgba(0,0,0,.25); transform: rotate(1deg); }
 
-    /* ─── QUÉ ES EL MONOTRIBUTO (tarjetas) ─── */
-    .mt-cards { margin-top: 32px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .mt-card {
-      border: 1px solid var(--borde); border-radius: 14px; padding: 22px;
-      background: var(--blanco);
-      transition: border-color .2s, box-shadow .2s, transform .2s;
-    }
-    .mt-card:hover {
-      border-color: #A9E8DD;
-      box-shadow: 0 8px 24px rgba(0,184,148,0.09);
-      transform: translateY(-2px);
-    }
-    .mt-card svg {
-      color: var(--azul-dark);
-      background: var(--azul-light);
-      width: 38px; height: 38px;
-      padding: 9px; border-radius: 10px;
-      margin-bottom: 16px;
-    }
-    .mt-card h3 { font-size: 14.5px; font-weight: 700; margin-bottom: 6px; }
-    .mt-card p { font-size: 13px; color: var(--sub); line-height: 1.6; }
-    @media (max-width: 780px) { .mt-cards { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 480px) { .mt-cards { grid-template-columns: 1fr; } }
-    .inc-n {
-      font-size: 11px; font-weight: 700;
-      color: var(--azul); letter-spacing: 0.5px;
-      min-width: 24px; padding-top: 3px;
-    }
-    .inc-body h3 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
-    .inc-body p  { font-size: 13px; color: var(--sub); line-height: 1.6; }
+    /* ─── GUÍAS ─── */
+    .guias-list { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+    .guias-list a { padding: 26px 26px 30px 0; border-bottom: 1px solid var(--line); display: grid; gap: 10px; transition: color .15s; }
+    .guias-list a + a { padding-left: 26px; border-left: 1px solid var(--line); }
+    .guias-list a:nth-child(3n+1) { padding-left: 0; border-left: 0; }
+    .guias-list small { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; color: var(--aqua-ink); }
+    .guias-list strong { font-family: var(--display); font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+    .guias-list span { color: var(--muted); font-size: 15px; line-height: 1.5; }
+    .guias-list a:hover strong { color: var(--aqua-ink); }
 
-    /* ─── TESTIMONIOS ─── */
-    .test-grid {
-      margin-top: 48px;
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-    }
-    .test-card {
-      border: 1px solid var(--borde);
-      border-radius: 16px; padding: 24px;
-      background: var(--blanco);
-      transition: box-shadow .2s, transform .2s;
-    }
-    .test-card:hover {
-      box-shadow: 0 8px 28px rgba(0,0,0,0.07);
-      transform: translateY(-3px);
-    }
-    .test-stars {
-      display: flex; gap: 2px; margin-bottom: 14px;
-    }
-    .test-stars svg { width: 14px; height: 14px; fill: #F59E0B; }
-    .test-card p {
-      font-size: 13.5px; color: #374151;
-      line-height: 1.75; margin-bottom: 18px;
-    }
-    .test-info  { display: flex; align-items: center; gap: 10px; }
-    .test-avatar {
-      width: 34px; height: 34px; border-radius: 50%;
-      background: var(--azul-light);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 11px; font-weight: 700; color: var(--azul);
-      flex-shrink: 0;
-    }
-    .test-name { font-size: 12.5px; font-weight: 600; color: var(--texto); }
-    .test-rol  { font-size: 11.5px; color: var(--gris); }
+    /* ─── FAQ ─── */
+    .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(40px, 7vw, 110px); }
+    .faq-grid .sec-h { position: sticky; top: calc(var(--nav-h) + 30px); }
+    .faq-item { border-top: 1px solid var(--line); }
+    .faq-item:last-child { border-bottom: 1px solid var(--line); }
+    .faq-trigger { width: 100%; background: none; border: 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 0; text-align: left; font-size: 18px; font-weight: 700; color: var(--ink); }
+    .faq-trigger:hover { color: var(--aqua-ink); }
+    .faq-icon { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background .2s, transform .25s; }
+    .faq-icon svg { width: 12px; height: 12px; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--lime); border-color: var(--lime); }
+    .faq-content { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+    .faq-item.open .faq-content { max-height: 420px; }
+    .faq-body { color: var(--muted); font-size: 16px; line-height: 1.7; padding: 0 50px 26px 0; }
 
-    /* ─── FAQ (custom accordion) ─── */
-    .faq-list {
-      margin-top: 44px; max-width: 680px;
-      border: 1px solid var(--borde);
-      border-radius: 16px;
-      padding: 6px 24px;
-      background: var(--blanco);
-    }
-    .faq-item { border-bottom: 1px solid var(--borde); }
-    .faq-item:last-child { border-bottom: none; }
+    /* ─── CTA FINAL ─── */
+    .final { margin: 0 max(3vw, 16px) 40px; background: var(--aqua); padding: 72px max(4vw, 28px); display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+    .final .tag b { background: var(--ink); box-shadow: none; }
+    .final h2 { font-size: clamp(42px, 5vw, 76px); margin-top: 18px; }
+    .final h2 em { color: var(--ink); }
+    .final p { margin-top: 16px; font-size: 18px; max-width: 520px; }
+    .final .btn { white-space: nowrap; padding: 18px 26px; font-size: 16px; }
 
-    .faq-trigger {
-      width: 100%; background: none; border: none;
-      padding: 19px 0;
-      font-size: 14px; font-weight: 600;
-      cursor: pointer; font-family: 'Inter', sans-serif;
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 16px; color: var(--texto); text-align: left;
-      user-select: none;
-    }
-    .faq-trigger:hover { color: var(--azul); }
-    .faq-icon {
-      width: 24px; height: 24px; flex-shrink: 0; border-radius: 50%;
-      border: 1px solid var(--borde);
-      display: flex; align-items: center; justify-content: center;
-      transition: background .2s, border-color .2s;
-    }
-    .faq-icon svg {
-      width: 12px; height: 12px; color: var(--gris);
-      transition: transform .25s ease, color .2s;
-    }
-    .faq-item.open .faq-icon { background: var(--negro); border-color: var(--negro); }
-    .faq-item.open .faq-icon svg { color: #fff; transform: rotate(45deg); }
+    /* ─── AVISO + FOOTER ─── */
+    .aviso { max-width: 1000px; margin: 0 auto; padding: 24px max(4vw, 24px) 44px; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .aviso strong { color: var(--ink); }
+    .aviso a { text-decoration: underline; font-weight: 600; color: var(--aqua-ink); }
+    footer { background: #111C26; color: #fff; padding: 46px max(4vw, 24px); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px 40px; }
+    footer .logo { color: #fff; }
+    footer .logo span { color: var(--aqua); }
+    footer p { color: #9AA7B0; font-size: 14px; }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px 24px; font-size: 14px; color: #C3CCD2; }
+    .footer-links a:hover { color: var(--lime); }
 
-    .faq-content {
-      overflow: hidden; max-height: 0;
-      transition: max-height .38s cubic-bezier(0.4,0,0.2,1);
-    }
-    .faq-item.open .faq-content { max-height: 460px; }
-    .faq-body {
-      padding: 0 0 20px;
-      font-size: 13.5px; color: var(--sub); line-height: 1.8;
-    }
-
-    /* ─── CTA FINAL (oscura, mismo lenguaje que el hero) ─── */
-    .cta-section {
-      background: var(--negro);
-      padding: 100px 40px;
-      text-align: center;
-      position: relative; overflow: hidden;
-      border-top: 1px solid rgba(255,255,255,0.07);
-    }
-    .cta-section::before {
-      content: '';
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
-      background-size: 72px 72px;
-      pointer-events: none;
-    }
-    .cta-section::after {
-      content: '';
-      position: absolute;
-      top: 50%; left: 50%;
-      width: 700px; height: 340px;
-      background: radial-gradient(ellipse, rgba(0,184,148,0.2) 0%, transparent 70%);
-      pointer-events: none;
-      animation: glowDriftCenter 15s ease-in-out infinite;
-    }
-    @keyframes glowDriftCenter {
-      0%   { transform: translate(-50%, -50%) scale(1); }
-      50%  { transform: translate(-58%, -42%) scale(1.15); }
-      100% { transform: translate(-50%, -50%) scale(1); }
-    }
-    .cta-section h2 {
-      font-size: clamp(28px, 4vw, 46px);
-      font-weight: 800; color: #fff;
-      letter-spacing: -1.5px; line-height: 1.08;
-      margin-bottom: 14px; position: relative; z-index: 1;
-    }
-    .cta-section h2 em { font-style: normal; color: rgba(255,255,255,0.4); }
-    .cta-section p {
-      color: rgba(255,255,255,0.6); font-size: 15px;
-      margin-bottom: 34px; position: relative; z-index: 1;
-    }
-    .btn-cta-white {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: linear-gradient(135deg, #00B894 0%, #0055BA 100%); color: #fff;
-      font-size: 14px; font-weight: 700;
-      padding: 14px 28px; border-radius: 10px;
-      text-decoration: none;
-      transition: background .15s, transform .12s;
-      letter-spacing: -0.1px;
-      position: relative; z-index: 1;
-    }
-    .btn-cta-white:hover { background: linear-gradient(135deg, #009B80 0%, #00499F 100%); transform: translateY(-2px); }
-    .btn-inline-cta {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: linear-gradient(135deg, #00B894 0%, #0055BA 100%); color: #fff;
-      font-size: 14px; font-weight: 600;
-      padding: 12px 22px; border-radius: 10px;
-      text-decoration: none;
-      transition: background .15s, transform .1s;
-    }
-    .btn-inline-cta:hover { background: linear-gradient(135deg, #009B80 0%, #00499F 100%); transform: translateY(-1px); }
-
-    /* ─── FOOTER ─── */
-    .aviso {
-      background: var(--fondo); border-top: 1px solid var(--borde);
-      padding: 26px 40px; text-align: center;
-      font-size: 12px; color: var(--sub); line-height: 1.8;
-    }
-    .aviso-inner { max-width: 860px; margin: 0 auto; }
-    .aviso strong { color: var(--texto); }
-    .aviso a { color: var(--verde); text-decoration: underline; }
-
-    /* Datos del negocio */
-    .footer-datos {
-      background: var(--blanco); border-top: 1px solid var(--borde);
-      padding: 28px 40px;
-    }
-    .footer-datos-inner {
-      max-width: 1160px; margin: 0 auto;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 16px 32px;
-    }
-    .fdato-label {
-      font-size: 10.5px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.6px; color: var(--gris); margin-bottom: 3px;
-    }
-    .fdato-val { font-size: 13px; color: var(--texto); font-weight: 500; }
-    .fdato-val a { color: var(--verde); text-decoration: none; }
-    .fdato-val a:hover { text-decoration: underline; }
-    footer {
-      padding: 22px 40px;
-      display: flex; align-items: center; justify-content: space-between;
-      font-size: 12.5px; color: var(--sub);
-      max-width: 1160px; margin: 0 auto;
-      flex-wrap: wrap; gap: 10px;
-    }
-    footer a { color: var(--sub); text-decoration: none; transition: color .15s; }
-    footer a:hover { color: var(--texto); }
-
-    /* ─── PANTALLA POST-PAGO (overlay gracias + redirección a WhatsApp) ─── */
-    .pago-ok-overlay {
-      position: fixed; inset: 0; z-index: 9999;
-      display: none; align-items: center; justify-content: center;
-      padding: 32px; overflow: hidden;
-      background: var(--negro);
-    }
+    /* ─── PANTALLA POST-PAGO ─── */
+    .pago-ok-overlay { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; padding: 32px; overflow: auto; background: var(--deep); }
     .pago-ok-overlay.visible { display: flex; }
-    .pago-ok-overlay::before {
-      content: ''; position: absolute; inset: 0; pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
-      background-size: 72px 72px;
-    }
-    .pago-ok-overlay::after {
-      content: ''; position: absolute; top: 50%; left: 50%; pointer-events: none;
-      width: 760px; height: 440px;
-      background: radial-gradient(ellipse, rgba(0,184,148,0.22) 0%, transparent 70%);
-      animation: glowDriftCenter 15s ease-in-out infinite;
-    }
-    .pago-ok-card {
-      position: relative; z-index: 1;
-      max-width: 470px; width: 100%; text-align: center;
-      animation: pagoOkIn .6s cubic-bezier(.16,1,.3,1) both;
-    }
-    @keyframes pagoOkIn {
-      from { opacity: 0; transform: translateY(26px) scale(.96); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    /* Check animado con anillo pulsante */
-    .pago-ok-check { position: relative; width: 92px; height: 92px; margin: 0 auto 28px; }
-    .pago-ok-check-ring {
-      position: absolute; inset: 0; border-radius: 50%;
-      background: rgba(0,184,148,0.14);
-      border: 1.5px solid rgba(0,184,148,0.45);
-    }
-    .pago-ok-check-ring::after {
-      content: ''; position: absolute; inset: -1.5px; border-radius: 50%;
-      border: 1.5px solid rgba(0,184,148,0.55);
-      animation: pagoOkPulse 2.2s ease-out infinite;
-    }
-    @keyframes pagoOkPulse {
-      0%   { transform: scale(1);   opacity: .75; }
-      100% { transform: scale(1.55); opacity: 0; }
-    }
-    .pago-ok-check svg { position: absolute; inset: 24px; width: 44px; height: 44px; }
-    .pago-ok-check svg path {
-      stroke-dasharray: 30; stroke-dashoffset: 30;
-      animation: pagoOkDraw .55s .4s cubic-bezier(.65,0,.35,1) forwards;
-    }
+    .pago-ok-card { position: relative; max-width: 480px; width: 100%; text-align: center; color: #fff; animation: pagoOkIn .6s cubic-bezier(.16,1,.3,1) both; }
+    @keyframes pagoOkIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    .pago-ok-check { position: relative; width: 88px; height: 88px; margin: 0 auto 26px; }
+    .pago-ok-check-ring { position: absolute; inset: 0; border-radius: 50%; background: rgba(201,241,43,.12); border: 1.5px solid rgba(201,241,43,.5); }
+    .pago-ok-check-ring::after { content: ""; position: absolute; inset: -1.5px; border-radius: 50%; border: 1.5px solid rgba(201,241,43,.55); animation: pagoOkPulse 2.2s ease-out infinite; }
+    @keyframes pagoOkPulse { 0% { transform: scale(1); opacity: .75; } 100% { transform: scale(1.55); opacity: 0; } }
+    .pago-ok-check svg { position: absolute; inset: 22px; width: 44px; height: 44px; }
+    .pago-ok-check svg path { stroke: var(--lime); stroke-dasharray: 30; stroke-dashoffset: 30; animation: pagoOkDraw .55s .4s cubic-bezier(.65,0,.35,1) forwards; }
     @keyframes pagoOkDraw { to { stroke-dashoffset: 0; } }
-
-    .pago-ok-card h2 {
-      font-size: clamp(27px, 4vw, 34px); font-weight: 800;
-      letter-spacing: -1px; line-height: 1.1; margin-bottom: 12px;
-      background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0.7) 100%);
-      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .pago-ok-card > p {
-      font-size: 14.5px; color: rgba(255,255,255,0.6);
-      line-height: 1.7; margin: 0 auto 26px; max-width: 390px;
-    }
-
-    /* Próximos pasos */
-    .pago-ok-steps {
-      list-style: none; margin: 0 auto 28px; padding: 0;
-      max-width: 360px; text-align: left;
-      display: flex; flex-direction: column; gap: 9px;
-    }
-    .pago-ok-steps li {
-      display: flex; align-items: center; gap: 12px;
-      font-size: 13px; color: rgba(255,255,255,0.82); line-height: 1.4;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 11px; padding: 12px 14px;
-      animation: pagoOkIn .5s both;
-    }
-    .pago-ok-steps li:nth-child(1) { animation-delay: .30s; }
-    .pago-ok-steps li:nth-child(2) { animation-delay: .42s; }
-    .pago-ok-steps li:nth-child(3) { animation-delay: .54s; }
-    .pago-ok-steps .st-num {
-      width: 23px; height: 23px; border-radius: 50%; flex-shrink: 0;
-      background: rgba(0,184,148,0.15); border: 1px solid rgba(0,184,148,0.4);
-      color: #4FD8C0; font-size: 11.5px; font-weight: 700;
-      display: flex; align-items: center; justify-content: center;
-    }
-
-    .pago-ok-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      background: #25D366; color: #fff;
-      font-size: 15.5px; font-weight: 700;
-      padding: 15px 34px; border-radius: 13px; text-decoration: none;
-      box-shadow: 0 8px 30px rgba(37,211,102,0.45);
-      transition: transform .12s, box-shadow .2s;
-    }
-    .pago-ok-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(37,211,102,0.6); }
+    .pago-ok-card h2 { font-size: clamp(32px, 5vw, 44px); margin-bottom: 14px; }
+    .pago-ok-card > p { font-size: 16px; color: #B9CFCC; line-height: 1.65; margin: 0 auto 26px; max-width: 400px; }
+    .pago-ok-steps { list-style: none; margin: 0 auto 28px; max-width: 380px; text-align: left; display: grid; gap: 0; }
+    .pago-ok-steps li { display: flex; align-items: center; gap: 14px; font-size: 15px; color: #E3EFEC; line-height: 1.4; border-top: 1px solid rgba(255,255,255,.14); padding: 13px 0; }
+    .pago-ok-steps .st-num { font-size: 13px; font-weight: 700; color: var(--lime); width: 22px; flex-shrink: 0; }
+    .pago-ok-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #25D366; color: #fff; font-size: 16px; font-weight: 700; padding: 16px 30px; border-radius: 4px; transition: transform .15s; }
+    .pago-ok-btn:hover { transform: translateY(-2px); }
     .pago-ok-btn svg { width: 21px; height: 21px; fill: #fff; }
-
-    /* Barra de redirección automática */
     .pago-ok-redir { margin: 22px auto 0; max-width: 340px; }
-    .pago-ok-redir-txt {
-      display: inline-flex; align-items: center; gap: 7px;
-      font-size: 12px; color: rgba(255,255,255,0.42); margin-bottom: 9px;
-    }
-    .pago-ok-redir-txt svg { width: 12px; height: 12px; animation: spin .8s linear infinite; }
-    .pago-ok-bar { height: 3px; width: 100%; border-radius: 3px; background: rgba(255,255,255,0.1); overflow: hidden; }
-    .pago-ok-bar span { display: block; height: 100%; width: 0; border-radius: 3px; background: linear-gradient(90deg, #00B894, #25D366); }
+    .pago-ok-redir-txt { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #9FBDB9; margin-bottom: 10px; }
+    .pago-ok-redir-txt svg { width: 13px; height: 13px; animation: spin .8s linear infinite; }
+    .pago-ok-bar { height: 3px; width: 100%; background: rgba(255,255,255,.12); overflow: hidden; }
+    .pago-ok-bar span { display: block; height: 100%; width: 0; background: #25D366; }
     .pago-ok-overlay.visible .pago-ok-bar span { animation: pagoOkBar 4s linear forwards; }
     @keyframes pagoOkBar { to { width: 100%; } }
+    .pago-pend .pago-ok-check-ring { background: rgba(245,158,11,.14); border-color: rgba(245,158,11,.5); }
+    .pago-pend .pago-ok-check-ring::after { border-color: rgba(245,158,11,.55); }
+    .pago-pend .pago-ok-check svg path { stroke: #F5B23B; }
+    .pago-pend .pago-ok-steps .st-num { color: #F5B23B; }
+    .pago-pend-aviso { max-width: 400px; margin: 0 auto 24px; padding: 13px 16px; background: rgba(245,158,11,.1); border-left: 3px solid #F5B23B; font-size: 14px; line-height: 1.6; color: #FCE1B0; text-align: left; }
+    .pago-pend-nota { margin-top: 20px; font-size: 13px; color: #9FBDB9; }
 
-    /* ─── Variante "pago pendiente": la persona generó un cupón de efectivo
-       (Rapipago / Pago Fácil) pero todavía no lo pagó. Mismo layout que la
-       pantalla de éxito pero en ámbar, para que NO se lea como compra cerrada
-       y quede claro que falta un paso. Sin redirección automática: el cupón
-       está en la pestaña de MercadoPago y no queremos sacarla de ahí. ─── */
-    .pago-pend .pago-ok-check-ring { background: rgba(245,158,11,0.14); border-color: rgba(245,158,11,0.45); }
-    .pago-pend .pago-ok-check-ring::after { border-color: rgba(245,158,11,0.55); }
-    .pago-pend .pago-ok-steps .st-num {
-      background: rgba(245,158,11,0.15); border-color: rgba(245,158,11,0.4); color: #FBBF24;
-    }
-    .pago-pend .pago-ok-steps li:nth-child(4) { animation-delay: .66s; }
-    .pago-pend-aviso {
-      max-width: 390px; margin: 0 auto 24px; padding: 13px 16px;
-      background: rgba(245,158,11,0.09); border: 1px solid rgba(245,158,11,0.28);
-      border-radius: 12px; font-size: 13px; line-height: 1.6; color: #FCD9A0;
-    }
-    .pago-pend .pago-ok-btn {
-      background: #25D366; box-shadow: 0 8px 30px rgba(37,211,102,0.45);
-    }
-    .pago-pend-nota { margin-top: 20px; font-size: 12px; color: rgba(255,255,255,0.4); }
-
-    /* ─── WHATSAPP FLOAT ─── */
-    .wa-float {
-      position: fixed; bottom: 28px; right: 28px; z-index: 300;
-      width: 52px; height: 52px; border-radius: 50%;
-      background: #25D366;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 20px rgba(37,211,102,0.45);
-      transition: transform .2s, box-shadow .2s;
-      text-decoration: none;
-    }
-    .wa-float:hover {
-      transform: scale(1.08) translateY(-2px);
-      box-shadow: 0 8px 30px rgba(37,211,102,0.55);
-    }
+    /* ─── WHATSAPP + STICKY ─── */
+    .wa-float { position: fixed; bottom: 24px; right: 24px; z-index: 300; width: 56px; height: 56px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 30px rgba(37,211,102,.35); transition: transform .2s; }
+    .wa-float:hover { transform: translateY(-2px) scale(1.05); }
     .wa-float svg { width: 28px; height: 28px; fill: #fff; }
-
-    /* ─── MOBILE STICKY CTA ─── */
-    .mobile-sticky {
-      display: none;
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 300;
-      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-      background: rgba(18,21,29,0.96);
-      backdrop-filter: blur(16px);
-      border-top: 1px solid rgba(255,255,255,0.06);
-      transform: translateY(100%);
-      transition: transform .3s ease;
-    }
-    .mobile-sticky.visible { transform: translateY(0); }
-    .btn-sticky {
-      display: block; width: 100%;
-      background: linear-gradient(135deg, #00B894 0%, #0055BA 100%); color: #fff;
-      font-size: 14px; font-weight: 600;
-      padding: 13px; border-radius: 10px;
-      text-align: center; text-decoration: none;
-      font-family: 'Inter', sans-serif;
-      transition: background .15s;
-    }
-    .btn-sticky:hover { background: linear-gradient(135deg, #009B80 0%, #00499F 100%); }
+    .mobile-sticky { display: none; position: fixed; left: 16px; right: 84px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 300; transform: translateY(150%); transition: transform .3s ease; }
+    .mobile-sticky.visible { transform: none; }
+    .btn-sticky { display: block; text-align: center; background: var(--deep); color: var(--lime); font-size: 15px; font-weight: 800; padding: 16px 18px; border-radius: 4px; box-shadow: 0 10px 30px rgba(7,63,61,.3); }
 
     /* ─── RESPONSIVE ─── */
-    @media (max-width: 960px) {
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 0;
-        padding: calc(var(--nav-h) + 32px) 24px 64px;
-        min-height: auto;
-      }
-      /* Form primero en mobile: los hijos de .hero-left pasan a ser items
-         de la grilla de .hero (display:contents) y se reordenan para que
-         el formulario quede inmediatamente despues del titulo.
-         Desktop (>960px) no se toca. */
-      .hero-left { display: contents; }
-      .hero-eyebrow { order: 1; }
-      .hero h1 { order: 2; margin-bottom: 14px; }
-      /* Aviso legal antes del formulario: tiene que verse sin scrollear
-         también en mobile (compliance Google Ads) */
-      .hero-aviso { order: 2; margin: 0 0 22px; }
-      .form-card { order: 3; margin: 0 auto 44px; width: 100%; }
-      .hero-desc { order: 4; }
-      .hero-puntos { order: 5; }
-      .hero-nums { order: 7; }
-      .form-card { max-width: 520px; }
-      .pasos { grid-template-columns: 1fr 1fr; }
-      .pasos::before { display: none; }
-      .paso { padding: 0; margin-bottom: 36px; }
-      .test-grid { grid-template-columns: 1fr 1fr; }
-      .incluye-grid { grid-template-columns: 1fr; }
-      .constancia-wrap { position: static; max-width: 340px; margin: 0 auto; }
-      .wrap { padding: 0 24px; }
-      section { padding: 68px 0; }
-      nav { padding: 0 24px; }
-      .cta-section { padding: 76px 24px; }
-      .aviso, footer { padding-left: 24px; padding-right: 24px; }
+    @media (max-width: 1080px) {
+      .nav-links a:not(.btn) { display: none; }
+      .benefit-grid { grid-template-columns: 1fr 1fr; }
+      .benefit-grid article { border-bottom: 1px solid var(--line); }
+      .benefit-grid article:nth-child(2n) { border-right: 0; }
+      .benefit-grid article:nth-child(2n+1) { padding-left: 0; }
     }
-    @media (max-width: 600px) {
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; gap: 0; padding: 28px 20px 64px; }
+      .hero-left { display: contents; }
+      .hero .tag { order: 1; }
+      .hero h1 { order: 2; margin: 16px 0 18px; }
+      /* Aviso legal antes del formulario: visible sin scrollear (compliance Google Ads) */
+      .hero-aviso { order: 3; margin-bottom: 26px; }
+      .form-card { order: 4; width: 100%; max-width: 560px; margin: 0 auto 40px; }
+      .hero-desc { order: 5; }
+      .hero-puntos { order: 6; }
+      .hero-proof { order: 7; }
+      .human, .dark-grid, .faq-grid { grid-template-columns: 1fr; }
+      .human-image { max-height: 640px; }
+      .faq-grid .sec-h { position: static; }
+      .section-head { grid-template-columns: 1fr; }
+      .guias-list { grid-template-columns: 1fr; }
+      .guias-list a, .guias-list a + a { padding: 22px 0; border-left: 0; }
+      .final { flex-direction: column; align-items: flex-start; }
+      footer { grid-template-columns: 1fr; }
+      .footer-links { justify-content: flex-start; }
+    }
+    @media (max-width: 640px) {
+      :root { --nav-h: 66px; }
       html { scroll-behavior: auto; }
-      nav .nav-links a:not(.btn-nav) { display: none; }
-      .hero-nums { gap: 22px; }
-      .pasos { grid-template-columns: 1fr; }
-      .test-grid { grid-template-columns: 1fr; }
-      .frow { grid-template-columns: 1fr; }
-      footer { flex-direction: column; gap: 8px; text-align: center; padding-bottom: 88px; }
-      .wa-float { display: flex; bottom: 86px; right: 16px; z-index: 350; }
+      section { padding: 80px 0; }
+      .logo { font-size: 18px; }
+      .nav-links .btn { padding: 11px 14px; font-size: 13px; }
+      .hero h1 { font-size: clamp(38px, 11vw, 48px); }
+      .hero-desc { font-size: 17px; }
+      .hero-proof { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 12px; }
+      .hero-proof i { display: none; }
+      .hero-proof strong { font-size: 20px; }
+      .form-card { padding: 28px 20px 22px; }
+      .form-card::before { left: -6px; right: 14px; top: -8px; height: 8px; }
+      .frow { grid-template-columns: 1fr; gap: 0; }
+      .precio-card { grid-template-columns: 1fr; gap: 4px; }
+      .precio-monto { grid-row: auto; font-size: 28px; }
+      .precio-label { order: -1; }
+      .sec-h { font-size: clamp(38px, 11vw, 48px); }
+      .benefit-grid { grid-template-columns: 1fr; }
+      .benefit-grid article, .benefit-grid article:first-child { padding: 26px 0; border-right: 0; }
+      .benefit-icon { margin: 22px 0 18px; }
+      .mt-list { grid-template-columns: 1fr; }
+      .faq-trigger { font-size: 17px; }
+      .faq-body { padding-right: 0; }
+      .final { margin: 0 0 32px; padding: 56px 20px; }
+      .final .btn { width: 100%; }
+      .wa-float { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); }
       .mobile-sticky { display: block; }
+      footer { padding-bottom: 104px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+      .tira-track { animation: none; }
     }
   </style>
+
 </head>
 <body>
 
 <!-- NAV -->
-<nav>
+<nav class="top" aria-label="Principal">
   <a href="#" class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><img src="logo-ts-80.png" alt="" width="40" height="20">Alta<span>Monotributo</span></a>
   <div class="nav-links">
     <a href="#como-funciona">Cómo funciona</a>
+    <a href="#que-incluye">Qué incluye</a>
     <a href="/guias/">Guías</a>
-    <a href="acerca-de-nosotros.html">Nosotros</a>
     <a href="#faq">Preguntas</a>
-    <a href="#formulario" class="btn-nav">Darme de alta</a>
+    <a href="#formulario" class="btn">Darme de alta</a>
   </div>
 </nav>
 
+<main>
 <!-- HERO -->
-<div class="hero-bg">
-  <div class="hero">
+<div class="hero">
 
-    <!-- Izquierda -->
-    <div class="hero-left">
-      <div class="hero-eyebrow">
-        <span class="eyebrow-dot"></span>
-        <span class="eyebrow-text">Disponible ahora · Tiempo estimado: 24hs hábiles</span>
-      </div>
+  <div class="hero-left">
+    <span class="tag"><b></b>Disponible hoy · 24 hs hábiles</span>
 
-      <h1>Tu alta de Monotributo<br>lista para facturar,<br><em>en 24hs</em></h1>
+    <h1>Tu alta de Monotributo, lista para facturar <em>en 24&nbsp;hs.</em></h1>
 
-      <p class="hero-desc">
-        Completás el formulario en 1 minuto, nuestro contador matriculado hace todo el trámite ante ARCA por vos y recibís la constancia de inscripción que emite ARCA, lista para facturar. Rápido, seguro y 100% online.
-      </p>
-
-      <div class="hero-puntos">
-        <div class="punto">
-          <span class="punto-check">
-            <svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#00B894" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          Constancia de inscripción en menos de 24hs hábiles
-        </div>
-        <div class="punto">
-          <span class="punto-check">
-            <svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#00B894" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          Categoría correcta según tu actividad e ingresos
-        </div>
-        <div class="punto">
-          <span class="punto-check">
-            <svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#00B894" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          No te pedimos la clave fiscal en el formulario
-        </div>
-        <div class="punto">
-          <span class="punto-check">
-            <svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#00B894" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          Soporte por WhatsApp después del alta
-        </div>
-      </div>
-
-      <div class="hero-aviso">
-        <strong>Aviso legal:</strong> AltaMonotributo.com es un servicio privado de asistencia. No somos ARCA ni estamos afiliados al gobierno.
-      </div>
-
-      <div class="hero-nums">
-        <div class="num-item">
-          <div class="num-val">+100k</div>
-          <div class="num-label">descargas de la app Tributo Simple</div>
-        </div>
-        <div class="num-item">
-          <div class="num-val">24hs</div>
-          <div class="num-label">tiempo promedio</div>
-        </div>
-        <div class="num-item">
-          <div class="num-val">100%</div>
-          <div class="num-label">online</div>
-        </div>
-      </div>
+    <div class="hero-aviso">
+      <strong>Aviso legal:</strong> AltaMonotributo.com es un servicio privado de asistencia. No somos ARCA ni estamos afiliados al gobierno.
     </div>
 
-    <!-- Formulario -->
-    <div class="form-card" id="formulario">
+    <p class="hero-desc">
+      Completás el formulario en un minuto, un contador matriculado hace todo el trámite ante ARCA por vos y recibís la constancia de inscripción que emite ARCA, lista para facturar. 100% online.
+    </p>
+
+    <ul class="hero-puntos">
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#C9F12B"/><path d="M6 10.2l2.6 2.6L14 7.4" stroke="#14212C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Constancia de inscripción en menos de 24 hs hábiles</li>
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#C9F12B"/><path d="M6 10.2l2.6 2.6L14 7.4" stroke="#14212C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Categoría correcta según tu actividad e ingresos</li>
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#C9F12B"/><path d="M6 10.2l2.6 2.6L14 7.4" stroke="#14212C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>No te pedimos la clave fiscal en el formulario</li>
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#C9F12B"/><path d="M6 10.2l2.6 2.6L14 7.4" stroke="#14212C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Soporte por WhatsApp después del alta</li>
+    </ul>
+
+    <div class="hero-proof">
+      <div><strong>24 hs</strong><span>hábiles, como máximo</span></div>
+      <i aria-hidden="true"></i>
+      <div><strong>Contador</strong><span>matriculado</span></div>
+      <i aria-hidden="true"></i>
+      <div><strong>100%</strong><span>online</span></div>
+    </div>
+  </div>
+
+  <!-- Formulario -->
+
+  <div class="form-card" id="formulario">
 
       <!-- TARJETA DE PRECIO (transparencia comercial — requisito compliance
            Google Ads: el honorario debe verse antes del formulario, sin scroll) -->
@@ -1638,195 +893,127 @@
       </div>
 
     </div><!-- /form-card -->
-  </div><!-- /hero -->
-</div><!-- /hero-bg -->
 
-<!-- QUÉ ES EL MONOTRIBUTO (SEO) -->
-<section id="que-es-monotributo">
-  <div class="wrap">
-    <h2 class="sec-h reveal">¿Qué es el Monotributo?</h2>
-    <p class="sec-sub reveal" style="max-width:none;margin-top:8px;">Es el nombre con el que se conoce al Régimen Simplificado para Pequeños Contribuyentes: una forma de estar en blanco ante ARCA (ex AFIP) pagando un monto fijo por mes en vez de tener que calcular y liquidar impuestos por separado como hace una empresa. Lo usan quienes trabajan de forma independiente — freelancers, oficios, comercio, profesionales — para poder facturar legalmente sin la carga administrativa de un régimen general.</p>
-    <p class="sec-sub reveal" style="max-width:none;margin-top:12px;font-weight:600;color:var(--texto);">Esa cuota mensual reemplaza varios trámites e impuestos que, de otro modo, pagarías por separado:</p>
-    <div class="mt-cards reveal">
-      <div class="mt-card">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 20V10M12 20V4M20 20v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <h3>IVA</h3>
-        <p>Ya viene prorrateado en tu cuota, sin declaraciones aparte cada mes.</p>
-      </div>
-      <div class="mt-card">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-        <h3>Ganancias</h3>
-        <p>Quedás exento mientras te mantengas dentro de tu categoría.</p>
-      </div>
-      <div class="mt-card">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.5-9.5-9A5 5 0 0112 6a5 5 0 019.5 5c-2.5 4.5-9.5 9-9.5 9z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-        <h3>Aportes jubilatorios</h3>
-        <p>Cada mes que pagás suma como año trabajado para tu jubilación futura.</p>
-      </div>
-      <div class="mt-card">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 21V5a1 1 0 011-1h6a1 1 0 011 1v16M12 21v-8h6a1 1 0 011 1v7" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 8h1M7 11h1M7 14h1M10 8h1M10 11h1M10 14h1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <h3>Obra social</h3>
-        <p>Cobertura médica (PMO) incluida, sin trámite adicional.</p>
-      </div>
-    </div>
-  </div>
-</section>
+</div><!-- /hero -->
 
-<!-- STATS BAND -->
-<div class="stats-band">
-  <div class="stats-wrap">
-    <div class="stat-item">
-      <div class="stat-val" data-target="100" data-prefix="+" data-suffix="k">+100k</div>
-      <div class="stat-label">descargas de la app Tributo Simple</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-val" data-target="24" data-suffix="hs">24hs</div>
-      <div class="stat-label">tiempo promedio de entrega</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-val" data-target="100" data-suffix="%">100%</div>
-      <div class="stat-label">online, sin filas ni portales</div>
-    </div>
+<!-- TIRA -->
+<div class="tira" aria-hidden="true">
+  <div class="tira-track">
+    <span>Alta ante ARCA<b>✦</b>Constancia en 24 hs hábiles<b>✦</b>Categoría correcta<b>✦</b>Soporte por WhatsApp<b>✦</b>100% online<b>✦</b>Contador matriculado<b>✦</b></span>
+    <span>Alta ante ARCA<b>✦</b>Constancia en 24 hs hábiles<b>✦</b>Categoría correcta<b>✦</b>Soporte por WhatsApp<b>✦</b>100% online<b>✦</b>Contador matriculado<b>✦</b></span>
   </div>
 </div>
 
-
 <!-- CÓMO FUNCIONA -->
-<section id="como-funciona" class="sec-dark">
-  <div class="wrap">
-    <div class="sec-label on-dark reveal">Cómo funciona</div>
-    <h2 class="sec-h on-dark reveal">Sin burocracia ni vueltas.</h2>
-    <p class="sec-sub on-dark reveal">No necesitás entender nada de ARCA. Cuatro pasos y listo.</p>
-    <div class="pasos">
-      <div class="paso reveal reveal-d1">
-        <div class="paso-circle">01</div>
-        <h3>Completás el formulario</h3>
-        <p>Nombre, actividad y domicilio. Son dos minutos. Solo necesitás el DNI.</p>
-      </div>
-      <div class="paso reveal reveal-d2">
-        <div class="paso-circle">02</div>
-        <h3>Coordinamos el pago</h3>
-        <p>Revisamos tus datos y te mandamos el link de MercadoPago por WhatsApp.</p>
-      </div>
-      <div class="paso reveal reveal-d3">
-        <div class="paso-circle">03</div>
-        <h3>Hacemos el trámite</h3>
-        <p>Nuestro equipo gestiona el alta completa ante ARCA. Vos no entrás a ningún portal.</p>
-      </div>
-      <div class="paso reveal reveal-d4">
-        <div class="paso-circle">04</div>
-        <h3>Recibís la constancia</h3>
-        <p>En menos de 24hs hábiles te enviamos la constancia de inscripción emitida por ARCA. Podés facturar.</p>
-      </div>
-    </div>
-    <div class="reveal" style="margin-top:40px;text-align:center;">
-      <a href="#formulario" class="btn-inline-cta">
-        Empezar mi alta
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+<section id="como-funciona">
+  <div class="wrap human">
+    <figure class="human-image reveal">
+      <img src="img/emprendedora.jpg" alt="Emprendedora en su local revisando el celular" width="1000" height="1504" loading="lazy" decoding="async">
+      <figcaption class="image-note"><small>Plazo máximo</small><strong>24 hs hábiles</strong></figcaption>
+    </figure>
+    <div class="human-copy">
+      <span class="tag reveal"><b></b>Cómo funciona</span>
+      <h2 class="sec-h reveal">Cuatro pasos, <em>cero vueltas.</em></h2>
+      <ol class="steps">
+        <li class="reveal reveal-d1"><b>01</b><div><h3>Completás el formulario</h3><p>Nombre, actividad y domicilio. Son dos minutos. Solo necesitás el DNI.</p></div></li>
+        <li class="reveal reveal-d2"><b>02</b><div><h3>Coordinamos el pago</h3><p>Revisamos tus datos y pagás con Mercado Pago. Si necesitás, te mandamos el link por WhatsApp.</p></div></li>
+        <li class="reveal reveal-d3"><b>03</b><div><h3>Hacemos el trámite</h3><p>Un contador matriculado gestiona el alta completa ante ARCA. Vos no entrás a ningún portal.</p></div></li>
+        <li class="reveal reveal-d4"><b>04</b><div><h3>Recibís la constancia</h3><p>En menos de 24 hs hábiles te enviamos la constancia de inscripción emitida por ARCA. Ya podés facturar.</p></div></li>
+      </ol>
+      <a href="#formulario" class="text-cta reveal">Empezar mi alta <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
-
 
 <!-- QUÉ INCLUYE -->
-<section>
+<section id="que-incluye" class="includes">
   <div class="wrap">
-    <div class="sec-label reveal">Qué incluye</div>
-    <h2 class="sec-h reveal">Un pago, todo resuelto.</h2>
-    <p class="sec-sub reveal">Sin cobros extras después. Lo que acordamos es lo que pasa.</p>
-    <div class="incluye-grid reveal">
-      <div class="incluye-list">
-        <div class="incluye-row">
-          <div class="inc-n">01</div>
-          <div class="inc-body">
-            <h3>Alta ante ARCA</h3>
-            <p>Inscripción completa en el Régimen Simplificado con la categoría correcta para tu situación.</p>
-          </div>
-        </div>
-        <div class="incluye-row">
-          <div class="inc-n">02</div>
-          <div class="inc-body">
-            <h3>Constancia de inscripción</h3>
-            <p>El comprobante de inscripción que emite ARCA, en PDF y con código de validación, listo para usar.</p>
-          </div>
-        </div>
-        <div class="incluye-row">
-          <div class="inc-n">03</div>
-          <div class="inc-body">
-            <h3>Categoría optimizada</h3>
-            <p>Analizamos tu actividad e ingresos para que no pagues de más ni quedes mal categorizado.</p>
-          </div>
-        </div>
-        <div class="incluye-row">
-          <div class="inc-n">04</div>
-          <div class="inc-body">
-            <h3>Soporte post-alta</h3>
-            <p>Respondemos tus dudas por WhatsApp después del trámite, sin costo adicional.</p>
-          </div>
-        </div>
+    <div class="section-head">
+      <div>
+        <span class="tag reveal"><b></b>Qué incluye</span>
+        <h2 class="sec-h reveal">Un pago, <em>todo resuelto.</em></h2>
       </div>
-      <div class="constancia-wrap" aria-hidden="true">
-        <div class="constancia-doc">
-          <div class="cd-head">
-            <div class="cd-title">Constancia de Inscripción</div>
-            <div class="cd-sub">Régimen Simplificado · Monotributo</div>
-          </div>
-          <div class="cd-line" style="width:82%;"></div>
-          <div class="cd-line" style="width:64%;"></div>
-          <div class="cd-line" style="width:74%;"></div>
-          <div class="cd-line" style="width:52%;"></div>
-          <div class="cd-divider"></div>
-          <div class="cd-line" style="width:68%;"></div>
-          <div class="cd-line" style="width:44%;"></div>
-          <div class="cd-qr">
-            <div class="cd-qr-box"></div>
-            <div>
-              <div class="cd-line" style="width:90px;margin:0 0 6px;"></div>
-              <div class="cd-line" style="width:60px;margin:0;"></div>
-            </div>
-          </div>
-          <div class="cd-stamp">
-            <svg width="12" height="12" viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4L16 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Inscripto
-          </div>
-        </div>
-        <div class="constancia-caption">Tu constancia llega en PDF, lista para facturar</div>
-      </div>
+      <p class="sec-sub reveal">Sin cobros extras después. Lo que acordamos es lo que pasa.</p>
     </div>
-    <div class="reveal" style="margin-top:32px;">
-      <a href="#formulario" class="btn-inline-cta">
-        Empezar mi alta
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+    <div class="benefit-grid">
+      <article class="reveal reveal-d1">
+        <span>01</span>
+        <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V5a1 1 0 0 1 1-1h9l6 6v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 4v6h6M8 14l2.5 2.5L16 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Alta ante ARCA</h3>
+        <p>Inscripción completa en el Régimen Simplificado con la categoría correcta para tu situación.</p>
+      </article>
+      <article class="reveal reveal-d2">
+        <span>02</span>
+        <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1" stroke="currentColor" stroke-width="1.6"/><path d="M8 8h8M8 12h8M8 16h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <h3>Constancia de inscripción</h3>
+        <p>El comprobante que emite ARCA, en PDF y con código de validación, listo para usar.</p>
+      </article>
+      <article class="reveal reveal-d3">
+        <span>03</span>
+        <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V10M12 20V4M20 20v-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <h3>Categoría optimizada</h3>
+        <p>Analizamos tu actividad e ingresos para que no pagues de más ni quedes mal categorizado.</p>
+      </article>
+      <article class="reveal reveal-d4">
+        <span>04</span>
+        <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <h3>Soporte post-alta</h3>
+        <p>Respondemos tus dudas por WhatsApp después del trámite, sin costo adicional.</p>
+      </article>
+    </div>
+    <div class="includes-foot reveal">
+      <p><strong>$ 60.000</strong>pago único de gestoría · sin abonos mensuales fijos</p>
+      <a href="#formulario" class="btn">Empezar mi alta <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </div>
 </section>
 
-
-
-
-<!-- ACERCA DE NOSOTROS (teaser) -->
-<section id="nosotros" class="sec-dark">
-  <div class="wrap" style="text-align:center;">
-    <div class="sec-label on-dark reveal" style="margin-left:auto;margin-right:auto;">Acerca de nosotros</div>
-    <h2 class="sec-h on-dark reveal">Un equipo real, no un formulario automático.</h2>
-    <p class="sec-sub on-dark reveal" style="max-width:560px;margin:0 auto;">Somos un equipo de Tributo Simple dedicado puntualmente a gestionar altas de Monotributo. Vos hablás con un asesor real por WhatsApp; nosotros hacemos el trámite.</p>
-    <div class="reveal" style="margin-top:24px;">
-      <a href="acerca-de-nosotros.html" class="btn-inline-cta">
-        Conocer más sobre nosotros
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+<!-- QUÉ ES EL MONOTRIBUTO (SEO) -->
+<section id="que-es-monotributo" class="dark">
+  <div class="wrap dark-grid">
+    <div>
+      <span class="tag reveal"><b></b>Para quién es</span>
+      <h2 class="sec-h reveal">¿Qué es el <em>Monotributo?</em></h2>
+      <p class="sec-sub reveal">Es el Régimen Simplificado para Pequeños Contribuyentes: una forma de estar en blanco ante ARCA (ex AFIP) pagando un monto fijo por mes. Lo usan quienes trabajan por su cuenta — freelancers, oficios, comercio, profesionales — para facturar legalmente sin la carga de un régimen general.</p>
+      <div class="mt-list">
+        <div class="reveal reveal-d1"><h3>IVA</h3><p>Ya viene prorrateado en tu cuota, sin declaraciones aparte cada mes.</p></div>
+        <div class="reveal reveal-d2"><h3>Ganancias</h3><p>Quedás exento mientras te mantengas dentro de tu categoría.</p></div>
+        <div class="reveal reveal-d3"><h3>Aportes jubilatorios</h3><p>Cada mes que pagás suma para tu jubilación futura.</p></div>
+        <div class="reveal reveal-d4"><h3>Obra social</h3><p>Cobertura médica (PMO) incluida, sin trámite adicional.</p></div>
+      </div>
     </div>
+    <figure class="dark-photo reveal">
+      <img src="img/oficio.jpg" alt="Mecánico en su taller mirando el celular" width="900" height="1350" loading="lazy" decoding="async">
+      <figcaption>Oficios, comercio, freelance y profesionales: si trabajás por tu cuenta, el monotributo es para vos.</figcaption>
+    </figure>
   </div>
 </section>
 
+<!-- GUÍAS -->
+<section id="guias">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="tag reveal"><b></b>Guías</span>
+        <h2 class="sec-h reveal">Lo que conviene <em>saber antes.</em></h2>
+      </div>
+      <a href="/guias/" class="text-cta reveal">Ver todas las guías <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="guias-list reveal">
+      <a href="/guias/categorias-monotributo"><small>Categorías</small><strong>Categorías del monotributo 2026</strong><span>Topes de facturación y cuotas de cada categoría.</span></a>
+      <a href="/guias/cuanto-se-paga-monotributo"><small>Cuotas</small><strong>¿Cuánto se paga de monotributo?</strong><span>Qué incluye la cuota mensual y cómo se calcula.</span></a>
+      <a href="/guias/factura-c-monotributo"><small>Facturación</small><strong>Cómo hacer una factura C</strong><span>El paso a paso para emitir tu primera factura.</span></a>
+    </div>
+  </div>
+</section>
 
 <!-- FAQ -->
-<section id="faq">
-  <div class="wrap">
-    <div class="sec-label reveal">Preguntas frecuentes</div>
-    <h2 class="sec-h reveal">Las dudas más comunes.</h2>
+<section id="faq" class="includes">
+  <div class="wrap faq-grid">
+    <div>
+      <span class="tag reveal"><b></b>Preguntas frecuentes</span>
+      <h2 class="sec-h reveal">Las dudas <em>más comunes.</em></h2>
+    </div>
     <div class="faq-list reveal">
 
       <div class="faq-item">
@@ -1885,7 +1072,7 @@
           <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
         </button>
         <div class="faq-content">
-          <div class="faq-body">Hay personas reales detrás de cada trámite: el trámite lo realiza un contador matriculado. El servicio es gestionado por el equipo de <strong>Tributo Simple</strong>, plataforma con más de 100.000 descargas en Google Play y App Store. Nada es automático: si algo no cierra, te avisamos.</div>
+          <div class="faq-body">Hay personas reales detrás de cada trámite: lo realiza un contador matriculado, y vos hablás con un asesor por WhatsApp. Nada es automático: si algo no cierra, te avisamos.</div>
         </div>
       </div>
 
@@ -1923,48 +1110,33 @@
   </div>
 </section>
 
-
 <!-- CTA FINAL -->
-<div class="cta-section">
-  <h2>¿Arrancamos hoy?<br><em>Menos de 24hs y listo.</em></h2>
-  <p>Completá el formulario, coordinamos el pago y nosotros hacemos el resto.</p>
-  <a href="#formulario" class="btn-cta-white">
-    Quiero darme de alta
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </a>
+<div class="final">
+  <div>
+    <span class="tag"><b></b>Empezá hoy</span>
+    <h2>¿Arrancamos hoy?<br><em>Menos de 24 hs y listo.</em></h2>
+    <p>Completá el formulario, coordinamos el pago y nosotros hacemos el resto.</p>
+  </div>
+  <a href="#formulario" class="btn">Quiero darme de alta <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </div>
 
 <!-- AVISO LEGAL DESTACADO -->
 <div class="aviso">
-  <div class="aviso-inner">
-    <strong>Aviso Legal:</strong> AltaMonotributo es un sitio web de gestión privada independiente. No somos ARCA, AFIP ni ninguna entidad gubernamental de la República Argentina. Cobramos un honorario por el servicio de asesoramiento, carga de datos y optimización impositiva. El alta también puede realizarse de forma gratuita directamente en <a href="https://www.arca.gob.ar" target="_blank" rel="noopener nofollow">arca.gob.ar</a>.
-  </div>
+  <strong>Aviso legal:</strong> AltaMonotributo es un sitio web de gestión privada independiente. No somos ARCA, AFIP ni ninguna entidad gubernamental de la República Argentina. Cobramos un honorario por el servicio de asesoramiento, carga de datos y optimización impositiva. El alta también puede realizarse de forma gratuita directamente en <a href="https://www.arca.gob.ar" target="_blank" rel="noopener nofollow">arca.gob.ar</a>.
 </div>
-
-<!-- DATOS DEL NEGOCIO -->
-<div class="footer-datos">
-  <div class="footer-datos-inner">
-    <div>
-      <div class="fdato-label">Operado por</div>
-      <div class="fdato-val">Tributo Simple S.A.S. · CUIT 30-71775342-5</div>
-    </div>
-    <div>
-      <div class="fdato-label">Contacto</div>
-      <div class="fdato-val"><a href="mailto:ayuda@tributosimple.com">ayuda@tributosimple.com</a></div>
-    </div>
-  </div>
-</div>
+</main>
 
 <footer>
-  <div>© 2026 AltaMonotributo · un servicio de <a href="https://tributosimple.com" target="_blank" rel="noopener" style="font-weight:600;">Tributo Simple ®</a></div>
-  <div style="display:flex;gap:16px;flex-wrap:wrap;">
+  <a href="#" class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><img src="logo-ts-80.png" alt="" width="40" height="20">Alta<span>Monotributo</span></a>
+  <p>© 2026 AltaMonotributo · Consultas por <a href="https://wa.me/5491124039191?text=Hola%2C%20quiero%20darme%20de%20alta%20en%20el%20Monotributo" target="_blank" rel="noopener" style="text-decoration:underline;">WhatsApp</a></p>
+  <div class="footer-links">
     <a href="/guias/">Guías de monotributo</a>
     <a href="acerca-de-nosotros.html">Nosotros</a>
     <a href="terminos-y-condiciones.html">Términos y condiciones</a>
     <a href="politica-de-privacidad.html">Política de privacidad</a>
-    <a href="https://www.instagram.com/tributosimple/" target="_blank" rel="noopener">Instagram</a>
   </div>
 </footer>
+
 
 <!-- PANTALLA POST-PAGO: gracias + redirección automática a WhatsApp -->
 <div class="pago-ok-overlay" id="pago-ok-overlay">

@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#00B894">
+  <meta name="theme-color" content="#F7F5EF">
 
   <!-- SEO primario -->
   <title>Acerca de Nosotros | AltaMonotributo.com</title>
@@ -45,399 +45,151 @@
     }
   </script>
 
-  <!-- Fuentes: Inter Variable -->
+  <!-- Fuentes: Schibsted Grotesk (títulos) + Figtree (texto) -->
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Schibsted+Grotesk:ital,wght@0,800;1,800&display=swap" rel="stylesheet"/>
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --negro:      #10233F;
-      --negro2:     #1A3457;
-      --azul:       #00B894;
-      --azul-dark:  #0055BA;
-      --azul-btn:   #00B894;
-      --azul-light: #E7F7F3;
-      --texto:      #10233F;
-      --sub:        #3F5269;
-      --gris:       #8496A9;
-      --borde:      #DCE5EE;
-      --fondo:      #F1F6FB;
-      --blanco:     #fff;
-      --nav-h:      60px;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      color: var(--texto);
-      background: var(--blanco);
-      -webkit-font-smoothing: antialiased;
-      font-size: 15px;
-      line-height: 1.6;
-    }
-
-    /* ─── SCROLL REVEAL ─── */
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .reveal-d1 { transition-delay: 0.08s; }
-    .reveal-d2 { transition-delay: 0.18s; }
-    .reveal-d3 { transition-delay: 0.28s; }
-    .reveal-d4 { transition-delay: 0.38s; }
-
-    @keyframes glowDrift {
-      0%   { transform: translate(0%, 0%) scale(1); }
-      25%  { transform: translate(55%, 15%) scale(1.15); }
-      50%  { transform: translate(30%, 55%) scale(0.9); }
-      75%  { transform: translate(-10%, 25%) scale(1.1); }
-      100% { transform: translate(0%, 0%) scale(1); }
-    }
-
-    /* ─── NAV ─── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 400;
-      height: var(--nav-h);
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 40px;
-      background: rgba(18,21,29,0.88);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-    }
-    .logo { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #fff; letter-spacing: -0.3px; text-decoration: none; background: none; border: none; cursor: pointer; font-family: inherit; }
-    .logo img { display: block; height: 20px; width: auto; }
-    .logo span { background:linear-gradient(120deg,#00B894 0%,#2E9BF0 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
-    .nav-links { display: flex; align-items: center; gap: 24px; }
-    .nav-links a { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.48); text-decoration: none; transition: color .15s; }
-    .nav-links a:hover { color: rgba(255,255,255,0.9); }
-    .btn-nav {
-      background: linear-gradient(135deg, #00B894 0%, #0055BA 100%); color: #fff !important;
-      font-size: 13px; font-weight: 600;
-      padding: 7px 16px; border-radius: 8px;
-      transition: background .15s, transform .1s;
-    }
-    .btn-nav:hover { background: linear-gradient(135deg, #009B80 0%, #00499F 100%) !important; transform: translateY(-1px); }
-
-    /* ─── PAGE HEADER ─── */
-    .page-header {
-      background: var(--negro);
-      padding: calc(var(--nav-h) + 64px) 40px 64px;
-      text-align: center;
-      position: relative; overflow: hidden;
-    }
-    .page-header::before {
-      content: '';
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
-      background-size: 72px 72px;
-      pointer-events: none;
-    }
-    .page-header::after {
-      content: '';
-      position: absolute;
-      top: -20%; left: -20%;
-      width: 90%; height: 130%;
-      background: radial-gradient(ellipse at center, rgba(0,184,148,0.22) 0%, transparent 65%);
-      pointer-events: none;
-      animation: glowDrift 22s ease-in-out infinite;
-    }
-    .page-header > * { position: relative; z-index: 1; }
-    .breadcrumb { font-size: 12.5px; color: rgba(255,255,255,0.4); margin-bottom: 16px; }
-    .breadcrumb button, .breadcrumb span { background: none; border: none; color: inherit; font: inherit; cursor: pointer; padding: 0; }
-    .breadcrumb button:hover { color: rgba(255,255,255,0.7); }
-    .page-header h1 {
-      font-size: clamp(30px, 4vw, 44px);
-      font-weight: 800; color: #fff;
-      letter-spacing: -1.3px; line-height: 1.1;
-      margin-bottom: 12px;
-    }
-    .page-header p { color: rgba(255,255,255,0.5); font-size: 15px; max-width: 480px; margin: 0 auto; }
-
-    /* ─── SECTION WRAPPER ─── */
-    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 40px; }
-    section { padding: 80px 0; }
-
-    .sec-label {
-      display: inline-block;
-      font-size: 10.5px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 1.4px;
-      color: var(--azul);
-      background: var(--azul-light);
-      padding: 3px 11px; border-radius: 100px;
-      margin-bottom: 14px;
-    }
-    .sec-h { font-size: clamp(24px, 3vw, 32px); font-weight: 800; letter-spacing: -1.1px; line-height: 1.15; margin-bottom: 14px; }
-    .sec-sub { font-size: 15px; color: var(--sub); line-height: 1.8; max-width: 620px; }
-
-    .sec-dark {
-      background: var(--negro);
-      border-top: 1px solid rgba(255,255,255,0.07);
-      border-bottom: 1px solid rgba(255,255,255,0.07);
-      position: relative; overflow: hidden;
-    }
-    .sec-dark::after {
-      content: '';
-      position: absolute; z-index: 0;
-      top: -30%; right: -10%;
-      width: 45%; height: 140%;
-      background: radial-gradient(ellipse at center, rgba(0,184,148,0.14) 0%, transparent 70%);
-      pointer-events: none;
-      animation: glowDrift 20s ease-in-out infinite;
-    }
-    .sec-dark .wrap { position: relative; z-index: 1; }
-    .sec-label.on-dark { background: rgba(0,184,148,0.15); color: #4FD8C0; }
-    .sec-h.on-dark { color: #fff; }
-    .sec-sub.on-dark { color: rgba(255,255,255,0.5); }
-
-    /* ─── GRID VENTAJAS (dark) ─── */
-    .pasos {
-      margin-top: 40px;
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      gap: 1px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 16px;
-      overflow: hidden;
-    }
-    .paso { background: var(--negro2); padding: 28px 24px; position: relative; overflow: hidden; }
-    .paso::before {
-      content: '';
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
-      background-size: 28px 28px;
-      pointer-events: none;
-    }
-    .paso-circle {
-      position: relative; z-index: 1;
-      width: 32px; height: 32px; border-radius: 50%;
-      background: rgba(0,184,148,0.15);
-      border: 1px solid rgba(0,184,148,0.4);
-      color: #4FD8C0;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 12px; font-weight: 700;
-      margin-bottom: 16px;
-    }
-    .paso h3 { position: relative; z-index: 1; font-size: 14px; font-weight: 700; margin-bottom: 6px; color: #fff; }
-    .paso p { position: relative; z-index: 1; font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.65; }
-
-    /* ─── CONTACTO ─── */
-    .contact-box { background: var(--negro); border-radius: 20px; padding: 48px 40px; text-align: center; position: relative; overflow: hidden; }
-    .contact-box::before {
-      content: '';
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 32px 32px;
-      pointer-events: none;
-    }
-    .contact-box > * { position: relative; z-index: 1; }
-    .contact-box .sec-h { color: #fff; }
-    .contact-box p { color: rgba(255,255,255,0.5); }
-    .contact-box .contact-links { margin-top: 22px; display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; }
-    .contact-box .contact-links a { color: #4FD8C0; font-weight: 700; font-size: 14.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
-    .contact-box .contact-links a:hover { text-decoration: underline; }
-
-    /* ─── CTA FINAL ─── */
-    .cta-section {
-      background: var(--negro);
-      padding: 88px 40px; text-align: center;
-      position: relative; overflow: hidden;
-      border-top: 1px solid rgba(255,255,255,0.07);
-    }
-    .cta-section::before {
-      content: '';
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
-      background-size: 72px 72px;
-      pointer-events: none;
-    }
-    .cta-section::after {
-      content: '';
-      position: absolute;
-      top: 50%; left: 50%;
-      width: 700px; height: 340px;
-      background: radial-gradient(ellipse, rgba(0,184,148,0.2) 0%, transparent 70%);
-      pointer-events: none;
-      animation: glowDriftCenter 15s ease-in-out infinite;
-    }
-    @keyframes glowDriftCenter {
-      0%   { transform: translate(-50%, -50%) scale(1); }
-      50%  { transform: translate(-58%, -42%) scale(1.15); }
-      100% { transform: translate(-50%, -50%) scale(1); }
-    }
-    .cta-section > * { position: relative; z-index: 1; }
-    .cta-section h2 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; color: #fff; letter-spacing: -1.3px; line-height: 1.1; margin-bottom: 14px; }
-    .cta-section p { color: rgba(255,255,255,0.6); font-size: 15px; margin-bottom: 30px; }
-    .btn-cta-white {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: linear-gradient(135deg, #00B894 0%, #0055BA 100%); color: #fff;
-      font-size: 14px; font-weight: 700;
-      padding: 14px 28px; border-radius: 10px;
-      text-decoration: none; transition: background .15s, transform .12s;
-    }
-    .btn-cta-white:hover { background: linear-gradient(135deg, #009B80 0%, #00499F 100%); transform: translateY(-2px); }
-
-    /* ─── FOOTER ─── */
-    .aviso { background: var(--fondo); border-top: 1px solid var(--borde); padding: 18px 40px; text-align: center; font-size: 11px; color: var(--sub); line-height: 1.9; }
-    footer { padding: 22px 40px; display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--sub); max-width: 1160px; margin: 0 auto; flex-wrap: wrap; gap: 10px; }
-    footer a { color: var(--sub); text-decoration: none; transition: color .15s; }
-    footer a:hover { color: var(--texto); }
-
-    /* ─── WHATSAPP FLOAT ─── */
-    .wa-float {
-      position: fixed; bottom: 28px; right: 28px; z-index: 300;
-      width: 52px; height: 52px; border-radius: 50%;
-      background: #25D366;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 20px rgba(37,211,102,0.45);
-      transition: transform .2s, box-shadow .2s;
-      text-decoration: none;
-    }
-    .wa-float:hover { transform: scale(1.08) translateY(-2px); box-shadow: 0 8px 30px rgba(37,211,102,0.55); }
+    :root { --paper:#F7F5EF; --ink:#14212C; --ink-2:#263947; --muted:#5B6871; --soft:#8A958F; --line:#DCDFD8; --aqua:#10C6B7; --aqua-ink:#067A71; --deep:#073F3D; --lime:#C9F12B; --display:"Schibsted Grotesk","Figtree",system-ui,sans-serif; }
+    body { background: var(--paper); color: var(--ink); font-family: "Figtree", system-ui, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 3px solid var(--aqua); outline-offset: 2px; }
+    h1, h2 { font-family: var(--display); font-weight: 800; letter-spacing: -.035em; line-height: 1; }
+    h1 em, h2 em { font-style: italic; color: var(--aqua-ink); }
+    .tag { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; }
+    .tag b { width: 8px; height: 8px; border-radius: 50%; background: var(--aqua); box-shadow: 0 0 0 6px rgba(16,198,183,.14); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 max(4vw, 20px); }
+    nav { position: sticky; top: 0; z-index: 200; height: 72px; display: flex; align-items: center; justify-content: space-between; padding: 0 max(4vw, 20px); background: rgba(247,245,239,.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(20,33,44,.08); }
+    .logo { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 700; letter-spacing: -.04em; }
+    .logo img { width: 40px; height: 20px; }
+    .logo span { color: var(--aqua-ink); font-weight: 800; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: #fff; padding: 13px 18px; font-weight: 700; font-size: 15px; border-radius: 4px; transition: background .2s; }
+    .btn:hover { background: var(--ink-2); }
+    header { padding: 80px 0 64px; border-bottom: 1px solid var(--line); }
+    header h1 { font-size: clamp(46px, 7vw, 92px); margin: 20px 0 22px; }
+    header p { font-size: 20px; color: var(--muted); max-width: 620px; }
+    section { padding: 88px 0; }
+    .two { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 6vw, 90px); }
+    .two h2 { font-size: clamp(36px, 4.4vw, 58px); }
+    .two p { color: var(--muted); font-size: 18px; margin-bottom: 16px; max-width: 640px; }
+    .two p strong { color: var(--ink); }
+    .white { background: #fff; }
+    .dark { background: var(--deep); color: #fff; }
+    .dark h2 em { color: var(--lime); }
+    .dark h2 { font-size: clamp(38px, 5vw, 66px); margin: 18px 0 36px; }
+    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(255,255,255,.16); }
+    .grid4 article { padding: 26px 24px 8px 0; }
+    .grid4 article + article { padding-left: 24px; border-left: 1px solid rgba(255,255,255,.16); }
+    .grid4 b { font-size: 13px; color: var(--lime); }
+    .grid4 h3 { font-size: 20px; margin: 20px 0 8px; }
+    .grid4 p { color: #B9CFCC; font-size: 16px; }
+    .contact { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+    .contact a { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line); background: #fff; padding: 14px 18px; font-weight: 700; border-radius: 4px; }
+    .contact a:hover { border-color: var(--aqua-ink); color: var(--aqua-ink); }
+    .final { margin: 0 max(3vw, 16px) 40px; background: var(--aqua); padding: 64px max(4vw, 24px); display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
+    .final h2 { font-size: clamp(38px, 5vw, 64px); }
+    .final h2 em { color: var(--ink); }
+    .final p { margin-top: 12px; }
+    .aviso { max-width: 900px; margin: 0 auto; padding: 20px 24px 40px; text-align: center; font-size: 14px; color: var(--muted); }
+    footer { background: #111C26; color: #9AA7B0; padding: 32px max(4vw, 20px); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+    footer a { color: #C3CCD2; }
+    footer a:hover { color: var(--lime); }
+    .wa-float { position: fixed; bottom: 22px; right: 22px; z-index: 300; width: 56px; height: 56px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 30px rgba(37,211,102,.35); }
     .wa-float svg { width: 28px; height: 28px; fill: #fff; }
-
-    /* ─── RESPONSIVE ─── */
-    @media (max-width: 960px) {
-      .wrap { padding: 0 24px; }
-      section { padding: 60px 0; }
-      nav { padding: 0 24px; }
-      .page-header { padding: calc(var(--nav-h) + 48px) 24px 48px; }
-      .pasos { grid-template-columns: 1fr 1fr; }
-      .cta-section { padding: 64px 24px; }
-      .contact-box { padding: 36px 24px; }
-      .aviso, footer { padding-left: 24px; padding-right: 24px; }
-    }
-    @media (max-width: 600px) {
-      nav .nav-links a:not(.btn-nav) { display: none; }
-      .pasos { grid-template-columns: 1fr; }
-      footer { flex-direction: column; gap: 8px; text-align: center; }
-      .contact-box .contact-links { flex-direction: column; gap: 16px; }
-      .contact-box { padding-bottom: 90px; }
-    }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s, transform .7s; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (max-width: 900px) { .two { grid-template-columns: 1fr; } .grid4 { grid-template-columns: 1fr 1fr; } .grid4 article:nth-child(3) { padding-left: 0; border-left: 0; } .final { flex-direction: column; align-items: flex-start; } }
+    @media (max-width: 560px) { nav .btn { padding: 11px 14px; font-size: 14px; } .logo { font-size: 17px; } section { padding: 64px 0; } header { padding: 56px 0 44px; } .grid4 { grid-template-columns: 1fr; } .grid4 article, .grid4 article + article { padding: 22px 0; border-left: 0; } .final { margin: 0 0 32px; } }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
   </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <button type="button" class="logo js-home"><img src="logo-ts-80.png" alt="" width="40" height="20">Alta<span>Monotributo</span></button>
-  <div class="nav-links">
-    <a href="#" class="js-home">Inicio</a>
-    <a href="#" class="btn-nav js-cta">Darme de alta</a>
-  </div>
+<nav aria-label="Principal">
+  <a href="/" class="logo js-home"><img src="logo-ts-80.png" alt="" width="40" height="20">Alta<span>Monotributo</span></a>
+  <a href="/#formulario" class="btn js-cta">Darme de alta</a>
 </nav>
 
-<!-- PAGE HEADER -->
-<div class="page-header">
-  <div class="breadcrumb reveal"><button type="button" class="js-home">Inicio</button> / Acerca de nosotros</div>
-  <h1 class="reveal">Acerca de Nosotros</h1>
-  <p class="reveal">Quiénes somos y cómo te acompañamos con tu Monotributo.</p>
-</div>
+<main>
+<header>
+  <div class="wrap">
+    <span class="tag reveal"><b></b><a href="/" class="js-home">Inicio</a> / Nosotros</span>
+    <h1 class="reveal">Hacemos tu alta. <em>Vos seguís trabajando.</em></h1>
+    <p class="reveal">Quiénes somos y cómo te acompañamos con tu Monotributo.</p>
+  </div>
+</header>
 
-<!-- ¿QUIÉNES SOMOS? -->
 <section>
-  <div class="wrap">
-    <div class="sec-label reveal">Acerca de nosotros</div>
-    <h2 class="sec-h reveal">¿Quiénes somos?</h2>
-    <p class="sec-sub reveal" style="max-width:640px;">AltaMonotributo.com es un proyecto de Tributo Simple pensado para una sola cosa: sacarte de encima el trámite de inscripción al Monotributo. Nació de ver cuánta gente lo posterga meses porque no entiende el portal de ARCA o directamente no tiene tiempo para perder.</p>
-    <p class="sec-sub reveal" style="max-width:640px;margin-top:14px;">La mecánica es simple: nos pasás tus datos, un asesor de carne y hueso te escribe por WhatsApp para confirmar todo, y a partir de ahí el trámite corre por cuenta nuestra de punta a punta.</p>
-    <p class="sec-sub reveal" style="max-width:640px;margin-top:14px;">Vos no entrás al portal de ARCA en ningún momento — eso lo hacemos nosotros.</p>
-  </div>
-</section>
-
-<!-- SERVICIO PRIVADO -->
-<section style="background:var(--fondo);border-top:1px solid var(--borde);border-bottom:1px solid var(--borde);">
-  <div class="wrap">
-    <div class="sec-label reveal">Transparencia</div>
-    <h2 class="sec-h reveal">Servicio privado — No afiliado a ARCA (ex AFIP)</h2>
-    <p class="sec-sub reveal" style="max-width:640px;">Para que quede claro desde el arranque: somos una gestoría privada, no un organismo del Estado. ARCA (ex AFIP) no tiene ninguna relación con nosotros ni con este sitio.</p>
-    <p class="sec-sub reveal" style="max-width:640px;margin-top:14px;">El alta también se puede hacer gratis, por tu cuenta, entrando a arca.gob.ar. Lo que ofrecemos nosotros es ahorrarte ese tiempo: pagás por la gestión, no por el trámite en sí.</p>
-  </div>
-</section>
-
-<!-- ¿POR QUÉ ELEGIRNOS? -->
-<section class="sec-dark">
-  <div class="wrap">
-    <div class="sec-label on-dark reveal">Nuestra diferencia</div>
-    <h2 class="sec-h on-dark reveal">¿Por qué elegirnos?</h2>
-    <div class="pasos">
-      <div class="paso reveal reveal-d1">
-        <div class="paso-circle">01</div>
-        <h3>Hablás con una persona</h3>
-        <p>Te responde alguien de nuestro equipo por WhatsApp, no un bot ni un menú de opciones.</p>
-      </div>
-      <div class="paso reveal reveal-d2">
-        <div class="paso-circle">02</div>
-        <h3>Categoría bien calculada</h3>
-        <p>Revisamos tu actividad e ingresos antes de inscribirte, para que no pagues una cuota más cara de la que te corresponde.</p>
-      </div>
-      <div class="paso reveal reveal-d3">
-        <div class="paso-circle">03</div>
-        <h3>Todo por chat</h3>
-        <p>No hay que ir a ningún lado ni sacar turno: coordinamos todo por WhatsApp, a tu ritmo.</p>
-      </div>
-      <div class="paso reveal reveal-d4">
-        <div class="paso-circle">04</div>
-        <h3>Precio cerrado</h3>
-        <p>Sabés cuánto vas a pagar antes de arrancar. Sin sorpresas ni cargos extra después.</p>
-      </div>
+  <div class="wrap two">
+    <h2 class="reveal">¿Quiénes <em>somos?</em></h2>
+    <div>
+      <p class="reveal">AltaMonotributo.com es una gestoría online pensada para una sola cosa: sacarte de encima el trámite de inscripción al Monotributo. Nació de ver cuánta gente lo posterga meses porque no entiende el portal de ARCA o directamente no tiene tiempo para perder.</p>
+      <p class="reveal">La mecánica es simple: nos pasás tus datos, un asesor de carne y hueso te escribe por WhatsApp para confirmar todo, y a partir de ahí el trámite corre por cuenta nuestra de punta a punta.</p>
+      <p class="reveal"><strong>Vos no entrás al portal de ARCA en ningún momento: eso lo hacemos nosotros.</strong></p>
     </div>
   </div>
 </section>
 
-<!-- DATOS DE CONTACTO -->
-<section style="background:var(--fondo);border-top:1px solid var(--borde);">
+<section class="white">
+  <div class="wrap two">
+    <h2 class="reveal">Servicio <em>privado.</em></h2>
+    <div>
+      <p class="reveal">Para que quede claro desde el arranque: somos una gestoría privada, no un organismo del Estado. ARCA (ex AFIP) no tiene ninguna relación con nosotros ni con este sitio.</p>
+      <p class="reveal">El alta también se puede hacer gratis, por tu cuenta, entrando a <a href="https://www.arca.gob.ar" target="_blank" rel="noopener nofollow" style="text-decoration:underline;color:var(--aqua-ink);font-weight:700;">arca.gob.ar</a>. Lo que ofrecemos nosotros es ahorrarte ese tiempo: pagás por la gestión, no por el trámite en sí.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
   <div class="wrap">
-    <div class="contact-box reveal">
-      <h2 class="sec-h">Datos de contacto</h2>
-      <p>Si necesitás comunicarte con nosotros, podés hacerlo por los siguientes medios. Nuestro equipo está disponible para ayudarte y responder tus consultas.</p>
-      <div class="contact-links">
+    <span class="tag reveal"><b></b>Nuestra diferencia</span>
+    <h2 class="reveal">¿Por qué <em>elegirnos?</em></h2>
+    <div class="grid4">
+      <article class="reveal"><b>01</b><h3>Hablás con una persona</h3><p>Te responde alguien de nuestro equipo por WhatsApp, no un bot ni un menú de opciones.</p></article>
+      <article class="reveal"><b>02</b><h3>Categoría bien calculada</h3><p>Revisamos tu actividad e ingresos antes de inscribirte, para que no pagues una cuota más cara de la que te corresponde.</p></article>
+      <article class="reveal"><b>03</b><h3>Todo por chat</h3><p>No hay que ir a ningún lado ni sacar turno: coordinamos todo por WhatsApp, a tu ritmo.</p></article>
+      <article class="reveal"><b>04</b><h3>Precio cerrado</h3><p>Sabés cuánto vas a pagar antes de arrancar. Sin sorpresas ni cargos extra después.</p></article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <h2 class="reveal">Datos de <em>contacto.</em></h2>
+    <div>
+      <p class="reveal">Si necesitás comunicarte con nosotros, escribinos. Nuestro equipo está disponible para ayudarte y responder tus consultas.</p>
+      <div class="contact reveal">
         <a href="https://wa.me/5491124039191?text=Hola%2C%20quiero%20darme%20de%20alta%20en%20el%20Monotributo" target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.87 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z" fill="#4FD8C0"/></svg>
-          WhatsApp
-        </a>
-        <a href="mailto:ayuda@tributosimple.com">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 6h18v12H3V6z" stroke="#4FD8C0" stroke-width="1.6"/><path d="M3 7l9 6 9-6" stroke="#4FD8C0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          ayuda@tributosimple.com
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          WhatsApp · 11 2403-9191
         </a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CTA FINAL -->
-<div class="cta-section">
-  <h2>¿Todo listo para tu alta?</h2>
-  <p>Volvé al formulario y en menos de 24hs tenés tu constancia.</p>
-  <a href="#" class="btn-cta-white js-cta">
-    Quiero mi alta
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </a>
+<div class="final">
+  <div>
+    <h2>¿Todo listo <em>para tu alta?</em></h2>
+    <p>Volvé al formulario y en menos de 24 hs hábiles tenés tu constancia.</p>
+  </div>
+  <a href="/#formulario" class="btn js-cta">Quiero mi alta <span aria-hidden="true">→</span></a>
 </div>
 
-<!-- AVISO LEGAL -->
 <div class="aviso">
   <strong>Aviso legal:</strong> AltaMonotributo.com es un servicio privado de asistencia. No somos ARCA ni estamos afiliados al gobierno.
 </div>
+</main>
 
 <footer>
-  <div>© 2026 AltaMonotributo · un servicio de <a href="https://tributosimple.com" target="_blank" rel="noopener" style="font-weight:600;">Tributo Simple ®</a></div>
+  <div>© 2026 AltaMonotributo</div>
   <div style="display:flex;gap:16px;flex-wrap:wrap;">
-    <a href="javascript:void(0)" class="js-home">Volver al inicio</a>
+    <a href="/" class="js-home">Volver al inicio</a>
     <a href="/guias/">Guías de monotributo</a>
     <a href="terminos-y-condiciones.html">Términos y condiciones</a>
     <a href="politica-de-privacidad.html">Política de privacidad</a>
-    <a href="https://www.instagram.com/tributosimple/" target="_blank" rel="noopener">Instagram</a>
   </div>
 </footer>
 
