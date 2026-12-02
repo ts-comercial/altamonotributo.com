@@ -1,9 +1,10 @@
 # Genera el blog de altamonotributo.com en /blog/ (notas y guías), las redirecciones
 # desde las URLs viejas /blog/* y actualiza sitemap.xml.
 # Uso: python _herramientas/generar_guias.py   (desde la raíz del repo)
-# El contenido vive en _herramientas/guias_contenido.py. GitHub Pages (Jekyll) no
-# publica carpetas que empiezan con "_", así que esto no queda visible en el sitio.
-import html, io, json, os, sys
+# Las guías viven en _herramientas/guias_contenido.py; las notas de novedades, en _blog/<slug>.json
+# (las escribe el bot de @infomonotributo al aprobarlas en el Estudio, ver bot-redes-tributo/src/sitio.js).
+# GitHub Pages (Jekyll) no publica carpetas que empiezan con "_", así que esto no queda visible en el sitio.
+import glob, html, io, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from guias_contenido import GUIAS, ACTUALIZADO, ACTUALIZADO_ISO  # noqa: E402
@@ -63,6 +64,7 @@ details p{margin:10px 0 0}
 .relacionadas{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 24px;margin-top:12px;border-top:1px solid var(--line)}
 .relacionadas a{display:block;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.02em;line-height:1.25}
 .relacionadas a:hover{color:var(--aqua-ink)}
+.relacionadas .fecha{display:block;font-family:"Figtree",system-ui,sans-serif;font-weight:600;font-size:13px;letter-spacing:0;color:var(--soft);margin-bottom:4px}
 .fuentes{font-size:14px;color:var(--soft)}
 .aviso{font-size:14px;color:var(--muted);padding:20px 24px 36px;text-align:center;max-width:900px;margin:0 auto}
 footer{background:#111C26;color:#9AA7B0;font-size:14px;padding:32px max(4vw,20px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -187,19 +189,79 @@ def _sin_tags(s):
     return re.sub(r'<[^>]+>', '', s)
 
 
-def indice(todas):
+MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
+
+
+def fecha_larga(iso):
+    a, m, d = iso[:10].split('-')
+    return f'{int(d)} de {MESES[int(m) - 1]} de {a}'
+
+
+def cargar_notas():
+    """Notas de _blog/*.json, la más nueva primero. Campos: slug, titulo, descripcion, fecha (AAAA-MM-DD), html."""
+    notas = []
+    for f in glob.glob(os.path.join(RAIZ, '_blog', '*.json')):
+        if os.path.basename(f).startswith('_'):
+            continue
+        with io.open(f, encoding='utf-8') as fh:
+            n = json.load(fh)
+        if not re.fullmatch(r'[a-z0-9-]{3,90}', n.get('slug', '')) or not n.get('html') or not n.get('titulo') \
+                or not re.fullmatch(r'\d{4}-\d\d-\d\d', n.get('fecha', '')):
+            print(f'  ! nota inválida, la salteo: {os.path.basename(f)}')
+            continue
+        n.setdefault('descripcion', '')
+        notas.append(n)
+    return sorted(notas, key=lambda n: (n['fecha'], n['slug']), reverse=True)
+
+
+CTA_NOTA = """<div class="cta">
+  <h2>¿Todavía no sos monotributista?</h2>
+  <p>Hacemos tu alta en el monotributo en menos de 24 hs hábiles: elegimos tu categoría y te entregamos la constancia oficial.</p>
+  <div class="botones"><a class="btn btn-p" href="/#formulario">Darme de alta en 24 hs</a><a class="btn btn-s" href="https://wa.me/5491124039191?text=Hola!%20Le%C3%AD%20una%20nota%20del%20blog%20y%20quiero%20darme%20de%20alta%20en%20el%20monotributo" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
+</div>"""
+
+
+def nota(n, notas, guias):
+    url = f"{SITIO}/blog/{n['slug']}"
+    migas = '<div class="migas"><a href="/">Inicio</a> / <a href="/blog/">Blog</a> / Novedades</div>'
+    header = (f'{migas}\n<h1>{esc(n["titulo"])}</h1>\n<p class="bajada">{esc(n["descripcion"])}</p>\n'
+              f'<p class="meta">Publicado: {fecha_larga(n["fecha"])} · Equipo de AltaMonotributo</p>')
+    otras = [(x['slug'], x['titulo']) for x in notas if x['slug'] != n['slug']][:2] + [(g['slug'], g['h1']) for g in guias]
+    rel_html = ''.join(f'<a href="/blog/{s}">{esc(t)}</a>' for s, t in otras[:4])
+    main = (f'<article>\n{n["html"]}\n</article>\n{CTA_NOTA}\n'
+            f'<h2>Seguí leyendo</h2>\n<div class="relacionadas">{rel_html}</div>')
+    schemas = [
+        {'@context': 'https://schema.org', '@type': 'NewsArticle', 'headline': n['titulo'], 'description': n['descripcion'],
+         'datePublished': n['fecha'], 'dateModified': n.get('modificada', n['fecha']), 'inLanguage': 'es-AR',
+         'mainEntityOfPage': url, 'image': f'{SITIO}/og-image.png',
+         'author': {'@type': 'Organization', 'name': 'AltaMonotributo', 'url': SITIO},
+         'publisher': {'@type': 'Organization', 'name': 'AltaMonotributo', 'url': SITIO,
+                       'logo': {'@type': 'ImageObject', 'url': f'{SITIO}/android-chrome-512x512.png'}}},
+        {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Inicio', 'item': SITIO + '/'},
+            {'@type': 'ListItem', 'position': 2, 'name': 'Blog', 'item': SITIO + '/blog/'},
+            {'@type': 'ListItem', 'position': 3, 'name': n['titulo'], 'item': url}]},
+    ]
+    return pagina(f"{n['titulo']} | AltaMonotributo", n['descripcion'], url, header, main, schemas)
+
+
+def indice(todas, notas=()):
     url = f'{SITIO}/blog/'
+    actualizado = fecha_larga(notas[0]['fecha']) if notas and notas[0]['fecha'] > ACTUALIZADO_ISO else ACTUALIZADO
     header = ('<div class="migas"><a href="/">Inicio</a> / Blog</div>\n<h1>Blog de monotributo</h1>\n'
               '<p class="bajada">Novedades y guías del monotributo, explicadas simple y con los valores vigentes. '
               'Escrito por el equipo de AltaMonotributo.</p>'
-              f'\n<p class="meta">Actualizado: {ACTUALIZADO}</p>')
+              f'\n<p class="meta">Actualizado: {actualizado}</p>')
     items = ''.join(f'<a href="/blog/{g["slug"]}">{esc(g["h1"])}</a>' for g in todas)
-    main = (f'<div class="relacionadas">{items}</div>'
+    novedades = ''.join(f'<a href="/blog/{n["slug"]}"><span class="fecha">{fecha_larga(n["fecha"])}</span>{esc(n["titulo"])}</a>' for n in notas[:30])
+    main = ((f'<h2 style="margin-top:0">Novedades</h2>\n<div class="relacionadas">{novedades}</div>\n<h2>Guías</h2>\n' if notas else '') +
+            f'<div class="relacionadas">{items}</div>'
             '<div class="cta"><h2>¿Todavía no sos monotributista?</h2><p>Hacemos tu alta en menos de 24 hs hábiles: '
             'elegimos tu categoría y te entregamos la constancia oficial.</p><div class="botones">'
             '<a class="btn btn-p" href="/#formulario">Darme de alta</a></div></div>')
     schemas = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Blog de monotributo', 'url': url,
-                'hasPart': [{'@type': 'Article', 'headline': g['h1'], 'url': f"{SITIO}/blog/{g['slug']}"} for g in todas]}]
+                'hasPart': [{'@type': 'Article', 'headline': n['titulo'], 'url': f"{SITIO}/blog/{n['slug']}"} for n in notas[:30]] +
+                           [{'@type': 'Article', 'headline': g['h1'], 'url': f"{SITIO}/blog/{g['slug']}"} for g in todas]}]
     return pagina('Blog de monotributo 2026 | AltaMonotributo',
                   'Notas y guías claras sobre el monotributo: categorías y cuotas 2026, factura C, recategorización, relación de dependencia y qué pasa si no pagás.',
                   url, header, main, schemas)
@@ -236,20 +298,31 @@ def escribir(ruta, texto):
 
 
 def main():
+    reservados = {g['slug'] for g in GUIAS} | set(VIEJAS_GUIAS) | {'index'}
+    notas = [n for n in cargar_notas() if n['slug'] not in reservados]
     for g in GUIAS:
         escribir(os.path.join(RAIZ, 'blog', g['slug'] + '.html'), guia(g, GUIAS))
-    escribir(os.path.join(RAIZ, 'blog', 'index.html'), indice(GUIAS))
+    for n in notas:
+        escribir(os.path.join(RAIZ, 'blog', n['slug'] + '.html'), nota(n, notas, GUIAS))
+    escribir(os.path.join(RAIZ, 'blog', 'index.html'), indice(GUIAS, notas))
+    # Lista de artículos para que el bot elija los links internos (no se publica: está en _blog/).
+    arts = [{'url': f"{SITIO}/blog/{g['slug']}", 'slug': g['slug'], 'titulo': g['h1'],
+             'texto': html.unescape(_sin_tags(g['respuesta'] + ' ' + g['cuerpo']))[:6000]} for g in GUIAS] + \
+           [{'url': f"{SITIO}/blog/{n['slug']}", 'slug': n['slug'], 'titulo': n['titulo'],
+             'texto': html.unescape(_sin_tags(n['html']))[:6000]} for n in notas]
+    escribir(os.path.join(RAIZ, '_blog', '_articulos.json'), json.dumps(arts, ensure_ascii=False, indent=1) + '\n')
     # Redirecciones desde las URLs viejas (/guias/...), que ya estaban indexadas.
     for slug in VIEJAS_GUIAS:
         escribir(os.path.join(RAIZ, 'guias', slug + '.html'), redireccion(f'/blog/{slug}'))
     escribir(os.path.join(RAIZ, 'guias', 'index.html'), redireccion('/blog/'))
     urls = [('/', '1.0'), ('/blog/', '0.8')] + [(f"/blog/{g['slug']}", '0.8') for g in GUIAS] + \
            [('/acerca-de-nosotros', '0.5'), ('/terminos-y-condiciones', '0.2'), ('/politica-de-privacidad', '0.2')]
+    urls = [(u, p, ACTUALIZADO_ISO) for u, p in urls] + [(f"/blog/{n['slug']}", '0.6', n['fecha']) for n in notas]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    xml += [f'  <url><loc>{SITIO}{u}</loc><lastmod>{ACTUALIZADO_ISO}</lastmod><priority>{p}</priority></url>' for u, p in urls]
+    xml += [f'  <url><loc>{SITIO}{u}</loc><lastmod>{f}</lastmod><priority>{p}</priority></url>' for u, p, f in urls]
     xml.append('</urlset>')
     escribir(os.path.join(RAIZ, 'sitemap.xml'), '\n'.join(xml) + '\n')
-    print(f'{len(GUIAS)} notas + índice + {len(VIEJAS_GUIAS) + 1} redirecciones + sitemap ({len(urls)} URLs)')
+    print(f'{len(GUIAS)} guías + {len(notas)} novedades + índice + {len(VIEJAS_GUIAS) + 1} redirecciones + sitemap ({len(urls)} URLs)')
 
 
 if __name__ == '__main__':
