@@ -2,8 +2,8 @@
 
 Dirección: misma familia visual que monotributolisto.com (papel cálido, títulos enormes con
 cursiva de color, tira oscura con ✦, pasos numerados, formulario tranquilo con el precio
-arriba), con logo, tipografías y fotos propias. Vive en el `<style>` de cada página; las guías
-lo toman de `generar_guias.py`.
+arriba), con logo, tipografías y fotos propias. Vive en el `<style>` de cada página; el blog
+(/blog) lo toma de `generar_guias.py`.
 
 ## Color
 | Token | Valor | Rol |

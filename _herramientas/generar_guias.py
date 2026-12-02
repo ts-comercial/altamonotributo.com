@@ -1,4 +1,5 @@
-# Genera las guías SEO de altamonotributo.com en /guias/ y actualiza sitemap.xml.
+# Genera el blog de altamonotributo.com en /blog/ (notas y guías), las redirecciones
+# desde las URLs viejas /blog/* y actualiza sitemap.xml.
 # Uso: python _herramientas/generar_guias.py   (desde la raíz del repo)
 # El contenido vive en _herramientas/guias_contenido.py. GitHub Pages (Jekyll) no
 # publica carpetas que empiezan con "_", así que esto no queda visible en el sitio.
@@ -83,7 +84,7 @@ HEAD_COMUN = """  <link rel="icon" href="/favicon.ico" sizes="any">
 NAV = """<nav>
   <a class="logo" href="/"><img src="/logo-ts-80.png" alt="" width="40" height="20">Alta<span>Monotributo</span></a>
   <div class="nav-links">
-    <a href="/guias/">Guías</a>
+    <a href="/blog/">Blog</a>
     <a href="/acerca-de-nosotros">Nosotros</a>
     <a href="/#formulario" class="btn-nav">Darme de alta</a>
   </div>
@@ -93,7 +94,7 @@ PIE = """<div class="aviso"><strong>Aviso legal:</strong> AltaMonotributo.com es
 <footer>
   <div>© 2026 AltaMonotributo</div>
   <div style="display:flex;gap:16px;flex-wrap:wrap">
-    <a href="/guias/">Guías</a>
+    <a href="/blog/">Blog</a>
     <a href="/acerca-de-nosotros">Nosotros</a>
     <a href="/terminos-y-condiciones">Términos y condiciones</a>
     <a href="/politica-de-privacidad">Política de privacidad</a>
@@ -145,13 +146,13 @@ def pagina(titulo, descripcion, url, cuerpo_header, cuerpo_main, schemas):
 
 
 def guia(g, todas):
-    url = f"{SITIO}/guias/{g['slug']}"
-    migas = f'<div class="migas"><a href="/">Inicio</a> / <a href="/guias/">Guías</a> / {esc(g["corto"])}</div>'
+    url = f"{SITIO}/blog/{g['slug']}"
+    migas = f'<div class="migas"><a href="/">Inicio</a> / <a href="/blog/">Blog</a> / {esc(g["corto"])}</div>'
     header = (f'{migas}\n<h1>{esc(g["h1"])}</h1>\n<p class="bajada">{esc(g["bajada"])}</p>\n'
               f'<p class="meta">Actualizado: {ACTUALIZADO} · Equipo de AltaMonotributo</p>')
     faq_html = ''.join(f'<details><summary>{esc(q)}</summary><p>{a}</p></details>' for q, a in g['faq'])
     rel = [x for x in todas if x['slug'] != g['slug']][:4]
-    rel_html = ''.join(f'<a href="/guias/{x["slug"]}">{esc(x["h1"])}</a>' for x in rel)
+    rel_html = ''.join(f'<a href="/blog/{x["slug"]}">{esc(x["h1"])}</a>' for x in rel)
     fuentes = ' · '.join(f'<a href="{u}" target="_blank" rel="noopener">{esc(t)}</a>' for t, u in g['fuentes'])
     wa = WA + html.escape(g['wa'].replace(' ', '%20'))
     cta = f"""<div class="cta">
@@ -175,7 +176,7 @@ def guia(g, todas):
             for q, a in g['faq']]},
         {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Inicio', 'item': SITIO + '/'},
-            {'@type': 'ListItem', 'position': 2, 'name': 'Guías', 'item': SITIO + '/guias/'},
+            {'@type': 'ListItem', 'position': 2, 'name': 'Blog', 'item': SITIO + '/blog/'},
             {'@type': 'ListItem', 'position': 3, 'name': g['corto'], 'item': url}]},
     ]
     return pagina(g['titulo'], g['descripcion'], url, header, main, schemas)
@@ -187,21 +188,45 @@ def _sin_tags(s):
 
 
 def indice(todas):
-    url = f'{SITIO}/guias/'
-    header = ('<div class="migas"><a href="/">Inicio</a> / Guías</div>\n<h1>Guías de monotributo</h1>\n'
-              '<p class="bajada">Todo lo que necesitás saber del monotributo, explicado simple y con los valores vigentes. '
+    url = f'{SITIO}/blog/'
+    header = ('<div class="migas"><a href="/">Inicio</a> / Blog</div>\n<h1>Blog de monotributo</h1>\n'
+              '<p class="bajada">Novedades y guías del monotributo, explicadas simple y con los valores vigentes. '
               'Escrito por el equipo de AltaMonotributo.</p>'
               f'\n<p class="meta">Actualizado: {ACTUALIZADO}</p>')
-    items = ''.join(f'<a href="/guias/{g["slug"]}">{esc(g["h1"])}</a>' for g in todas)
+    items = ''.join(f'<a href="/blog/{g["slug"]}">{esc(g["h1"])}</a>' for g in todas)
     main = (f'<div class="relacionadas">{items}</div>'
             '<div class="cta"><h2>¿Todavía no sos monotributista?</h2><p>Hacemos tu alta en menos de 24 hs hábiles: '
             'elegimos tu categoría y te entregamos la constancia oficial.</p><div class="botones">'
             '<a class="btn btn-p" href="/#formulario">Darme de alta</a></div></div>')
-    schemas = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Guías de monotributo', 'url': url,
-                'hasPart': [{'@type': 'Article', 'headline': g['h1'], 'url': f"{SITIO}/guias/{g['slug']}"} for g in todas]}]
-    return pagina('Guías de monotributo 2026 | AltaMonotributo',
-                  'Guías claras sobre el monotributo: categorías y cuotas 2026, factura C, recategorización, relación de dependencia y qué pasa si no pagás.',
+    schemas = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Blog de monotributo', 'url': url,
+                'hasPart': [{'@type': 'Article', 'headline': g['h1'], 'url': f"{SITIO}/blog/{g['slug']}"} for g in todas]}]
+    return pagina('Blog de monotributo 2026 | AltaMonotributo',
+                  'Notas y guías claras sobre el monotributo: categorías y cuotas 2026, factura C, recategorización, relación de dependencia y qué pasa si no pagás.',
                   url, header, main, schemas)
+
+
+# Slugs que se publicaron en /guias/ antes de que la sección pasara a /blog/.
+# No sacar: mantienen vivas las URLs viejas (Google, links compartidos).
+VIEJAS_GUIAS = ['categorias-monotributo', 'cuanto-se-paga-monotributo', 'factura-c-monotributo',
+                'monotributo-y-relacion-de-dependencia', 'que-pasa-si-no-pago-monotributo',
+                'recategorizacion-monotributo']
+
+
+def redireccion(destino):
+    url = SITIO + destino
+    return f"""<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Se mudó al blog | AltaMonotributo</title>
+  <link rel="canonical" href="{url}"/>
+  <meta name="robots" content="noindex, follow"/>
+  <meta http-equiv="refresh" content="0; url={destino}"/>
+  <script>location.replace({json.dumps(destino)} + location.search + location.hash);</script>
+</head>
+<body><p>Esta página se mudó a <a href="{destino}">{url}</a>.</p></body>
+</html>
+"""
 
 
 def escribir(ruta, texto):
@@ -212,15 +237,19 @@ def escribir(ruta, texto):
 
 def main():
     for g in GUIAS:
-        escribir(os.path.join(RAIZ, 'guias', g['slug'] + '.html'), guia(g, GUIAS))
-    escribir(os.path.join(RAIZ, 'guias', 'index.html'), indice(GUIAS))
-    urls = [('/', '1.0'), ('/guias/', '0.8')] + [(f"/guias/{g['slug']}", '0.8') for g in GUIAS] + \
+        escribir(os.path.join(RAIZ, 'blog', g['slug'] + '.html'), guia(g, GUIAS))
+    escribir(os.path.join(RAIZ, 'blog', 'index.html'), indice(GUIAS))
+    # Redirecciones desde las URLs viejas (/guias/...), que ya estaban indexadas.
+    for slug in VIEJAS_GUIAS:
+        escribir(os.path.join(RAIZ, 'guias', slug + '.html'), redireccion(f'/blog/{slug}'))
+    escribir(os.path.join(RAIZ, 'guias', 'index.html'), redireccion('/blog/'))
+    urls = [('/', '1.0'), ('/blog/', '0.8')] + [(f"/blog/{g['slug']}", '0.8') for g in GUIAS] + \
            [('/acerca-de-nosotros', '0.5'), ('/terminos-y-condiciones', '0.2'), ('/politica-de-privacidad', '0.2')]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     xml += [f'  <url><loc>{SITIO}{u}</loc><lastmod>{ACTUALIZADO_ISO}</lastmod><priority>{p}</priority></url>' for u, p in urls]
     xml.append('</urlset>')
     escribir(os.path.join(RAIZ, 'sitemap.xml'), '\n'.join(xml) + '\n')
-    print(f'{len(GUIAS)} guías + índice + sitemap ({len(urls)} URLs)')
+    print(f'{len(GUIAS)} notas + índice + {len(VIEJAS_GUIAS) + 1} redirecciones + sitemap ({len(urls)} URLs)')
 
 
 if __name__ == '__main__':
