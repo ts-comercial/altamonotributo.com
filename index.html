@@ -134,6 +134,9 @@
     }
   </script>
 
+  <!-- Medición común (atribución, GA4, eventos): ver _herramientas/MEDICION.md -->
+  <script src="/js/medicion.js"></script>
+
   <!-- Fuentes: Schibsted Grotesk (títulos) + Figtree (texto) -->
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -1294,12 +1297,23 @@
       }
     } catch (e) {}
   })();
+  /* Atribución completa (primer y último contacto, ids de clic, referrer) desde js/medicion.js;
+     si no cargó, cae a lo guardado por la versión anterior. */
   function getTracking() {
+    if (window.AM) { try { return window.AM.atribucion(); } catch (e) {} }
     try { return JSON.parse(localStorage.getItem('ts_tracking') || '{}'); } catch (e) { return {}; }
   }
   function trackEvent(nombre, params) {
+    if (window.AM) return window.AM.medir(nombre, params);
     if (typeof gtag === 'function') gtag('event', nombre, params || {});
   }
+  /* form_start: primera interacción con el formulario (una vez por página) */
+  (function () {
+    const card = document.getElementById('formulario');
+    if (!card) return;
+    let hecho = false;
+    card.addEventListener('focusin', function () { if (hecho) return; hecho = true; trackEvent('form_start', { variante: 'A' }); });
+  })();
 
   /* ─── Meta Pixel: eventos del funnel (dataset "Alta Monotributo Web").
      esEstandar=true usa fbq('track') para eventos estándar (Purchase);
@@ -1340,19 +1354,26 @@
      2) Muestra la pantalla de gracias (el equipo contacta al lead; sin WhatsApp).
      Requiere configurar la URL de retorno del link de MercadoPago a:
        https://altamonotributo.com/?pago=exitoso  */
+  /* Mercado Pago agrega payment_id (o collection_id) a la URL de vuelta */
+  function idPagoMP() {
+    const q = new URLSearchParams(window.location.search);
+    return q.get('payment_id') || q.get('collection_id') || '';
+  }
   (function conversionAltaPagada() {
     try {
       if (new URLSearchParams(window.location.search).get('pago') !== 'exitoso') return;
 
       /* 1) Conversión Google Ads (evita duplicados) */
       if (!esEntornoDePrueba() && !localStorage.getItem('ts_conv_alta') && typeof gtag === 'function') {
-        gtag('event', 'conversion', { send_to: CONV_ALTA_PAGADA, value: 60000, currency: 'ARS', transaction_id: '' });
+        gtag('event', 'conversion', { send_to: CONV_ALTA_PAGADA, value: 60000, currency: 'ARS', transaction_id: idPagoMP() });
         localStorage.setItem('ts_conv_alta', new Date().toISOString());
       }
 
       /* 1b) Purchase Meta (evita duplicados, con dedup propio) */
       if (!localStorage.getItem('ts_meta_purchase')) {
         trackMeta('Purchase', { value: 60000.00, currency: 'ARS', content_name: 'Gestión Alta Monotributo' }, true);
+        trackEvent('purchase', { transaction_id: idPagoMP(), value: 60000, currency: 'ARS',
+          items: [{ item_id: 'alta-monotributo', item_name: 'Gestión Alta Monotributo', price: 60000, quantity: 1 }] });
         localStorage.setItem('ts_meta_purchase', new Date().toISOString());
       }
 
@@ -1888,6 +1909,7 @@
     const ir = (destino) => {
       if (yaRedirigiendo) return;
       yaRedirigiendo = true;
+      trackEvent('begin_checkout', { value: 60000, currency: 'ARS', via: (destino && destino !== MP_LINK) ? 'dinamico' : 'respaldo' });
       // Avisamos al CRM en el instante exacto en que el navegador se va.
       // Es distinto de 'completo' (que solo dice "apretó pagar"): un lead con
       // 'completo' y sin 'redirigido_mp' significa que el redirect se colgó.
