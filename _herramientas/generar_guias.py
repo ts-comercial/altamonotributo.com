@@ -77,6 +77,16 @@ HEAD_COMUN = """  <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#F7F5EF">
+  <!-- Microsoft Clarity (proyecto "Alta Monotributo", mismo que la portada): visitas, páginas y de dónde vienen -->
+  <script type="text/javascript">
+    if (window.location.protocol !== 'file:') {
+      (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "xpfe4klzc8");
+    }
+  </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18313714699"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','AW-18313714699');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
