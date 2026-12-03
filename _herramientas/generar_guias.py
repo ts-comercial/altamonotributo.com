@@ -170,7 +170,7 @@ def guia(g, todas):
     cta = f"""<div class="cta">
   <h2>{esc(g['cta_titulo'])}</h2>
   <p>{esc(g['cta_texto'])}</p>
-  <div class="botones"><a class="btn btn-p" href="/#formulario">Darme de alta en 24 hs</a><a class="btn btn-s" href="{wa}" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
+  <div class="botones"><a class="btn btn-p" href="/#formulario">Darme de alta en 24 hs</a></div>
 </div>"""
     main = (f'<div class="respuesta">{g["respuesta"]}</div>\n{g["cuerpo"]}\n{cta}\n'
             f'<h2>Preguntas frecuentes</h2>\n{faq_html}\n'
@@ -227,7 +227,7 @@ def cargar_notas():
 CTA_NOTA = """<div class="cta">
   <h2>¿Todavía no sos monotributista?</h2>
   <p>Hacemos tu alta en el monotributo en menos de 24 hs hábiles: elegimos tu categoría y te entregamos la constancia oficial.</p>
-  <div class="botones"><a class="btn btn-p" href="/#formulario">Darme de alta en 24 hs</a><a class="btn btn-s" href="https://wa.me/5491124039191?text=Hola!%20Le%C3%AD%20una%20nota%20del%20blog%20y%20quiero%20darme%20de%20alta%20en%20el%20monotributo" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
+  <div class="botones"><a class="btn btn-p" href="/#formulario">Darme de alta en 24 hs</a></div>
 </div>"""
 
 

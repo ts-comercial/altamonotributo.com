@@ -63,7 +63,7 @@
       "itemListElement": [
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Inscripción al Régimen Simplificado (ARCA)" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Constancia de inscripción emitida por ARCA" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Soporte post-alta por WhatsApp" } }
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Soporte post-alta" } }
       ]
     }
   }
@@ -425,9 +425,6 @@
     .pago-pend-nota { margin-top: 20px; font-size: 13px; color: #9FBDB9; }
 
     /* ─── WHATSAPP + STICKY ─── */
-    .wa-float { position: fixed; bottom: 24px; right: 24px; z-index: 300; width: 56px; height: 56px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 30px rgba(37,211,102,.35); transition: transform .2s; }
-    .wa-float:hover { transform: translateY(-2px) scale(1.05); }
-    .wa-float svg { width: 28px; height: 28px; fill: #fff; }
     .mobile-sticky { display: none; position: fixed; left: 16px; right: 84px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 300; transform: translateY(150%); transition: transform .3s ease; }
     .mobile-sticky.visible { transform: none; }
     .btn-sticky { display: block; text-align: center; background: var(--deep); color: var(--lime); font-size: 15px; font-weight: 800; padding: 16px 18px; border-radius: 4px; box-shadow: 0 10px 30px rgba(7,63,61,.3); }
@@ -487,7 +484,6 @@
       .faq-body { padding-right: 0; }
       .final { margin: 0 0 32px; padding: 56px 20px; }
       .final .btn { width: 100%; }
-      .wa-float { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); }
       .mobile-sticky { display: block; }
       footer { padding-bottom: 104px; }
     }
@@ -534,7 +530,7 @@
       <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#C9F12B"/><path d="M6 10.2l2.6 2.6L14 7.4" stroke="#14212C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Constancia de inscripción en menos de 24 hs hábiles</li>
       <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#C9F12B"/><path d="M6 10.2l2.6 2.6L14 7.4" stroke="#14212C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Categoría correcta según tu actividad e ingresos</li>
       <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#C9F12B"/><path d="M6 10.2l2.6 2.6L14 7.4" stroke="#14212C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>No te pedimos la clave fiscal en el formulario</li>
-      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#C9F12B"/><path d="M6 10.2l2.6 2.6L14 7.4" stroke="#14212C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Soporte por WhatsApp después del alta</li>
+      <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#C9F12B"/><path d="M6 10.2l2.6 2.6L14 7.4" stroke="#14212C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Soporte después del alta</li>
     </ul>
 
     <div class="hero-proof">
@@ -557,7 +553,7 @@
           <span class="precio-monto">$ 60.000</span>
           <span class="precio-label">Pago único de gestoría</span>
         </div>
-        <div class="precio-nota">Incluye alta completa, optimización de categoría y soporte por WhatsApp. Sin abonos mensuales fijos.</div>
+        <div class="precio-nota">Incluye alta completa, optimización de categoría y soporte después del alta. Sin abonos mensuales fijos.</div>
       </div>
 
       <!-- YA COMPLETASTE: se muestra si localStorage indica que este navegador ya terminó el formulario -->
@@ -710,8 +706,7 @@
             </svg>
           </div>
           <h3>Por ahora no podemos avanzar online</h3>
-          <p>Según tus respuestas, tu caso necesita una revisión particular. Escribinos por WhatsApp y te ayudamos igual.</p>
-          <a href="https://wa.me/5491124039191?text=Hola%2C%20complet%C3%A9%20el%20formulario%20y%20necesito%20ayuda%20con%20mi%20alta%20de%20Monotributo" target="_blank" rel="noopener" class="btn-submit" style="text-decoration:none;display:flex;margin-top:16px;">Hablar por WhatsApp</a>
+          <p>Según tus respuestas, tu caso necesita una revisión particular. Te contactamos al celular que dejaste para ayudarte igual.</p>
           <button type="button" class="btn-volver" style="margin-top:4px;" onclick="volverDesdeNoApto()">
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 6H4M4 6l2.5-2.5M4 6l2.5 2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Volver a intentar
@@ -836,8 +831,7 @@
             </svg>
           </div>
           <h3>Ya tenés un trámite iniciado</h3>
-          <p>Encontramos un pago confirmado con este DNI. Si sos vos y necesitás ayuda, escribinos por WhatsApp y seguimos tu trámite.</p>
-          <a href="https://wa.me/5491124039191?text=Hola%2C%20ya%20hab%C3%ADa%20pagado%20mi%20alta%20de%20Monotributo%20y%20quiero%20consultar%20el%20estado" target="_blank" rel="noopener" class="btn-submit" style="text-decoration:none;display:flex;margin-top:16px;">Hablar por WhatsApp</a>
+          <p>Encontramos un pago confirmado con este DNI. Nuestro equipo ya tiene tu trámite y te contacta al celular que dejaste.</p>
         </div>
 
         <div class="form-pie">
@@ -863,7 +857,7 @@
             <span class="precio-monto">$ 60.000</span>
             <span class="precio-label">Pago único de gestoría</span>
           </div>
-          <div class="precio-nota">Incluye alta completa, optimización de categoría y soporte por WhatsApp. Sin abonos mensuales fijos.</div>
+          <div class="precio-nota">Incluye alta completa, optimización de categoría y soporte después del alta. Sin abonos mensuales fijos.</div>
         </div>
 
         <button class="btn-submit" id="btn-p2" style="margin-top:16px;" onclick="enviarFormulario()">
@@ -899,8 +893,8 @@
 <!-- TIRA -->
 <div class="tira" aria-hidden="true">
   <div class="tira-track">
-    <span>Alta ante ARCA<b>✦</b>Constancia en 24 hs hábiles<b>✦</b>Categoría correcta<b>✦</b>Soporte por WhatsApp<b>✦</b>100% online<b>✦</b>Contador matriculado<b>✦</b></span>
-    <span>Alta ante ARCA<b>✦</b>Constancia en 24 hs hábiles<b>✦</b>Categoría correcta<b>✦</b>Soporte por WhatsApp<b>✦</b>100% online<b>✦</b>Contador matriculado<b>✦</b></span>
+    <span>Alta ante ARCA<b>✦</b>Constancia en 24 hs hábiles<b>✦</b>Categoría correcta<b>✦</b>Soporte post-alta<b>✦</b>100% online<b>✦</b>Contador matriculado<b>✦</b></span>
+    <span>Alta ante ARCA<b>✦</b>Constancia en 24 hs hábiles<b>✦</b>Categoría correcta<b>✦</b>Soporte post-alta<b>✦</b>100% online<b>✦</b>Contador matriculado<b>✦</b></span>
   </div>
 </div>
 
@@ -916,7 +910,7 @@
       <h2 class="sec-h reveal">Cuatro pasos, <em>cero vueltas.</em></h2>
       <ol class="steps">
         <li class="reveal reveal-d1"><b>01</b><div><h3>Completás el formulario</h3><p>Nombre, actividad y domicilio. Son dos minutos. Solo necesitás el DNI.</p></div></li>
-        <li class="reveal reveal-d2"><b>02</b><div><h3>Coordinamos el pago</h3><p>Revisamos tus datos y pagás con Mercado Pago. Si necesitás, te mandamos el link por WhatsApp.</p></div></li>
+        <li class="reveal reveal-d2"><b>02</b><div><h3>Coordinamos el pago</h3><p>Al terminar el formulario pagás con Mercado Pago, en un solo pago.</p></div></li>
         <li class="reveal reveal-d3"><b>03</b><div><h3>Hacemos el trámite</h3><p>Un contador matriculado gestiona el alta completa ante ARCA. Vos no entrás a ningún portal.</p></div></li>
         <li class="reveal reveal-d4"><b>04</b><div><h3>Recibís la constancia</h3><p>En menos de 24 hs hábiles te enviamos la constancia de inscripción emitida por ARCA. Ya podés facturar.</p></div></li>
       </ol>
@@ -958,7 +952,7 @@
         <span>04</span>
         <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
         <h3>Soporte post-alta</h3>
-        <p>Respondemos tus dudas por WhatsApp después del trámite, sin costo adicional.</p>
+        <p>Respondemos tus dudas después del trámite, sin costo adicional.</p>
       </article>
     </div>
     <div class="includes-foot reveal">
@@ -1072,7 +1066,7 @@
           <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
         </button>
         <div class="faq-content">
-          <div class="faq-body">Hay personas reales detrás de cada trámite: lo realiza un contador matriculado, y vos hablás con un asesor por WhatsApp. Nada es automático: si algo no cierra, te avisamos.</div>
+          <div class="faq-body">Hay personas reales detrás de cada trámite: lo realiza un contador matriculado, y te contacta un asesor de nuestro equipo. Nada es automático: si algo no cierra, te avisamos.</div>
         </div>
       </div>
 
@@ -1128,7 +1122,7 @@
 
 <footer>
   <a href="#" class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><img src="logo-ts-80.png" alt="" width="40" height="20">Alta<span>Monotributo</span></a>
-  <p>© 2026 AltaMonotributo · Consultas por <a href="https://wa.me/5491124039191?text=Hola%2C%20quiero%20darme%20de%20alta%20en%20el%20Monotributo" target="_blank" rel="noopener" style="text-decoration:underline;">WhatsApp</a></p>
+  <p>© 2026 AltaMonotributo</p>
   <div class="footer-links">
     <a href="/blog/">Blog</a>
     <a href="acerca-de-nosotros.html">Nosotros</a>
@@ -1138,7 +1132,7 @@
 </footer>
 
 
-<!-- PANTALLA POST-PAGO: gracias + redirección automática a WhatsApp -->
+<!-- PANTALLA POST-PAGO: gracias -->
 <div class="pago-ok-overlay" id="pago-ok-overlay">
   <div class="pago-ok-card">
     <div class="pago-ok-check">
@@ -1146,23 +1140,12 @@
       <svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#00B894" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
     <h2>¡Listo! Recibimos tu pago</h2>
-    <p>Tu alta ya está en marcha. Te llevamos a WhatsApp para coordinar los últimos detalles con tu asesor.</p>
+    <p>Tu alta ya está en marcha. Un asesor de nuestro equipo te contacta al celular que dejaste para coordinar los últimos detalles.</p>
     <ul class="pago-ok-steps">
-      <li><span class="st-num">1</span> Te escribimos por WhatsApp para validar tus datos</li>
+      <li><span class="st-num">1</span> Te contactamos para validar tus datos</li>
       <li><span class="st-num">2</span> Nuestro equipo hace el trámite completo ante ARCA</li>
       <li><span class="st-num">3</span> Recibís tu constancia en menos de 24hs hábiles</li>
     </ul>
-    <a href="#" id="pago-ok-wa" class="pago-ok-btn" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-      Continuar en WhatsApp
-    </a>
-    <div class="pago-ok-redir">
-      <div class="pago-ok-redir-txt">
-        <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="rgba(255,255,255,0.25)" stroke-width="2"/><path d="M8 1.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#25D366" stroke-width="2" stroke-linecap="round"/></svg>
-        Te llevamos a WhatsApp automáticamente…
-      </div>
-      <div class="pago-ok-bar"><span></span></div>
-    </div>
   </div>
 </div>
 
@@ -1183,23 +1166,13 @@
     <ul class="pago-ok-steps">
       <li><span class="st-num">1</span> Pagá el cupón en Rapipago, Pago Fácil o desde la app de tu banco</li>
       <li><span class="st-num">2</span> Nos llega el aviso automáticamente, no hace falta que mandes nada</li>
-      <li><span class="st-num">3</span> Te escribimos por WhatsApp para validar tus datos</li>
+      <li><span class="st-num">3</span> Te contactamos para validar tus datos</li>
       <li><span class="st-num">4</span> Hacemos el trámite ante ARCA y recibís tu constancia</li>
     </ul>
-    <a href="#" id="pago-pend-wa" class="pago-ok-btn" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-      Tengo una duda con el pago
-    </a>
-    <div class="pago-pend-nota">Si ya lo pagaste, puede tardar unos minutos en acreditarse. Te avisamos por WhatsApp.</div>
+    <div class="pago-pend-nota">Si ya lo pagaste, puede tardar unos minutos en acreditarse. Te avisamos al celular que dejaste.</div>
   </div>
 </div>
 
-<!-- WhatsApp Float — reemplazá el número por el tuyo -->
-<a href="https://wa.me/5491124039191?text=Hola%2C%20quiero%20darme%20de%20alta%20en%20el%20Monotributo" class="wa-float" target="_blank" rel="noopener" aria-label="Consultá por WhatsApp">
-  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-  </svg>
-</a>
 
 <!-- Mobile Sticky CTA -->
 <div class="mobile-sticky" id="mobile-sticky">
@@ -1244,7 +1217,7 @@
   /* PAGO EN PAUSA (2/12/2026, pedido del usuario: "que no lleve a pagar porque vamos a perder plata ahí").
      Con false, el formulario guarda el lead en el CRM y muestra "te escribimos por WhatsApp", sin ir a
      Mercado Pago. Para volver a cobrar online: poner true. */
-  const PAGO_ACTIVO = false;
+  const PAGO_ACTIVO = true;
   const WA_LINK_SIN_PAGO = 'https://wa.me/5491124039191?text=' + encodeURIComponent('Hola, completé el formulario de alta de Monotributo. ¿Cómo seguimos?');
 
   /* ─── WhatsApp post-pago ─── */
@@ -1279,7 +1252,8 @@
     document.getElementById('form-top').style.display = 'none';
     document.getElementById('paso-1').style.display = 'none';
     const linkCompleto = document.getElementById('link-pago-completo');
-    linkCompleto.href = done.link;
+    /* Si quedó guardado un link de WhatsApp de cuando el cobro estaba en pausa, mandamos a pagar. */
+    linkCompleto.href = (PAGO_ACTIVO && !/^https:\/\/www\.mercadopago\./.test(done.link)) ? MP_LINK : done.link;
     if (!PAGO_ACTIVO) {
       linkCompleto.href = WA_LINK_SIN_PAGO;
       linkCompleto.textContent = 'Escribinos por WhatsApp →';
@@ -1363,8 +1337,7 @@
 
   /* Alta pagada: se dispara al volver de MercadoPago con ?pago=exitoso.
      1) Registra la conversión de Google Ads (una sola vez por navegador).
-     2) Muestra la pantalla de gracias y redirige automáticamente a WhatsApp
-        con el mensaje pre-armado, para que el lead inicie la conversación.
+     2) Muestra la pantalla de gracias (el equipo contacta al lead; sin WhatsApp).
      Requiere configurar la URL de retorno del link de MercadoPago a:
        https://altamonotributo.com/?pago=exitoso  */
   (function conversionAltaPagada() {
@@ -1394,12 +1367,9 @@
         } catch (e) {}
       }
 
-      /* 2) Pantalla de gracias + redirección a WhatsApp */
+      /* 2) Pantalla de gracias (sin WhatsApp: el equipo contacta al lead) */
       const overlay = document.getElementById('pago-ok-overlay');
-      const btnWa   = document.getElementById('pago-ok-wa');
-      if (btnWa)   btnWa.href = WA_LINK_POSPAGO;
       if (overlay) overlay.classList.add('visible');
-      setTimeout(function () { window.location.href = WA_LINK_POSPAGO; }, 4000);
     } catch (e) {}
   })();
 
@@ -1414,11 +1384,6 @@
       if (new URLSearchParams(window.location.search).get('pago') !== 'pendiente') return;
 
       const overlay = document.getElementById('pago-pend-overlay');
-      const btnWa   = document.getElementById('pago-pend-wa');
-      if (btnWa) {
-        btnWa.href = 'https://wa.me/5491124039191?text=' +
-          encodeURIComponent('Hola, generé el cupón para pagar mi alta de Monotributo y tengo una duda.');
-      }
       if (overlay) overlay.classList.add('visible');
     } catch (e) {}
   })();
