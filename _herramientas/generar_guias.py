@@ -70,7 +70,25 @@ details p{margin:10px 0 0}
 footer{background:#111C26;color:#9AA7B0;font-size:14px;padding:32px max(4vw,20px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:#C3CCD2;text-decoration:none}
 footer a:hover{color:var(--lime)}
-@media(max-width:700px){.nav-links a:not(.btn-nav){display:none}.logo{font-size:17px}}
+.btn-hero{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:var(--ink);color:#fff;padding:14px 20px;border-radius:4px;font-weight:700;font-size:16px;text-decoration:none}
+.btn-hero:hover{background:var(--ink-2)}
+.btn-hero small{font-weight:600;opacity:.75;font-size:14px}
+.cta-tira{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--lime);padding:16px 18px;margin:0 0 32px}
+.cta-tira p{margin:0;color:var(--ink);font-weight:600;font-size:16px}
+.cta-tira p span{color:var(--muted);font-weight:400}
+.cta-tira a{background:var(--ink);color:#fff!important;padding:11px 16px;border-radius:4px;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.cta-medio{margin:36px 0;padding:24px 24px 22px;background:var(--aqua);color:var(--ink)}
+.cta-medio strong{display:block;font-family:var(--display);font-size:26px;letter-spacing:-.025em;line-height:1.1;margin-bottom:8px}
+.cta-medio p{color:var(--ink);margin:0 0 16px}
+.cta-medio a{display:inline-block;background:var(--ink);color:#fff!important;padding:13px 20px;border-radius:4px;font-weight:700;text-decoration:none}
+.barra-alta{position:fixed;left:0;right:0;bottom:0;z-index:300;display:flex;align-items:center;justify-content:center;gap:18px;padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom));background:var(--deep);color:#fff;transform:translateY(110%);transition:transform .3s ease}
+.barra-alta.visible{transform:none}
+.barra-alta p{margin:0;font-size:15px;color:#E3EFEC}
+.barra-alta p b{color:#fff}
+.barra-alta a{background:var(--lime);color:var(--ink);padding:11px 18px;border-radius:4px;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
+body.con-barra footer{padding-bottom:90px}
+@media(max-width:700px){.barra-alta{justify-content:space-between;gap:10px}.barra-alta p{font-size:13px}.barra-alta p .largo{display:none}.cta-tira a{width:100%;text-align:center}
+.nav-links a:not(.btn-nav){display:none}.logo{font-size:17px}}
 """
 
 HEAD_COMUN = """  <link rel="icon" href="/favicon.ico" sizes="any">
@@ -115,6 +133,45 @@ PIE = """<div class="aviso"><strong>Aviso legal:</strong> AltaMonotributo.com es
 </footer>"""
 
 
+PROMESA = 'Alta ante ARCA en 24 hs hábiles · $60.000, pago único'
+
+
+def cta_encabezado():
+    return '<a class="btn-hero" href="/#formulario" data-cta="nota-encabezado">Darme de alta en el monotributo <small>· $60.000</small> →</a>'
+
+
+def cta_tira():
+    return ('<div class="cta-tira"><p>¿Todavía no sos monotributista? <span>Te damos de alta en 24 hs hábiles.</span></p>'
+            '<a href="/#formulario" data-cta="nota-arriba">Empezar mi alta →</a></div>')
+
+
+def cta_medio():
+    return ('<div class="cta-medio"><strong>¿Preferís que lo hagamos por vos?</strong>'
+            '<p>Un contador matriculado hace tu alta ante ARCA, elige la categoría correcta y te manda la constancia '
+            'en menos de 24 hs hábiles. $60.000, pago único.</p>'
+            '<a href="/#formulario" data-cta="nota-medio">Completar el formulario →</a></div>')
+
+
+def insertar_en_medio(cuerpo, bloque):
+    """Mete el bloque antes del subtítulo (h2) del medio; si no hay subtítulos, después del párrafo del medio."""
+    import re
+    h2 = [m.start() for m in re.finditer(r'<h2[\s>]', cuerpo)]
+    if len(h2) >= 2:
+        i = h2[len(h2) // 2]
+        return cuerpo[:i] + bloque + '\n' + cuerpo[i:]
+    cierres = [m.end() for m in re.finditer(r'</p>', cuerpo)]
+    if len(cierres) >= 3:
+        i = cierres[len(cierres) // 2]
+        return cuerpo[:i] + '\n' + bloque + cuerpo[i:]
+    return cuerpo
+
+
+BARRA = """<div class="barra-alta" id="barra-alta"><p><b>Alta de monotributo en 24 hs hábiles</b><span class="largo"> · ante ARCA · $60.000</span></p><a href="/#formulario" data-cta="barra-fija">Darme de alta</a></div>
+<script>(function(){var b=document.getElementById('barra-alta');if(!b)return;document.body.classList.add('con-barra');
+function f(){var h=document.documentElement;b.classList.toggle('visible',(h.scrollTop||document.body.scrollTop)>420);}
+window.addEventListener('scroll',f,{passive:true});f();})();</script>"""
+
+
 def esc(s):
     return html.escape(s, quote=True)
 
@@ -153,6 +210,7 @@ def pagina(titulo, descripcion, url, cuerpo_header, cuerpo_main, schemas):
 {cuerpo_main}
 </div></main>
 {PIE}
+{BARRA}
 </body>
 </html>
 """
@@ -162,7 +220,7 @@ def guia(g, todas):
     url = f"{SITIO}/blog/{g['slug']}"
     migas = f'<div class="migas"><a href="/">Inicio</a> / <a href="/blog/">Blog</a> / {esc(g["corto"])}</div>'
     header = (f'{migas}\n<h1>{esc(g["h1"])}</h1>\n<p class="bajada">{esc(g["bajada"])}</p>\n'
-              f'<p class="meta">Actualizado: {ACTUALIZADO} · Equipo de AltaMonotributo</p>')
+              f'<p class="meta">Actualizado: {ACTUALIZADO} · Equipo de AltaMonotributo</p>\n{cta_encabezado()}')
     faq_html = ''.join(f'<details><summary>{esc(q)}</summary><p>{a}</p></details>' for q, a in g['faq'])
     rel = [x for x in todas if x['slug'] != g['slug']][:4]
     rel_html = ''.join(f'<a href="/blog/{x["slug"]}">{esc(x["h1"])}</a>' for x in rel)
@@ -171,9 +229,9 @@ def guia(g, todas):
     cta = f"""<div class="cta">
   <h2>{esc(g['cta_titulo'])}</h2>
   <p>{esc(g['cta_texto'])}</p>
-  <div class="botones"><a class="btn btn-p" href="/#formulario">Darme de alta en 24 hs</a></div>
+  <div class="botones"><a class="btn btn-p" href="/#formulario" data-cta="nota-final">Darme de alta en 24 hs</a></div>
 </div>"""
-    main = (f'<div class="respuesta">{g["respuesta"]}</div>\n{g["cuerpo"]}\n{cta}\n'
+    main = (f'<div class="respuesta">{g["respuesta"]}</div>\n{cta_tira()}\n{insertar_en_medio(g["cuerpo"], cta_medio())}\n{cta}\n'
             f'<h2>Preguntas frecuentes</h2>\n{faq_html}\n'
             f'<h2>Seguí leyendo</h2>\n<div class="relacionadas">{rel_html}</div>\n'
             f'<p class="fuentes" style="margin-top:28px">Fuentes oficiales: {fuentes}</p>')
@@ -228,7 +286,7 @@ def cargar_notas():
 CTA_NOTA = """<div class="cta">
   <h2>¿Todavía no sos monotributista?</h2>
   <p>Hacemos tu alta en el monotributo en menos de 24 hs hábiles: elegimos tu categoría y te entregamos la constancia oficial.</p>
-  <div class="botones"><a class="btn btn-p" href="/#formulario">Darme de alta en 24 hs</a></div>
+  <div class="botones"><a class="btn btn-p" href="/#formulario" data-cta="nota-final">Darme de alta en 24 hs</a></div>
 </div>"""
 
 
@@ -236,10 +294,10 @@ def nota(n, notas, guias):
     url = f"{SITIO}/blog/{n['slug']}"
     migas = '<div class="migas"><a href="/">Inicio</a> / <a href="/blog/">Blog</a> / Novedades</div>'
     header = (f'{migas}\n<h1>{esc(n["titulo"])}</h1>\n<p class="bajada">{esc(n["descripcion"])}</p>\n'
-              f'<p class="meta">Publicado: {fecha_larga(n["fecha"])} · Equipo de AltaMonotributo</p>')
+              f'<p class="meta">Publicado: {fecha_larga(n["fecha"])} · Equipo de AltaMonotributo</p>\n{cta_encabezado()}')
     otras = [(x['slug'], x['titulo']) for x in notas if x['slug'] != n['slug']][:2] + [(g['slug'], g['h1']) for g in guias]
     rel_html = ''.join(f'<a href="/blog/{s}">{esc(t)}</a>' for s, t in otras[:4])
-    main = (f'<article>\n{n["html"]}\n</article>\n{CTA_NOTA}\n'
+    main = (f'{cta_tira()}\n<article>\n{insertar_en_medio(n["html"], cta_medio())}\n</article>\n{CTA_NOTA}\n'
             f'<h2>Seguí leyendo</h2>\n<div class="relacionadas">{rel_html}</div>')
     schemas = [
         {'@context': 'https://schema.org', '@type': 'NewsArticle', 'headline': n['titulo'], 'description': n['descripcion'],
@@ -269,7 +327,7 @@ def indice(todas, notas=()):
             f'<div class="relacionadas">{items}</div>'
             '<div class="cta"><h2>¿Todavía no sos monotributista?</h2><p>Hacemos tu alta en menos de 24 hs hábiles: '
             'elegimos tu categoría y te entregamos la constancia oficial.</p><div class="botones">'
-            '<a class="btn btn-p" href="/#formulario">Darme de alta</a></div></div>')
+            '<a class="btn btn-p" href="/#formulario" data-cta="blog-indice">Darme de alta</a></div></div>')
     schemas = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Blog de monotributo', 'url': url,
                 'hasPart': [{'@type': 'Article', 'headline': n['titulo'], 'url': f"{SITIO}/blog/{n['slug']}"} for n in notas[:30]] +
                            [{'@type': 'Article', 'headline': g['h1'], 'url': f"{SITIO}/blog/{g['slug']}"} for g in todas]}]

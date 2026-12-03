@@ -91,7 +91,25 @@ details p{margin:10px 0 0}
 footer{background:#111C26;color:#9AA7B0;font-size:14px;padding:32px max(4vw,20px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:#C3CCD2;text-decoration:none}
 footer a:hover{color:var(--lime)}
-@media(max-width:700px){.nav-links a:not(.btn-nav){display:none}.logo{font-size:17px}}
+.btn-hero{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:var(--ink);color:#fff;padding:14px 20px;border-radius:4px;font-weight:700;font-size:16px;text-decoration:none}
+.btn-hero:hover{background:var(--ink-2)}
+.btn-hero small{font-weight:600;opacity:.75;font-size:14px}
+.cta-tira{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--lime);padding:16px 18px;margin:0 0 32px}
+.cta-tira p{margin:0;color:var(--ink);font-weight:600;font-size:16px}
+.cta-tira p span{color:var(--muted);font-weight:400}
+.cta-tira a{background:var(--ink);color:#fff!important;padding:11px 16px;border-radius:4px;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.cta-medio{margin:36px 0;padding:24px 24px 22px;background:var(--aqua);color:var(--ink)}
+.cta-medio strong{display:block;font-family:var(--display);font-size:26px;letter-spacing:-.025em;line-height:1.1;margin-bottom:8px}
+.cta-medio p{color:var(--ink);margin:0 0 16px}
+.cta-medio a{display:inline-block;background:var(--ink);color:#fff!important;padding:13px 20px;border-radius:4px;font-weight:700;text-decoration:none}
+.barra-alta{position:fixed;left:0;right:0;bottom:0;z-index:300;display:flex;align-items:center;justify-content:center;gap:18px;padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom));background:var(--deep);color:#fff;transform:translateY(110%);transition:transform .3s ease}
+.barra-alta.visible{transform:none}
+.barra-alta p{margin:0;font-size:15px;color:#E3EFEC}
+.barra-alta p b{color:#fff}
+.barra-alta a{background:var(--lime);color:var(--ink);padding:11px 18px;border-radius:4px;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
+body.con-barra footer{padding-bottom:90px}
+@media(max-width:700px){.barra-alta{justify-content:space-between;gap:10px}.barra-alta p{font-size:13px}.barra-alta p .largo{display:none}.cta-tira a{width:100%;text-align:center}
+.nav-links a:not(.btn-nav){display:none}.logo{font-size:17px}}
 </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "¿Qué pasa si no pago el monotributo?", "description": "Qué pasa si dejás de pagar el monotributo: intereses, baja de oficio después de 10 meses sin pagar, cómo regularizar la deuda y cómo volver a inscribirte.", "datePublished": "2026-10-09", "dateModified": "2026-10-09", "inLanguage": "es-AR", "mainEntityOfPage": "https://altamonotributo.com/blog/que-pasa-si-no-pago-monotributo", "image": "https://altamonotributo.com/og-image.png", "author": {"@type": "Organization", "name": "AltaMonotributo", "url": "https://altamonotributo.com"}, "publisher": {"@type": "Organization", "name": "AltaMonotributo", "url": "https://altamonotributo.com", "logo": {"@type": "ImageObject", "url": "https://altamonotributo.com/android-chrome-512x512.png"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos meses sin pagar el monotributo te dan de baja?", "acceptedAnswer": {"@type": "Answer", "text": "Si no pagás 10 meses consecutivos, ARCA puede darte de baja de oficio."}}, {"@type": "Question", "name": "¿La deuda desaparece si me dan de baja?", "acceptedAnswer": {"@type": "Answer", "text": "No. La deuda sigue a tu nombre y para volver al monotributo tenés que regularizarla."}}, {"@type": "Question", "name": "¿Puedo pagar la deuda del monotributo en cuotas?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, ARCA tiene planes de facilidades de pago. Las condiciones dependen del plan vigente y de tu situación."}}, {"@type": "Question", "name": "¿Cómo vuelvo al monotributo después de una baja por deuda?", "acceptedAnswer": {"@type": "Answer", "text": "Primero cancelás la deuda o la incluís en un plan de pagos; después hacés una nueva inscripción. Nosotros podemos hacer la reinscripción por vos."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://altamonotributo.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://altamonotributo.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Qué pasa si no pago el monotributo", "item": "https://altamonotributo.com/blog/que-pasa-si-no-pago-monotributo"}]}</script>
 </head>
@@ -109,13 +127,16 @@ footer a:hover{color:var(--lime)}
 <h1>¿Qué pasa si no pago el monotributo?</h1>
 <p class="bajada">Intereses, deuda y baja de oficio: qué pasa si dejás de pagar y cómo regularizarlo.</p>
 <p class="meta">Actualizado: octubre de 2026 · Equipo de AltaMonotributo</p>
+<a class="btn-hero" href="/#formulario" data-cta="nota-encabezado">Darme de alta en el monotributo <small>· $60.000</small> →</a>
 </div></header>
 <main><div class="wrap">
 <div class="respuesta"><strong>Si no pagás el monotributo, la deuda genera intereses todos los meses.</strong> Si dejás de pagar <strong>10 meses seguidos</strong>, ARCA puede darte de baja de oficio, sin aviso previo. Para volver tenés que regularizar la deuda (pagarla o entrar en un plan de pagos) y recién ahí inscribirte de nuevo.</div>
+<div class="cta-tira"><p>¿Todavía no sos monotributista? <span>Te damos de alta en 24 hs hábiles.</span></p><a href="/#formulario" data-cta="nota-arriba">Empezar mi alta →</a></div>
 <h2>Intereses desde el día siguiente al vencimiento</h2>
 <p>La cuota vence el 20 de cada mes. Si no la pagás, la deuda empieza a generar intereses y sigue acumulándose mes a mes. Además, tener deuda puede trabar otros trámites, como recategorizarte o acceder a algunos planes de pago.</p>
 <h2>Baja de oficio por falta de pago</h2>
 <p>Si no pagás durante <strong>10 meses consecutivos</strong>, ARCA puede darte de baja del monotributo automáticamente, sin notificación previa. La deuda no desaparece con la baja: sigue a tu nombre.</p>
+<div class="cta-medio"><strong>¿Preferís que lo hagamos por vos?</strong><p>Un contador matriculado hace tu alta ante ARCA, elige la categoría correcta y te manda la constancia en menos de 24 hs hábiles. $60.000, pago único.</p><a href="/#formulario" data-cta="nota-medio">Completar el formulario →</a></div>
 <h2>Cómo regularizar la deuda</h2>
 <ol>
 <li>Revisá cuánto debés en tu cuenta corriente de monotributo en ARCA (con Clave Fiscal).</li>
@@ -127,7 +148,7 @@ footer a:hover{color:var(--lime)}
 <div class="cta">
   <h2>¿Te dieron de baja? Te reinscribimos</h2>
   <p>Revisamos tu situación y hacemos la reinscripción en el monotributo. Si tenés deuda, te orientamos para regularizarla.</p>
-  <div class="botones"><a class="btn btn-p" href="/#formulario">Darme de alta en 24 hs</a></div>
+  <div class="botones"><a class="btn btn-p" href="/#formulario" data-cta="nota-final">Darme de alta en 24 hs</a></div>
 </div>
 <h2>Preguntas frecuentes</h2>
 <details><summary>¿Cuántos meses sin pagar el monotributo te dan de baja?</summary><p>Si no pagás 10 meses consecutivos, ARCA puede darte de baja de oficio.</p></details><details><summary>¿La deuda desaparece si me dan de baja?</summary><p>No. La deuda sigue a tu nombre y para volver al monotributo tenés que regularizarla.</p></details><details><summary>¿Puedo pagar la deuda del monotributo en cuotas?</summary><p>Sí, ARCA tiene planes de facilidades de pago. Las condiciones dependen del plan vigente y de tu situación.</p></details><details><summary>¿Cómo vuelvo al monotributo después de una baja por deuda?</summary><p>Primero cancelás la deuda o la incluís en un plan de pagos; después hacés una nueva inscripción. Nosotros podemos hacer la reinscripción por vos.</p></details>
@@ -145,5 +166,9 @@ footer a:hover{color:var(--lime)}
     <a href="/politica-de-privacidad">Política de privacidad</a>
   </div>
 </footer>
+<div class="barra-alta" id="barra-alta"><p><b>Alta de monotributo en 24 hs hábiles</b><span class="largo"> · ante ARCA · $60.000</span></p><a href="/#formulario" data-cta="barra-fija">Darme de alta</a></div>
+<script>(function(){var b=document.getElementById('barra-alta');if(!b)return;document.body.classList.add('con-barra');
+function f(){var h=document.documentElement;b.classList.toggle('visible',(h.scrollTop||document.body.scrollTop)>420);}
+window.addEventListener('scroll',f,{passive:true});f();})();</script>
 </body>
 </html>

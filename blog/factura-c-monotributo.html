@@ -91,7 +91,25 @@ details p{margin:10px 0 0}
 footer{background:#111C26;color:#9AA7B0;font-size:14px;padding:32px max(4vw,20px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:#C3CCD2;text-decoration:none}
 footer a:hover{color:var(--lime)}
-@media(max-width:700px){.nav-links a:not(.btn-nav){display:none}.logo{font-size:17px}}
+.btn-hero{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:var(--ink);color:#fff;padding:14px 20px;border-radius:4px;font-weight:700;font-size:16px;text-decoration:none}
+.btn-hero:hover{background:var(--ink-2)}
+.btn-hero small{font-weight:600;opacity:.75;font-size:14px}
+.cta-tira{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--lime);padding:16px 18px;margin:0 0 32px}
+.cta-tira p{margin:0;color:var(--ink);font-weight:600;font-size:16px}
+.cta-tira p span{color:var(--muted);font-weight:400}
+.cta-tira a{background:var(--ink);color:#fff!important;padding:11px 16px;border-radius:4px;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.cta-medio{margin:36px 0;padding:24px 24px 22px;background:var(--aqua);color:var(--ink)}
+.cta-medio strong{display:block;font-family:var(--display);font-size:26px;letter-spacing:-.025em;line-height:1.1;margin-bottom:8px}
+.cta-medio p{color:var(--ink);margin:0 0 16px}
+.cta-medio a{display:inline-block;background:var(--ink);color:#fff!important;padding:13px 20px;border-radius:4px;font-weight:700;text-decoration:none}
+.barra-alta{position:fixed;left:0;right:0;bottom:0;z-index:300;display:flex;align-items:center;justify-content:center;gap:18px;padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom));background:var(--deep);color:#fff;transform:translateY(110%);transition:transform .3s ease}
+.barra-alta.visible{transform:none}
+.barra-alta p{margin:0;font-size:15px;color:#E3EFEC}
+.barra-alta p b{color:#fff}
+.barra-alta a{background:var(--lime);color:var(--ink);padding:11px 18px;border-radius:4px;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
+body.con-barra footer{padding-bottom:90px}
+@media(max-width:700px){.barra-alta{justify-content:space-between;gap:10px}.barra-alta p{font-size:13px}.barra-alta p .largo{display:none}.cta-tira a{width:100%;text-align:center}
+.nav-links a:not(.btn-nav){display:none}.logo{font-size:17px}}
 </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cómo hacer una factura C como monotributista, paso a paso", "description": "Guía paso a paso para hacer una factura C en ARCA: punto de venta, Comprobantes en línea y la app Facturador. Qué necesitás y errores comunes.", "datePublished": "2026-10-09", "dateModified": "2026-10-09", "inLanguage": "es-AR", "mainEntityOfPage": "https://altamonotributo.com/blog/factura-c-monotributo", "image": "https://altamonotributo.com/og-image.png", "author": {"@type": "Organization", "name": "AltaMonotributo", "url": "https://altamonotributo.com"}, "publisher": {"@type": "Organization", "name": "AltaMonotributo", "url": "https://altamonotributo.com", "logo": {"@type": "ImageObject", "url": "https://altamonotributo.com/android-chrome-512x512.png"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué tipo de factura hace un monotributista?", "acceptedAnswer": {"@type": "Answer", "text": "Factura C. Las facturas A y B son para responsables inscriptos en IVA."}}, {"@type": "Question", "name": "¿Tiene costo hacer una factura en ARCA?", "acceptedAnswer": {"@type": "Answer", "text": "No. Emitir comprobantes desde Comprobantes en línea o desde el Facturador de ARCA es gratuito."}}, {"@type": "Question", "name": "¿Cómo anulo una factura C mal hecha?", "acceptedAnswer": {"@type": "Answer", "text": "Las facturas electrónicas no se anulan: se emite una nota de crédito C por el mismo importe que la factura equivocada."}}, {"@type": "Question", "name": "¿Puedo facturar sin estar inscripto en el monotributo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Para emitir facturas a tu nombre tenés que estar inscripto en algún régimen; el monotributo es el más simple para empezar."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://altamonotributo.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://altamonotributo.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Cómo hacer una factura C", "item": "https://altamonotributo.com/blog/factura-c-monotributo"}]}</script>
 </head>
@@ -109,9 +127,11 @@ footer a:hover{color:var(--lime)}
 <h1>Cómo hacer una factura C como monotributista, paso a paso</h1>
 <p class="bajada">Qué necesitás, cómo dar de alta el punto de venta y cómo emitir la factura en ARCA o desde el celular.</p>
 <p class="meta">Actualizado: octubre de 2026 · Equipo de AltaMonotributo</p>
+<a class="btn-hero" href="/#formulario" data-cta="nota-encabezado">Darme de alta en el monotributo <small>· $60.000</small> →</a>
 </div></header>
 <main><div class="wrap">
 <div class="respuesta"><strong>Los monotributistas emiten factura C.</strong> Para hacerla necesitás tu CUIT, Clave Fiscal nivel 3 y un punto de venta habilitado. Se emite gratis desde el servicio <strong>Comprobantes en línea</strong> de ARCA, o desde la app <strong>Facturador</strong> en el celular.</div>
+<div class="cta-tira"><p>¿Todavía no sos monotributista? <span>Te damos de alta en 24 hs hábiles.</span></p><a href="/#formulario" data-cta="nota-arriba">Empezar mi alta →</a></div>
 <h2>Qué necesitás antes de facturar</h2>
 <ul>
 <li>Estar inscripto en el monotributo (si todavía no lo estás, <a href="/#formulario">te damos de alta</a>).</li>
@@ -122,6 +142,7 @@ footer a:hover{color:var(--lime)}
 <p>Si no tenés un punto de venta, ARCA puede crearlo de oficio en Comprobantes en línea con la opción "Factura en línea - Monotributo", asociado a tu domicilio fiscal. Para hacerlo vos, entrá al servicio <strong>Administración de puntos de venta y domicilios</strong>, elegí la opción de alta, cargá un número (por ejemplo 0002) y seleccioná "Factura en línea - Monotributo".</p>
 <h2>Paso 2: configurar tus datos</h2>
 <p>Entrá a <strong>Comprobantes en línea</strong>, elegí tu nombre y completá los <em>Datos adicionales del comprobante</em> (por ejemplo, la condición frente al IVA y el domicilio comercial). Se hace una sola vez.</p>
+<div class="cta-medio"><strong>¿Preferís que lo hagamos por vos?</strong><p>Un contador matriculado hace tu alta ante ARCA, elige la categoría correcta y te manda la constancia en menos de 24 hs hábiles. $60.000, pago único.</p><a href="/#formulario" data-cta="nota-medio">Completar el formulario →</a></div>
 <h2>Paso 3: generar la factura C</h2>
 <ol>
 <li>En Comprobantes en línea, elegí <strong>Generar comprobantes</strong>, tu punto de venta y el tipo <strong>Factura C</strong>.</li>
@@ -141,7 +162,7 @@ footer a:hover{color:var(--lime)}
 <div class="cta">
   <h2>¿Todavía no podés facturar?</h2>
   <p>Te damos de alta en el monotributo y te dejamos listo para emitir tu primera factura C. Menos de 24 hs hábiles.</p>
-  <div class="botones"><a class="btn btn-p" href="/#formulario">Darme de alta en 24 hs</a></div>
+  <div class="botones"><a class="btn btn-p" href="/#formulario" data-cta="nota-final">Darme de alta en 24 hs</a></div>
 </div>
 <h2>Preguntas frecuentes</h2>
 <details><summary>¿Qué tipo de factura hace un monotributista?</summary><p>Factura C. Las facturas A y B son para responsables inscriptos en IVA.</p></details><details><summary>¿Tiene costo hacer una factura en ARCA?</summary><p>No. Emitir comprobantes desde Comprobantes en línea o desde el Facturador de ARCA es gratuito.</p></details><details><summary>¿Cómo anulo una factura C mal hecha?</summary><p>Las facturas electrónicas no se anulan: se emite una nota de crédito C por el mismo importe que la factura equivocada.</p></details><details><summary>¿Puedo facturar sin estar inscripto en el monotributo?</summary><p>No. Para emitir facturas a tu nombre tenés que estar inscripto en algún régimen; el monotributo es el más simple para empezar.</p></details>
@@ -159,5 +180,9 @@ footer a:hover{color:var(--lime)}
     <a href="/politica-de-privacidad">Política de privacidad</a>
   </div>
 </footer>
+<div class="barra-alta" id="barra-alta"><p><b>Alta de monotributo en 24 hs hábiles</b><span class="largo"> · ante ARCA · $60.000</span></p><a href="/#formulario" data-cta="barra-fija">Darme de alta</a></div>
+<script>(function(){var b=document.getElementById('barra-alta');if(!b)return;document.body.classList.add('con-barra');
+function f(){var h=document.documentElement;b.classList.toggle('visible',(h.scrollTop||document.body.scrollTop)>420);}
+window.addEventListener('scroll',f,{passive:true});f();})();</script>
 </body>
 </html>

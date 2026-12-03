@@ -91,7 +91,25 @@ details p{margin:10px 0 0}
 footer{background:#111C26;color:#9AA7B0;font-size:14px;padding:32px max(4vw,20px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:#C3CCD2;text-decoration:none}
 footer a:hover{color:var(--lime)}
-@media(max-width:700px){.nav-links a:not(.btn-nav){display:none}.logo{font-size:17px}}
+.btn-hero{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:var(--ink);color:#fff;padding:14px 20px;border-radius:4px;font-weight:700;font-size:16px;text-decoration:none}
+.btn-hero:hover{background:var(--ink-2)}
+.btn-hero small{font-weight:600;opacity:.75;font-size:14px}
+.cta-tira{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--lime);padding:16px 18px;margin:0 0 32px}
+.cta-tira p{margin:0;color:var(--ink);font-weight:600;font-size:16px}
+.cta-tira p span{color:var(--muted);font-weight:400}
+.cta-tira a{background:var(--ink);color:#fff!important;padding:11px 16px;border-radius:4px;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.cta-medio{margin:36px 0;padding:24px 24px 22px;background:var(--aqua);color:var(--ink)}
+.cta-medio strong{display:block;font-family:var(--display);font-size:26px;letter-spacing:-.025em;line-height:1.1;margin-bottom:8px}
+.cta-medio p{color:var(--ink);margin:0 0 16px}
+.cta-medio a{display:inline-block;background:var(--ink);color:#fff!important;padding:13px 20px;border-radius:4px;font-weight:700;text-decoration:none}
+.barra-alta{position:fixed;left:0;right:0;bottom:0;z-index:300;display:flex;align-items:center;justify-content:center;gap:18px;padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom));background:var(--deep);color:#fff;transform:translateY(110%);transition:transform .3s ease}
+.barra-alta.visible{transform:none}
+.barra-alta p{margin:0;font-size:15px;color:#E3EFEC}
+.barra-alta p b{color:#fff}
+.barra-alta a{background:var(--lime);color:var(--ink);padding:11px 18px;border-radius:4px;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
+body.con-barra footer{padding-bottom:90px}
+@media(max-width:700px){.barra-alta{justify-content:space-between;gap:10px}.barra-alta p{font-size:13px}.barra-alta p .largo{display:none}.cta-tira a{width:100%;text-align:center}
+.nav-links a:not(.btn-nav){display:none}.logo{font-size:17px}}
 </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Categorías del monotributo 2026: topes de facturación y cuotas", "description": "Tabla de categorías del monotributo de la A a la K con los topes de facturación y las cuotas vigentes desde agosto de 2026. Qué define tu categoría y cómo elegir la correcta.", "datePublished": "2026-10-09", "dateModified": "2026-10-09", "inLanguage": "es-AR", "mainEntityOfPage": "https://altamonotributo.com/blog/categorias-monotributo", "image": "https://altamonotributo.com/og-image.png", "author": {"@type": "Organization", "name": "AltaMonotributo", "url": "https://altamonotributo.com"}, "publisher": {"@type": "Organization", "name": "AltaMonotributo", "url": "https://altamonotributo.com", "logo": {"@type": "ImageObject", "url": "https://altamonotributo.com/android-chrome-512x512.png"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es el tope de la categoría A en 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Con los valores vigentes desde el 1 de agosto de 2026, el tope de ingresos brutos anuales de la categoría A es de $12.009.410,45."}}, {"@type": "Question", "name": "¿Cuántas categorías tiene el monotributo?", "acceptedAnswer": {"@type": "Answer", "text": "Once, de la A a la K. La A es la de menor facturación y cuota; la K, la más alta."}}, {"@type": "Question", "name": "¿Qué pasa si facturo más que el tope de la categoría K?", "acceptedAnswer": {"@type": "Answer", "text": "Quedás excluido del monotributo y tenés que pasar al régimen general (IVA y Ganancias). Antes de llegar a ese punto conviene revisarlo con un contador."}}, {"@type": "Question", "name": "¿Cada cuánto se actualizan los valores?", "acceptedAnswer": {"@type": "Answer", "text": "Los montos se actualizan dos veces por año. La tabla de esta guía corresponde a los valores vigentes desde agosto de 2026."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://altamonotributo.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://altamonotributo.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Categorías del monotributo", "item": "https://altamonotributo.com/blog/categorias-monotributo"}]}</script>
 </head>
@@ -109,9 +127,11 @@ footer a:hover{color:var(--lime)}
 <h1>Categorías del monotributo 2026: topes de facturación y cuotas</h1>
 <p class="bajada">La tabla completa de la A a la K con los valores vigentes desde agosto de 2026, y cómo saber en qué categoría te corresponde estar.</p>
 <p class="meta">Actualizado: octubre de 2026 · Equipo de AltaMonotributo</p>
+<a class="btn-hero" href="/#formulario" data-cta="nota-encabezado">Darme de alta en el monotributo <small>· $60.000</small> →</a>
 </div></header>
 <main><div class="wrap">
 <div class="respuesta"><strong>El monotributo tiene 11 categorías, de la A a la K.</strong> Tu categoría depende principalmente de cuánto facturás en los últimos 12 meses: con los valores vigentes desde agosto de 2026, la categoría A llega hasta <strong>$12.009.410,45</strong> anuales y la K hasta <strong>$126.610.838,75</strong>. También cuentan la superficie del local, la energía que consumís y el alquiler que pagás: quedás en la categoría más alta que te marque cualquiera de esos parámetros.</div>
+<div class="cta-tira"><p>¿Todavía no sos monotributista? <span>Te damos de alta en 24 hs hábiles.</span></p><a href="/#formulario" data-cta="nota-arriba">Empezar mi alta →</a></div>
 <h2>Tabla de categorías y cuotas 2026</h2>
 <p>Estos son los topes de facturación anual y la cuota mensual que pagás en cada categoría:</p>
 <div class="tabla"><table><thead><tr><th>Categoría</th><th>Facturación anual máxima</th><th>Cuota mensual servicios</th><th>Cuota mensual venta de cosas</th></tr></thead><tbody><tr><td><strong>A</strong></td><td>$12.009.410,45</td><td>$49.527,18</td><td>$49.527,18</td></tr><tr><td><strong>B</strong></td><td>$17.595.182,74</td><td>$56.379,08</td><td>$56.379,08</td></tr><tr><td><strong>C</strong></td><td>$24.670.494,31</td><td>$66.020,12</td><td>$64.530,58</td></tr><tr><td><strong>D</strong></td><td>$30.628.651,43</td><td>$84.612,93</td><td>$82.564,81</td></tr><tr><td><strong>E</strong></td><td>$36.028.231,33</td><td>$119.811,45</td><td>$108.267,51</td></tr><tr><td><strong>F</strong></td><td>$45.151.659,41</td><td>$150.784,21</td><td>$129.930,65</td></tr><tr><td><strong>G</strong></td><td>$53.995.798,87</td><td>$230.312,94</td><td>$158.815,05</td></tr><tr><td><strong>H</strong></td><td>$81.924.660,37</td><td>$522.706,68</td><td>$317.895,01</td></tr><tr><td><strong>I</strong></td><td>$91.699.761,90</td><td>$963.747,86</td><td>$474.992,78</td></tr><tr><td><strong>J</strong></td><td>$105.012.519,20</td><td>$1.167.299,76</td><td>$580.793,69</td></tr><tr><td><strong>K</strong></td><td>$126.610.838,75</td><td>$1.614.446,04</td><td>$702.103,24</td></tr></tbody></table></div><p class="nota">Fuente: ARCA, valores vigentes desde el 1 de agosto de 2026. La cuota incluye impuesto integrado, aporte jubilatorio (SIPA) y obra social.</p>
@@ -124,6 +144,7 @@ footer a:hover{color:var(--lime)}
 <li><strong>Alquileres devengados</strong> en el año por ese lugar.</li>
 </ol>
 <div class="tabla"><table><thead><tr><th>Cat.</th><th>Ingresos brutos anuales</th><th>Superficie</th><th>Energía anual</th><th>Alquileres anuales</th></tr></thead><tbody><tr><td><strong>A</strong></td><td>$12.009.410,45</td><td>Hasta 30 m²</td><td>Hasta 3.330 kW</td><td>$2.792.886,15</td></tr><tr><td><strong>B</strong></td><td>$17.595.182,74</td><td>Hasta 45 m²</td><td>Hasta 5.000 kW</td><td>$2.792.886,15</td></tr><tr><td><strong>C</strong></td><td>$24.670.494,31</td><td>Hasta 60 m²</td><td>Hasta 6.700 kW</td><td>$3.816.944,41</td></tr><tr><td><strong>D</strong></td><td>$30.628.651,43</td><td>Hasta 85 m²</td><td>Hasta 10.000 kW</td><td>$3.816.944,41</td></tr><tr><td><strong>E</strong></td><td>$36.028.231,33</td><td>Hasta 110 m²</td><td>Hasta 13.000 kW</td><td>$4.841.002,66</td></tr><tr><td><strong>F</strong></td><td>$45.151.659,41</td><td>Hasta 150 m²</td><td>Hasta 16.500 kW</td><td>$4.841.002,66</td></tr><tr><td><strong>G</strong></td><td>$53.995.798,87</td><td>Hasta 200 m²</td><td>Hasta 20.000 kW</td><td>$5.771.964,69</td></tr><tr><td><strong>H</strong></td><td>$81.924.660,37</td><td>Hasta 200 m²</td><td>Hasta 20.000 kW</td><td>$8.378.658,45</td></tr><tr><td><strong>I</strong></td><td>$91.699.761,90</td><td>Hasta 200 m²</td><td>Hasta 20.000 kW</td><td>$8.378.658,45</td></tr><tr><td><strong>J</strong></td><td>$105.012.519,20</td><td>Hasta 200 m²</td><td>Hasta 20.000 kW</td><td>$8.378.658,45</td></tr><tr><td><strong>K</strong></td><td>$126.610.838,75</td><td>Hasta 200 m²</td><td>Hasta 20.000 kW</td><td>$8.378.658,45</td></tr></tbody></table></div><p class="nota">Fuente: ARCA, valores vigentes desde el 1 de agosto de 2026. La superficie no se considera en localidades de menos de 40.000 habitantes (salvo excepciones).</p>
+<div class="cta-medio"><strong>¿Preferís que lo hagamos por vos?</strong><p>Un contador matriculado hace tu alta ante ARCA, elige la categoría correcta y te manda la constancia en menos de 24 hs hábiles. $60.000, pago único.</p><a href="/#formulario" data-cta="nota-medio">Completar el formulario →</a></div>
 <h2>Cómo elegir la categoría correcta</h2>
 <p>Si recién empezás, la categoría se define con lo que estimás facturar en los próximos 12 meses. Elegir una categoría más baja de la que corresponde puede generar diferencias, intereses y una recategorización de oficio por parte de ARCA; elegir una más alta te hace pagar de más todos los meses.</p>
 <p>Después del alta, la categoría se revisa dos veces por año en la <a href="/blog/recategorizacion-monotributo">recategorización</a>. Si superás el tope de la categoría K, quedás excluido del monotributo y pasás al régimen general.</p>
@@ -132,7 +153,7 @@ footer a:hover{color:var(--lime)}
 <div class="cta">
   <h2>¿No sabés qué categoría te toca?</h2>
   <p>Hacemos tu alta y elegimos la categoría correcta según tu actividad e ingresos. Constancia oficial en menos de 24 hs hábiles.</p>
-  <div class="botones"><a class="btn btn-p" href="/#formulario">Darme de alta en 24 hs</a></div>
+  <div class="botones"><a class="btn btn-p" href="/#formulario" data-cta="nota-final">Darme de alta en 24 hs</a></div>
 </div>
 <h2>Preguntas frecuentes</h2>
 <details><summary>¿Cuál es el tope de la categoría A en 2026?</summary><p>Con los valores vigentes desde el 1 de agosto de 2026, el tope de ingresos brutos anuales de la categoría A es de $12.009.410,45.</p></details><details><summary>¿Cuántas categorías tiene el monotributo?</summary><p>Once, de la A a la K. La A es la de menor facturación y cuota; la K, la más alta.</p></details><details><summary>¿Qué pasa si facturo más que el tope de la categoría K?</summary><p>Quedás excluido del monotributo y tenés que pasar al régimen general (IVA y Ganancias). Antes de llegar a ese punto conviene revisarlo con un contador.</p></details><details><summary>¿Cada cuánto se actualizan los valores?</summary><p>Los montos se actualizan dos veces por año. La tabla de esta guía corresponde a los valores vigentes desde agosto de 2026.</p></details>
@@ -150,5 +171,9 @@ footer a:hover{color:var(--lime)}
     <a href="/politica-de-privacidad">Política de privacidad</a>
   </div>
 </footer>
+<div class="barra-alta" id="barra-alta"><p><b>Alta de monotributo en 24 hs hábiles</b><span class="largo"> · ante ARCA · $60.000</span></p><a href="/#formulario" data-cta="barra-fija">Darme de alta</a></div>
+<script>(function(){var b=document.getElementById('barra-alta');if(!b)return;document.body.classList.add('con-barra');
+function f(){var h=document.documentElement;b.classList.toggle('visible',(h.scrollTop||document.body.scrollTop)>420);}
+window.addEventListener('scroll',f,{passive:true});f();})();</script>
 </body>
 </html>

@@ -91,7 +91,25 @@ details p{margin:10px 0 0}
 footer{background:#111C26;color:#9AA7B0;font-size:14px;padding:32px max(4vw,20px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:#C3CCD2;text-decoration:none}
 footer a:hover{color:var(--lime)}
-@media(max-width:700px){.nav-links a:not(.btn-nav){display:none}.logo{font-size:17px}}
+.btn-hero{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:var(--ink);color:#fff;padding:14px 20px;border-radius:4px;font-weight:700;font-size:16px;text-decoration:none}
+.btn-hero:hover{background:var(--ink-2)}
+.btn-hero small{font-weight:600;opacity:.75;font-size:14px}
+.cta-tira{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--lime);padding:16px 18px;margin:0 0 32px}
+.cta-tira p{margin:0;color:var(--ink);font-weight:600;font-size:16px}
+.cta-tira p span{color:var(--muted);font-weight:400}
+.cta-tira a{background:var(--ink);color:#fff!important;padding:11px 16px;border-radius:4px;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.cta-medio{margin:36px 0;padding:24px 24px 22px;background:var(--aqua);color:var(--ink)}
+.cta-medio strong{display:block;font-family:var(--display);font-size:26px;letter-spacing:-.025em;line-height:1.1;margin-bottom:8px}
+.cta-medio p{color:var(--ink);margin:0 0 16px}
+.cta-medio a{display:inline-block;background:var(--ink);color:#fff!important;padding:13px 20px;border-radius:4px;font-weight:700;text-decoration:none}
+.barra-alta{position:fixed;left:0;right:0;bottom:0;z-index:300;display:flex;align-items:center;justify-content:center;gap:18px;padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom));background:var(--deep);color:#fff;transform:translateY(110%);transition:transform .3s ease}
+.barra-alta.visible{transform:none}
+.barra-alta p{margin:0;font-size:15px;color:#E3EFEC}
+.barra-alta p b{color:#fff}
+.barra-alta a{background:var(--lime);color:var(--ink);padding:11px 18px;border-radius:4px;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
+body.con-barra footer{padding-bottom:90px}
+@media(max-width:700px){.barra-alta{justify-content:space-between;gap:10px}.barra-alta p{font-size:13px}.barra-alta p .largo{display:none}.cta-tira a{width:100%;text-align:center}
+.nav-links a:not(.btn-nav){display:none}.logo{font-size:17px}}
 </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Convenio Argentina Canadá: cómo se reconocen los aportes", "description": "El convenio entre Argentina y Canadá permite totalizar períodos de aportes para acceder a prestaciones previsionales. Qué cambia y cómo consultar en ANSES.", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "inLanguage": "es-AR", "mainEntityOfPage": "https://altamonotributo.com/blog/convenio-aportes-argentina-canada", "image": "https://altamonotributo.com/og-image.png", "author": {"@type": "Organization", "name": "AltaMonotributo", "url": "https://altamonotributo.com"}, "publisher": {"@type": "Organization", "name": "AltaMonotributo", "url": "https://altamonotributo.com", "logo": {"@type": "ImageObject", "url": "https://altamonotributo.com/android-chrome-512x512.png"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://altamonotributo.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://altamonotributo.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Convenio Argentina Canadá: cómo se reconocen los aportes", "item": "https://altamonotributo.com/blog/convenio-aportes-argentina-canada"}]}</script>
 </head>
@@ -109,8 +127,10 @@ footer a:hover{color:var(--lime)}
 <h1>Convenio Argentina Canadá: cómo se reconocen los aportes</h1>
 <p class="bajada">El convenio entre Argentina y Canadá permite totalizar períodos de aportes para acceder a prestaciones previsionales. Qué cambia y cómo consultar en ANSES.</p>
 <p class="meta">Publicado: 3 de diciembre de 2026 · Equipo de AltaMonotributo</p>
+<a class="btn-hero" href="/#formulario" data-cta="nota-encabezado">Darme de alta en el monotributo <small>· $60.000</small> →</a>
 </div></header>
 <main><div class="wrap">
+<div class="cta-tira"><p>¿Todavía no sos monotributista? <span>Te damos de alta en 24 hs hábiles.</span></p><a href="/#formulario" data-cta="nota-arriba">Empezar mi alta →</a></div>
 <article>
 <p>El <strong>convenio Argentina Canadá</strong> de Seguridad Social entró en vigor el 2 de diciembre de 2026 y permite considerar períodos de aportes hechos en ambos países para acceder a determinadas prestaciones previsionales.</p>
 <p>En esta nota te contamos a quiénes alcanza el acuerdo, cómo funciona el reconocimiento de servicios y qué tener en cuenta si trabajaste o trabajás en los dos países.</p>
@@ -126,6 +146,7 @@ footer a:hover{color:var(--lime)}
 <p>La totalización permite considerar períodos de ambos países para completar requisitos previsionales cuando los servicios reconocidos en uno solo no alcanzan. El ejemplo que contempla el acuerdo es el de una persona con <strong>20 años de trabajo en Argentina y 10 en Canadá</strong>: esos períodos podrían reconocerse para completar requisitos, de acuerdo con las reglas del convenio.</p>
 <p>Eso no quiere decir que los años se conviertan en una única cuenta de aportes o que un país transfiera dinero al otro. Se trata de considerar los períodos acreditados para determinar si se cumplen las condiciones de acceso a una prestación comprendida en el acuerdo.</p>
 <p>El convenio también busca evitar la doble cotización a los sistemas de seguridad social. Bajo determinadas condiciones, una persona desplazada temporalmente por su trabajo puede mantener su afiliación al sistema previsional de origen. No es una excepción automática: hay que revisar si se cumplen las condiciones previstas.</p>
+<div class="cta-medio"><strong>¿Preferís que lo hagamos por vos?</strong><p>Un contador matriculado hace tu alta ante ARCA, elige la categoría correcta y te manda la constancia en menos de 24 hs hábiles. $60.000, pago único.</p><a href="/#formulario" data-cta="nota-medio">Completar el formulario →</a></div>
 <h2>¿Qué conviene hacer si aportaste en los dos países?</h2>
 <p>En Argentina, los trámites vinculados con convenios internacionales se canalizan a través de <strong>ANSES</strong>, que tiene una unidad especializada. Allí se puede consultar el reconocimiento de servicios si hiciste aportes en un país con un convenio vigente.</p>
 <p>Antes de iniciar una gestión, es útil reunir la información disponible sobre tus trabajos y aportes en ambos países. Después, consultá con ANSES qué documentación corresponde presentar y cómo se acredita cada período. Los requisitos pueden variar según el tipo de prestación y tu situación.</p>
@@ -146,7 +167,7 @@ footer a:hover{color:var(--lime)}
 <div class="cta">
   <h2>¿Todavía no sos monotributista?</h2>
   <p>Hacemos tu alta en el monotributo en menos de 24 hs hábiles: elegimos tu categoría y te entregamos la constancia oficial.</p>
-  <div class="botones"><a class="btn btn-p" href="/#formulario">Darme de alta en 24 hs</a></div>
+  <div class="botones"><a class="btn btn-p" href="/#formulario" data-cta="nota-final">Darme de alta en 24 hs</a></div>
 </div>
 <h2>Seguí leyendo</h2>
 <div class="relacionadas"><a href="/blog/declaracion-fal-empleadores-diciembre">Declaración FAL: qué cambia para empleadores en diciembre de 2026</a><a href="/blog/aumento-jubilaciones-asignaciones-diciembre">Aumento de jubilaciones: montos de diciembre 2026</a><a href="/blog/categorias-monotributo">Categorías del monotributo 2026: topes de facturación y cuotas</a><a href="/blog/cuanto-se-paga-monotributo">¿Cuánto se paga de monotributo en 2026?</a></div>
@@ -161,5 +182,9 @@ footer a:hover{color:var(--lime)}
     <a href="/politica-de-privacidad">Política de privacidad</a>
   </div>
 </footer>
+<div class="barra-alta" id="barra-alta"><p><b>Alta de monotributo en 24 hs hábiles</b><span class="largo"> · ante ARCA · $60.000</span></p><a href="/#formulario" data-cta="barra-fija">Darme de alta</a></div>
+<script>(function(){var b=document.getElementById('barra-alta');if(!b)return;document.body.classList.add('con-barra');
+function f(){var h=document.documentElement;b.classList.toggle('visible',(h.scrollTop||document.body.scrollTop)>420);}
+window.addEventListener('scroll',f,{passive:true});f();})();</script>
 </body>
 </html>

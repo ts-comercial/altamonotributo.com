@@ -91,7 +91,25 @@ details p{margin:10px 0 0}
 footer{background:#111C26;color:#9AA7B0;font-size:14px;padding:32px max(4vw,20px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:#C3CCD2;text-decoration:none}
 footer a:hover{color:var(--lime)}
-@media(max-width:700px){.nav-links a:not(.btn-nav){display:none}.logo{font-size:17px}}
+.btn-hero{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:var(--ink);color:#fff;padding:14px 20px;border-radius:4px;font-weight:700;font-size:16px;text-decoration:none}
+.btn-hero:hover{background:var(--ink-2)}
+.btn-hero small{font-weight:600;opacity:.75;font-size:14px}
+.cta-tira{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--lime);padding:16px 18px;margin:0 0 32px}
+.cta-tira p{margin:0;color:var(--ink);font-weight:600;font-size:16px}
+.cta-tira p span{color:var(--muted);font-weight:400}
+.cta-tira a{background:var(--ink);color:#fff!important;padding:11px 16px;border-radius:4px;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.cta-medio{margin:36px 0;padding:24px 24px 22px;background:var(--aqua);color:var(--ink)}
+.cta-medio strong{display:block;font-family:var(--display);font-size:26px;letter-spacing:-.025em;line-height:1.1;margin-bottom:8px}
+.cta-medio p{color:var(--ink);margin:0 0 16px}
+.cta-medio a{display:inline-block;background:var(--ink);color:#fff!important;padding:13px 20px;border-radius:4px;font-weight:700;text-decoration:none}
+.barra-alta{position:fixed;left:0;right:0;bottom:0;z-index:300;display:flex;align-items:center;justify-content:center;gap:18px;padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom));background:var(--deep);color:#fff;transform:translateY(110%);transition:transform .3s ease}
+.barra-alta.visible{transform:none}
+.barra-alta p{margin:0;font-size:15px;color:#E3EFEC}
+.barra-alta p b{color:#fff}
+.barra-alta a{background:var(--lime);color:var(--ink);padding:11px 18px;border-radius:4px;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
+body.con-barra footer{padding-bottom:90px}
+@media(max-width:700px){.barra-alta{justify-content:space-between;gap:10px}.barra-alta p{font-size:13px}.barra-alta p .largo{display:none}.cta-tira a{width:100%;text-align:center}
+.nav-links a:not(.btn-nav){display:none}.logo{font-size:17px}}
 </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "¿Puedo tener monotributo y trabajar en relación de dependencia?", "description": "Sí, podés ser monotributista y empleado a la vez. Qué pagás, qué declarás al inscribirte, por qué no elegís obra social y qué ingresos cuentan para la categoría.", "datePublished": "2026-10-09", "dateModified": "2026-10-09", "inLanguage": "es-AR", "mainEntityOfPage": "https://altamonotributo.com/blog/monotributo-y-relacion-de-dependencia", "image": "https://altamonotributo.com/og-image.png", "author": {"@type": "Organization", "name": "AltaMonotributo", "url": "https://altamonotributo.com"}, "publisher": {"@type": "Organization", "name": "AltaMonotributo", "url": "https://altamonotributo.com", "logo": {"@type": "ImageObject", "url": "https://altamonotributo.com/android-chrome-512x512.png"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Pago obra social dos veces si soy empleado y monotributista?", "acceptedAnswer": {"@type": "Answer", "text": "No. Si trabajás en relación de dependencia, la obra social te la da tu empleador y en el monotributo no elegís una."}}, {"@type": "Question", "name": "¿Mi sueldo cuenta para el tope del monotributo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Para la categoría solo cuentan los ingresos de tu actividad independiente."}}, {"@type": "Question", "name": "¿Qué datos del empleo tengo que informar?", "acceptedAnswer": {"@type": "Answer", "text": "El CUIT de tu empleador y la fecha en que empezaste a trabajar."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://altamonotributo.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://altamonotributo.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Monotributo y relación de dependencia", "item": "https://altamonotributo.com/blog/monotributo-y-relacion-de-dependencia"}]}</script>
 </head>
@@ -109,9 +127,11 @@ footer a:hover{color:var(--lime)}
 <h1>¿Puedo tener monotributo y trabajar en relación de dependencia?</h1>
 <p class="bajada">Sí, y es muy común. Te explicamos qué pagás, qué tenés que declarar y qué ingresos cuentan para tu categoría.</p>
 <p class="meta">Actualizado: octubre de 2026 · Equipo de AltaMonotributo</p>
+<a class="btn-hero" href="/#formulario" data-cta="nota-encabezado">Darme de alta en el monotributo <small>· $60.000</small> →</a>
 </div></header>
 <main><div class="wrap">
 <div class="respuesta"><strong>Sí, podés.</strong> Ser monotributista por una actividad independiente es compatible con tener un empleo en relación de dependencia. Al inscribirte declarás el CUIT de tu empleador y la fecha de inicio del empleo, y <strong>no elegís obra social</strong> en el monotributo porque te la da tu empleador. Tu sueldo no cuenta para la categoría: solo cuenta lo que facturás por tu actividad independiente.</div>
+<div class="cta-tira"><p>¿Todavía no sos monotributista? <span>Te damos de alta en 24 hs hábiles.</span></p><a href="/#formulario" data-cta="nota-arriba">Empezar mi alta →</a></div>
 <h2>Qué pagás si sos empleado y monotributista</h2>
 <p>Tu empleador ya hace los aportes de jubilación y obra social por tu sueldo. Por eso, según el caso, en el monotributo no pagás de nuevo esos componentes: la obra social no la elegís en el monotributo, y el aporte jubilatorio depende de si el monotributo es tu única fuente de ingresos o si también trabajás en relación de dependencia. El impuesto integrado se paga siempre.</p>
 <h2>Qué declarás al inscribirte</h2>
@@ -121,6 +141,7 @@ footer a:hover{color:var(--lime)}
 <li>La <strong>fecha en que empezaste</strong> a trabajar.</li>
 </ul>
 <p>Si cambiás de trabajo o dejás de ser empleado, hay que actualizarlo, porque cambia lo que pagás.</p>
+<div class="cta-medio"><strong>¿Preferís que lo hagamos por vos?</strong><p>Un contador matriculado hace tu alta ante ARCA, elige la categoría correcta y te manda la constancia en menos de 24 hs hábiles. $60.000, pago único.</p><a href="/#formulario" data-cta="nota-medio">Completar el formulario →</a></div>
 <h2>Qué ingresos cuentan para la categoría</h2>
 <p>La <a href="/blog/categorias-monotributo">categoría</a> se calcula solo con lo que facturás por tu actividad independiente. El sueldo no se suma.</p>
 <h2>Casos para revisar con un contador</h2>
@@ -132,7 +153,7 @@ footer a:hover{color:var(--lime)}
 <div class="cta">
   <h2>Te damos de alta aunque tengas un empleo</h2>
   <p>Nos encargamos del alta, elegimos tu categoría y configuramos bien los aportes para que no pagues de más.</p>
-  <div class="botones"><a class="btn btn-p" href="/#formulario">Darme de alta en 24 hs</a></div>
+  <div class="botones"><a class="btn btn-p" href="/#formulario" data-cta="nota-final">Darme de alta en 24 hs</a></div>
 </div>
 <h2>Preguntas frecuentes</h2>
 <details><summary>¿Pago obra social dos veces si soy empleado y monotributista?</summary><p>No. Si trabajás en relación de dependencia, la obra social te la da tu empleador y en el monotributo no elegís una.</p></details><details><summary>¿Mi sueldo cuenta para el tope del monotributo?</summary><p>No. Para la categoría solo cuentan los ingresos de tu actividad independiente.</p></details><details><summary>¿Qué datos del empleo tengo que informar?</summary><p>El CUIT de tu empleador y la fecha en que empezaste a trabajar.</p></details>
@@ -150,5 +171,9 @@ footer a:hover{color:var(--lime)}
     <a href="/politica-de-privacidad">Política de privacidad</a>
   </div>
 </footer>
+<div class="barra-alta" id="barra-alta"><p><b>Alta de monotributo en 24 hs hábiles</b><span class="largo"> · ante ARCA · $60.000</span></p><a href="/#formulario" data-cta="barra-fija">Darme de alta</a></div>
+<script>(function(){var b=document.getElementById('barra-alta');if(!b)return;document.body.classList.add('con-barra');
+function f(){var h=document.documentElement;b.classList.toggle('visible',(h.scrollTop||document.body.scrollTop)>420);}
+window.addEventListener('scroll',f,{passive:true});f();})();</script>
 </body>
 </html>

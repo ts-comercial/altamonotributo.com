@@ -134,7 +134,7 @@
     var href = a.getAttribute('href') || '';
     var texto = (a.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60);
     if (/#formulario$/.test(href)) {
-      medir('cta_click', { cta_texto: texto, cta_ubicacion: a.closest('nav') ? 'nav' : a.closest('footer') ? 'pie' : (a.closest('section,header,.final,.cta,div[id]') || {}).id || seccion() });
+      medir('cta_click', { cta_texto: texto, cta_ubicacion: a.getAttribute('data-cta') || (a.closest('nav') ? 'nav' : a.closest('footer') ? 'pie' : (a.closest('section,header,.final,.cta,div[id]') || {}).id || seccion()) });
       return;
     }
     if (/^https?:\/\//.test(href) && href.indexOf(DOMINIO) === -1 && href.indexOf(location.host) === -1) {

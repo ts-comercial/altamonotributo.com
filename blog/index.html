@@ -91,7 +91,25 @@ details p{margin:10px 0 0}
 footer{background:#111C26;color:#9AA7B0;font-size:14px;padding:32px max(4vw,20px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:#C3CCD2;text-decoration:none}
 footer a:hover{color:var(--lime)}
-@media(max-width:700px){.nav-links a:not(.btn-nav){display:none}.logo{font-size:17px}}
+.btn-hero{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:var(--ink);color:#fff;padding:14px 20px;border-radius:4px;font-weight:700;font-size:16px;text-decoration:none}
+.btn-hero:hover{background:var(--ink-2)}
+.btn-hero small{font-weight:600;opacity:.75;font-size:14px}
+.cta-tira{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--lime);padding:16px 18px;margin:0 0 32px}
+.cta-tira p{margin:0;color:var(--ink);font-weight:600;font-size:16px}
+.cta-tira p span{color:var(--muted);font-weight:400}
+.cta-tira a{background:var(--ink);color:#fff!important;padding:11px 16px;border-radius:4px;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.cta-medio{margin:36px 0;padding:24px 24px 22px;background:var(--aqua);color:var(--ink)}
+.cta-medio strong{display:block;font-family:var(--display);font-size:26px;letter-spacing:-.025em;line-height:1.1;margin-bottom:8px}
+.cta-medio p{color:var(--ink);margin:0 0 16px}
+.cta-medio a{display:inline-block;background:var(--ink);color:#fff!important;padding:13px 20px;border-radius:4px;font-weight:700;text-decoration:none}
+.barra-alta{position:fixed;left:0;right:0;bottom:0;z-index:300;display:flex;align-items:center;justify-content:center;gap:18px;padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom));background:var(--deep);color:#fff;transform:translateY(110%);transition:transform .3s ease}
+.barra-alta.visible{transform:none}
+.barra-alta p{margin:0;font-size:15px;color:#E3EFEC}
+.barra-alta p b{color:#fff}
+.barra-alta a{background:var(--lime);color:var(--ink);padding:11px 18px;border-radius:4px;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
+body.con-barra footer{padding-bottom:90px}
+@media(max-width:700px){.barra-alta{justify-content:space-between;gap:10px}.barra-alta p{font-size:13px}.barra-alta p .largo{display:none}.cta-tira a{width:100%;text-align:center}
+.nav-links a:not(.btn-nav){display:none}.logo{font-size:17px}}
 </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Blog de monotributo", "url": "https://altamonotributo.com/blog/", "hasPart": [{"@type": "Article", "headline": "Convenio Argentina Canadá: cómo se reconocen los aportes", "url": "https://altamonotributo.com/blog/convenio-aportes-argentina-canada"}, {"@type": "Article", "headline": "Declaración FAL: qué cambia para empleadores en diciembre de 2026", "url": "https://altamonotributo.com/blog/declaracion-fal-empleadores-diciembre"}, {"@type": "Article", "headline": "Aumento de jubilaciones: montos de diciembre 2026", "url": "https://altamonotributo.com/blog/aumento-jubilaciones-asignaciones-diciembre"}, {"@type": "Article", "headline": "Categorías del monotributo 2026: topes de facturación y cuotas", "url": "https://altamonotributo.com/blog/categorias-monotributo"}, {"@type": "Article", "headline": "¿Cuánto se paga de monotributo en 2026?", "url": "https://altamonotributo.com/blog/cuanto-se-paga-monotributo"}, {"@type": "Article", "headline": "Cómo hacer una factura C como monotributista, paso a paso", "url": "https://altamonotributo.com/blog/factura-c-monotributo"}, {"@type": "Article", "headline": "¿Puedo tener monotributo y trabajar en relación de dependencia?", "url": "https://altamonotributo.com/blog/monotributo-y-relacion-de-dependencia"}, {"@type": "Article", "headline": "Recategorización del monotributo: cuándo es y cómo hacerla", "url": "https://altamonotributo.com/blog/recategorizacion-monotributo"}, {"@type": "Article", "headline": "¿Qué pasa si no pago el monotributo?", "url": "https://altamonotributo.com/blog/que-pasa-si-no-pago-monotributo"}]}</script>
 </head>
@@ -114,7 +132,7 @@ footer a:hover{color:var(--lime)}
 <h2 style="margin-top:0">Novedades</h2>
 <div class="relacionadas"><a href="/blog/convenio-aportes-argentina-canada"><span class="fecha">3 de diciembre de 2026</span>Convenio Argentina Canadá: cómo se reconocen los aportes</a><a href="/blog/declaracion-fal-empleadores-diciembre"><span class="fecha">2 de diciembre de 2026</span>Declaración FAL: qué cambia para empleadores en diciembre de 2026</a><a href="/blog/aumento-jubilaciones-asignaciones-diciembre"><span class="fecha">2 de diciembre de 2026</span>Aumento de jubilaciones: montos de diciembre 2026</a></div>
 <h2>Guías</h2>
-<div class="relacionadas"><a href="/blog/categorias-monotributo">Categorías del monotributo 2026: topes de facturación y cuotas</a><a href="/blog/cuanto-se-paga-monotributo">¿Cuánto se paga de monotributo en 2026?</a><a href="/blog/factura-c-monotributo">Cómo hacer una factura C como monotributista, paso a paso</a><a href="/blog/monotributo-y-relacion-de-dependencia">¿Puedo tener monotributo y trabajar en relación de dependencia?</a><a href="/blog/recategorizacion-monotributo">Recategorización del monotributo: cuándo es y cómo hacerla</a><a href="/blog/que-pasa-si-no-pago-monotributo">¿Qué pasa si no pago el monotributo?</a></div><div class="cta"><h2>¿Todavía no sos monotributista?</h2><p>Hacemos tu alta en menos de 24 hs hábiles: elegimos tu categoría y te entregamos la constancia oficial.</p><div class="botones"><a class="btn btn-p" href="/#formulario">Darme de alta</a></div></div>
+<div class="relacionadas"><a href="/blog/categorias-monotributo">Categorías del monotributo 2026: topes de facturación y cuotas</a><a href="/blog/cuanto-se-paga-monotributo">¿Cuánto se paga de monotributo en 2026?</a><a href="/blog/factura-c-monotributo">Cómo hacer una factura C como monotributista, paso a paso</a><a href="/blog/monotributo-y-relacion-de-dependencia">¿Puedo tener monotributo y trabajar en relación de dependencia?</a><a href="/blog/recategorizacion-monotributo">Recategorización del monotributo: cuándo es y cómo hacerla</a><a href="/blog/que-pasa-si-no-pago-monotributo">¿Qué pasa si no pago el monotributo?</a></div><div class="cta"><h2>¿Todavía no sos monotributista?</h2><p>Hacemos tu alta en menos de 24 hs hábiles: elegimos tu categoría y te entregamos la constancia oficial.</p><div class="botones"><a class="btn btn-p" href="/#formulario" data-cta="blog-indice">Darme de alta</a></div></div>
 </div></main>
 <div class="aviso"><strong>Aviso legal:</strong> AltaMonotributo.com es un servicio privado de asistencia. No somos ARCA ni estamos afiliados al gobierno. La información de estas guías es general: para tu caso puntual, consultá con un contador.</div>
 <footer>
@@ -126,5 +144,9 @@ footer a:hover{color:var(--lime)}
     <a href="/politica-de-privacidad">Política de privacidad</a>
   </div>
 </footer>
+<div class="barra-alta" id="barra-alta"><p><b>Alta de monotributo en 24 hs hábiles</b><span class="largo"> · ante ARCA · $60.000</span></p><a href="/#formulario" data-cta="barra-fija">Darme de alta</a></div>
+<script>(function(){var b=document.getElementById('barra-alta');if(!b)return;document.body.classList.add('con-barra');
+function f(){var h=document.documentElement;b.classList.toggle('visible',(h.scrollTop||document.body.scrollTop)>420);}
+window.addEventListener('scroll',f,{passive:true});f();})();</script>
 </body>
 </html>
