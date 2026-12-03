@@ -11,7 +11,7 @@
    En localhost / file:// no manda nada a Meta, Ads ni GA4 (solo dataLayer y consola). */
 (function () {
   'use strict';
-  var GA4_ID = '';                         // ← pegar acá el ID de medición de GA4 (G-XXXXXXX)
+  var GA4_ID = 'G-JCSZP8JD22';                       // ← pegar acá el ID de medición de GA4 (G-XXXXXXX)
   var META_PIXEL = '2178599816032793';     // dataset "Alta Monotributo Web"
   var VENCE_DIAS = 90;
   var CLAVE = 'am_atrib';
