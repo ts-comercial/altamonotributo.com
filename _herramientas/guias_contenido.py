@@ -73,13 +73,17 @@ GUIAS = [
 <p>Si recién empezás, la categoría se define con lo que estimás facturar en los próximos 12 meses. Elegir una categoría más baja de la que corresponde puede generar diferencias, intereses y una recategorización de oficio por parte de ARCA; elegir una más alta te hace pagar de más todos los meses.</p>
 <p>Después del alta, la categoría se revisa dos veces por año en la <a href="/blog/recategorizacion-monotributo">recategorización</a>. Si superás el tope de la categoría K, quedás excluido del monotributo y pasás al régimen general.</p>
 <h2>Servicios o venta de cosas muebles</h2>
-<p>Desde la categoría C, la cuota es distinta según si prestás servicios o vendés productos: el componente impositivo es más alto para servicios. Si hacés las dos cosas, consultá con un contador cuál te corresponde.</p>""",
+<p>Desde la categoría C, la cuota es distinta según si prestás servicios o vendés productos: el componente impositivo es más alto para servicios. Si hacés las dos cosas, consultá con un asesor cuál te corresponde.</p>""",
         'faq': [
             ('¿Cuál es el tope de la categoría A en 2026?', 'Con los valores vigentes desde el 1 de agosto de 2026, el tope de ingresos brutos anuales de la categoría A es de $12.009.410,45.'),
             ('¿Cuántas categorías tiene el monotributo?', 'Once, de la A a la K. La A es la de menor facturación y cuota; la K, la más alta.'),
-            ('¿Qué pasa si facturo más que el tope de la categoría K?', 'Quedás excluido del monotributo y tenés que pasar al régimen general (IVA y Ganancias). Antes de llegar a ese punto conviene revisarlo con un contador.'),
+            ('¿Qué pasa si facturo más que el tope de la categoría K?', 'Quedás excluido del monotributo y tenés que pasar al régimen general (IVA y Ganancias). Antes de llegar a ese punto conviene revisarlo con un asesor.'),
             ('¿Cada cuánto se actualizan los valores?', 'Los montos se actualizan dos veces por año. La tabla de esta guía corresponde a los valores vigentes desde agosto de 2026.'),
         ],
+        # Recuadro «Darme de alta» arriba y al final (plan del 16/12/2026: es la nota más vista del blog).
+        'recuadro': {'id': 'categorias', 'titulo': '¿Te querés dar de alta en el monotributo?',
+                     'texto': 'Hacemos tu alta ante ARCA con la categoría que te corresponde. Constancia en 24 hs hábiles, $60.000 pago único.',
+                     'boton': 'Darme de alta'},
         'cta_titulo': '¿No sabés qué categoría te toca?',
         'cta_texto': 'Hacemos tu alta y elegimos la categoría correcta según tu actividad e ingresos. Constancia oficial en menos de 24 hs hábiles.',
         'wa': 'Hola, quiero saber qué categoría de monotributo me corresponde',
@@ -105,7 +109,7 @@ GUIAS = [
 </ul>
 {tabla_componentes()}
 <h2>Casos en los que pagás menos</h2>
-<p>Si además trabajás <a href="/blog/monotributo-y-relacion-de-dependencia">en relación de dependencia</a>, tu empleador ya hace los aportes de jubilación y obra social, así que en el monotributo no elegís obra social. Los jubilados tampoco pagan el componente de obra social. Cada caso tiene sus reglas: conviene revisarlo con un contador antes de inscribirte.</p>
+<p>Si además trabajás <a href="/blog/monotributo-y-relacion-de-dependencia">en relación de dependencia</a>, tu empleador ya hace los aportes de jubilación y obra social, así que en el monotributo no elegís obra social. Los jubilados tampoco pagan el componente de obra social. Cada caso tiene sus reglas: conviene revisarlo con un asesor antes de inscribirte.</p>
 <h2>Cuándo vence y cómo se paga</h2>
 <p>La cuota vence el <strong>20 de cada mes</strong>. Se puede pagar con un VEP desde home banking, con débito automático en cuenta o tarjeta, o con los medios de pago habilitados por ARCA. Si no la pagás a tiempo se generan intereses: mirá <a href="/blog/que-pasa-si-no-pago-monotributo">qué pasa si no pagás el monotributo</a>.</p>""",
         'faq': [
@@ -188,7 +192,7 @@ GUIAS = [
 <p>Si cambiás de trabajo o dejás de ser empleado, hay que actualizarlo, porque cambia lo que pagás.</p>
 <h2>Qué ingresos cuentan para la categoría</h2>
 <p>La <a href="/blog/categorias-monotributo">categoría</a> se calcula solo con lo que facturás por tu actividad independiente. El sueldo no se suma.</p>
-<h2>Casos para revisar con un contador</h2>
+<h2>Casos para revisar con un asesor</h2>
 <ul>
 <li>Si facturás servicios a la misma empresa que te paga el sueldo.</li>
 <li>Si querés inscribirte en el monotributo social o promovido: tienen requisitos distintos.</li>

@@ -54,6 +54,10 @@ tr:last-child td{border-bottom:0}
 .cta h2{color:#fff;margin:0 0 8px;font-size:28px}
 .cta p{color:#B9CFCC;margin-bottom:18px}
 .cta .botones{display:flex;flex-wrap:wrap;gap:10px}
+.recuadro-alta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;background:var(--deep);color:#fff;padding:22px 24px;margin:0 0 32px;border-left:6px solid var(--lime)}
+.recuadro-alta.final{margin:36px 0}
+.recuadro-alta strong{display:block;font-size:20px;color:#fff;margin-bottom:4px}
+.recuadro-alta p{margin:0;color:#B9CFCC;font-size:16px;max-width:520px}
 .btn{display:inline-block;padding:13px 20px;border-radius:4px;font-weight:700;font-size:15px;text-decoration:none}
 .btn-p{background:var(--lime);color:var(--ink)!important}
 .btn-s{background:transparent;color:#fff!important;border:1px solid rgba(255,255,255,.35)}
@@ -121,7 +125,7 @@ NAV = """<nav>
   </div>
 </nav>"""
 
-PIE = """<div class="aviso"><strong>Aviso legal:</strong> AltaMonotributo.com es un servicio privado de asistencia. No somos ARCA ni estamos afiliados al gobierno. La información de estas guías es general: para tu caso puntual, consultá con un contador.</div>
+PIE = """<div class="aviso"><strong>Aviso legal:</strong> AltaMonotributo.com es un servicio privado de asistencia. No somos ARCA ni estamos afiliados al gobierno. La información de estas guías es general: para tu caso puntual, consultá con un asesor.</div>
 <footer>
   <div>© 2026 AltaMonotributo</div>
   <div style="display:flex;gap:16px;flex-wrap:wrap">
@@ -147,9 +151,15 @@ def cta_tira():
 
 def cta_medio():
     return ('<div class="cta-medio"><strong>¿Preferís que lo hagamos por vos?</strong>'
-            '<p>Un contador matriculado hace tu alta ante ARCA, elige la categoría correcta y te manda la constancia '
+            '<p>Un asesor hace tu alta ante ARCA, elige la categoría correcta y te manda la constancia '
             'en menos de 24 hs hábiles. $60.000, pago único.</p>'
             '<a href="/#formulario" data-cta="nota-medio">Completar el formulario →</a></div>')
+
+
+def recuadro_alta(r, donde):
+    """Recuadro «Darme de alta» de una guía (campo 'recuadro'): va arriba (en lugar de la tira) y al final."""
+    return (f'<div class="recuadro-alta{" final" if donde == "final" else ""}"><div><strong>{esc(r["titulo"])}</strong><p>{esc(r["texto"])}</p></div>'
+            f'<a class="btn btn-p" href="/#formulario" data-cta="{r["id"]}-recuadro-{donde}">{esc(r["boton"])} →</a></div>')
 
 
 def insertar_en_medio(cuerpo, bloque):
@@ -231,8 +241,9 @@ def guia(g, todas):
   <p>{esc(g['cta_texto'])}</p>
   <div class="botones"><a class="btn btn-p" href="/#formulario" data-cta="nota-final">Darme de alta en 24 hs</a></div>
 </div>"""
-    main = (f'<div class="respuesta">{g["respuesta"]}</div>\n{cta_tira()}\n{insertar_en_medio(g["cuerpo"], cta_medio())}\n{cta}\n'
-            f'<h2>Preguntas frecuentes</h2>\n{faq_html}\n'
+    rec = g.get('recuadro')
+    main = (f'<div class="respuesta">{g["respuesta"]}</div>\n{recuadro_alta(rec, "arriba") if rec else cta_tira()}\n{insertar_en_medio(g["cuerpo"], cta_medio())}\n{cta}\n'
+            f'<h2>Preguntas frecuentes</h2>\n{faq_html}\n{recuadro_alta(rec, "final") if rec else ""}\n'
             f'<h2>Seguí leyendo</h2>\n<div class="relacionadas">{rel_html}</div>\n'
             f'<p class="fuentes" style="margin-top:28px">Fuentes oficiales: {fuentes}</p>')
     schemas = [
